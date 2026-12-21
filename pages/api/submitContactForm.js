@@ -89,7 +89,7 @@ export default async function handler(req, res) {
 
 	const emailsToSend = [
 		resend.emails.send({
-			from: `${clientConfig.branding.name} Website <forms@mail.latzwebdesign.com>`,
+			from: `${clientConfig.branding.name} Website <forms@classicloghomes.biz>`,
 			to: process.env.CLIENT_EMAIL,
 			replyTo: formData.email,
 			subject: clientConfig.messaging.clientEmailSubject(formData.name),
@@ -107,7 +107,7 @@ export default async function handler(req, res) {
 	if (clientConfig.features?.autoResponseEmail) {
 		emailsToSend.push(
 			resend.emails.send({
-				from: `${clientConfig.branding.name} <forms@mail.latzwebdesign.com>`,
+				from: `${clientConfig.branding.name} <forms@classicloghomes.biz>`,
 				to: formData.email,
 				replyTo: clientConfig.branding.contactInfo.email,
 				subject: clientConfig.messaging.autoResponseSubject(formData.name),
