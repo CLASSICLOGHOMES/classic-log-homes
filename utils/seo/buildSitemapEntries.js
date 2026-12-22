@@ -4,7 +4,7 @@
 
 const FALLBACK_SITE_URL = 'https://www.classicloghomes.biz';
 
-export function buildSitemapEntries({ siteUrl, home, plans }) {
+export function buildSitemapEntries({ siteUrl, home, plans, albums }) {
 	const base = (siteUrl || FALLBACK_SITE_URL).replace(/\/+$/, '');
 	const planList = (plans || []).filter((plan) => plan?.slug);
 
@@ -25,6 +25,17 @@ export function buildSitemapEntries({ siteUrl, home, plans }) {
 			...(plan._updatedAt && { lastModified: plan._updatedAt }),
 			priority: 0.8,
 		})),
+		...(albums?.length
+			? [
+					{ url: `${base}/photos`, priority: 0.8 },
+					...albums
+						.filter((album) => album?.slug)
+						.map((album) => ({
+							url: `${base}/photos/${album.slug}`,
+							priority: 0.6,
+						})),
+				]
+			: []),
 		{ url: `${base}/legal/privacy-policy`, priority: 0.2 },
 		{ url: `${base}/legal/accessibility`, priority: 0.2 },
 	];

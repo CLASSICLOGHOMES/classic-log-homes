@@ -6,7 +6,18 @@ import StickyNavWrapper from './StickyNavWrapper';
 
 const NavigationContainer = async () => {
 	const data = await fc(Q);
-	const navlinks = data?.navLinks || [];
+	const savedLinks = data?.navLinks || [];
+
+	// The menu comes from Sanity. Until a "Photos" link is added there, slip
+	// one in ahead of the Contact button so the photo page can be reached.
+	const hasPhotos = savedLinks.some((link) => link.url?.startsWith('/photos'));
+	const buttonAt = savedLinks.findIndex((link) => link.isButton);
+	const photosLink = { label: 'Photos', url: '/photos', isButton: false };
+	const navlinks = hasPhotos
+		? savedLinks
+		: buttonAt < 0
+			? [...savedLinks, photosLink]
+			: [...savedLinks.slice(0, buttonAt), photosLink, ...savedLinks.slice(buttonAt)];
 	const logoUrl = data?.logo?.asset?.url || null;
 
 	return (
