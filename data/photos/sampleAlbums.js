@@ -1,7 +1,7 @@
 // data/photos/sampleAlbums.js
 //
 // TEST CONTENT for the photo page.
-// These three albums exist so the page can be looked at and tried before the
+// These albums exist so the page can be looked at and tried before the
 // albums are set up in Sanity Studio. Once albums are added in the Studio,
 // utils/photos/getAlbums.js reads them from there and this file (and the
 // pictures in /public/photos-test) can be deleted.
@@ -42,6 +42,32 @@ export const SAMPLE_PHOTOS_PAGE = {
 };
 
 export const SAMPLE_ALBUMS = [
+	{
+		slug: 'revolinski-log-home-tomahawk-wisconsin',
+		title: 'The Revolinski log home',
+		location: 'Tomahawk, Wisconsin',
+		product: '10" D-log home',
+		summary:
+			'A log home in the woods near Tomahawk, Wisconsin, built with 10" D-logs, log trusses and purlins, and covered decks.',
+		story: [
+			'We built the log shell of this home with the owners, and they finished the rest themselves. The walls are 10" D-logs, with log trusses and purlins holding up the tall ceilings and covered decks wrapped in log work.',
+			'Inside there are 3" thick slab stairs up to the loft, exposed log floor joists, and 2x8 tongue and groove for the loft floor and ceiling. The owners stained and caulked the outside, trimmed the windows and doors with wavy edge pine, and put up the 1x8 tongue and groove inside.',
+		],
+		// A line from the customer's Google review, with a link to the whole review.
+		review: {
+			quote: 'Our guests are taken aback by the beauty of our cabin.',
+			name: 'Revolinski',
+			url: 'https://www.google.com/maps/reviews/data=!4m6!14m5!1m4!2m3!1sCi9DQUlRQUNvZENodHljRjlvT2pkTWRsRmFlRjlWU0ZGdk9IQnROV3RUWjNoR1FuYxAB!2m1!1s0x880086d3ab82d0d1:0x538d38a8e21d0d04',
+		},
+		// When this job has a floor plan on the site, name it here and the page
+		// shows a "See the floor plan" link:
+		// floorPlan: { slug: 'sportsman-log-cabin', title: 'Sportsman Log Cabin' },
+		photos: [
+			photo('revolinski', 1, 788, 591, 'The front entry', 'Front entry of a D-log home near Tomahawk, Wisconsin, with a log truss over the steps and a covered deck'),
+			photo('revolinski', 2, 1800, 1350, 'During the build: the covered deck and log trusses', 'D-log home under construction in the woods with log trusses and a covered deck on log posts'),
+			photo('revolinski', 3, 1800, 1350, 'The covered deck', 'Covered deck on a D-log home with a tongue and groove ceiling and chairs along the log wall'),
+		],
+	},
 	{
 		slug: 'log-home-rhinelander-tomahawk-wisconsin',
 		title: 'Log home on a wooded hillside',
