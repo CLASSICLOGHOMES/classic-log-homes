@@ -29,40 +29,43 @@ async function getBranding() {
 	return clientConfig.branding;
 }
 
+// Shown to the visitor when no copy of their message could be emailed.
+const SEND_FAILED_MESSAGE = `Sorry, your message didn't go through. Please text or call Jeff at ${clientConfig.branding.contactInfo.phone}.`;
+
+const looksLikeEmail = (value) =>
+	/^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/.test(value);
+
+// Sends one email and reports whether the email service accepted it.
+async function sendEmail(label, email) {
+	try {
+		const { error } = await resend.emails.send(email);
+		if (error) {
+			console.error(`${label} failed to send:`, error);
+			return false;
+		}
+		return true;
+	} catch (err) {
+		console.error(`${label} failed to send:`, err);
+		return false;
+	}
+}
+
 export default async function handler(req, res) {
 	if (req.method !== 'POST') {
 		res.setHeader('Allow', ['POST']);
 		return res.status(405).end(`Method ${req.method} Not Allowed`);
 	}
 
-	// Honeypot check — real visitors never see or fill this field.
-	if (req.body.website) {
-		try {
-			await sanityClient.create({
-				_type: 'contactForm',
-				name: req.body.name || 'Not provided',
-				email: req.body.email || 'Not provided',
-				phoneNumber: req.body.phoneNumber || 'Not provided',
-				floorPlan: req.body.floorPlan || 'Not provided',
-				description: req.body.description || 'Not provided',
-				projectType: req.body.projectType || 'Not provided',
-				isSpam: true,
-				sentAt: new Date().toISOString(),
-			});
-		} catch (sanityError) {
-			console.error('Error logging spam submission:', sanityError);
-		}
+	const body = req.body || {};
 
-		// Return a normal success so bots don't learn they were caught and adapt.
-		return res
-			.status(200)
-			.json({ success: true, message: 'Form submitted successfully' });
-	}
+	// Honeypot check — real visitors never see or fill this field. The message
+	// is still emailed, marked as possible spam, in case a real person is caught.
+	const isPossibleSpam = Boolean(body.website);
 
 	const requiredFields = clientConfig.formFields.filter((f) => f.required);
-	const missingFields = requiredFields.filter((f) => !req.body[f.name]);
+	const missingFields = requiredFields.filter((f) => !body[f.name]);
 
-	if (missingFields.length > 0) {
+	if (missingFields.length > 0 && !isPossibleSpam) {
 		return res.status(400).json({
 			success: false,
 			message: `Missing required fields: ${missingFields.map((f) => f.label).join(', ')}`,
@@ -71,7 +74,8 @@ export default async function handler(req, res) {
 
 	const formData = {};
 	clientConfig.formFields.forEach((field) => {
-		formData[field.name] = req.body[field.name] || 'Not provided';
+		const value = body[field.name];
+		formData[field.name] = value ? String(value).trim() : 'Not provided';
 	});
 
 	const timestamp = new Intl.DateTimeFormat('en-US', {
@@ -87,73 +91,72 @@ export default async function handler(req, res) {
 
 	const branding = await getBranding();
 
-	const emailsToSend = [
-		resend.emails.send({
-			from: `${clientConfig.branding.name} Website <forms@classicloghomes.biz>`,
-			to: process.env.CLIENT_EMAIL,
-			replyTo: formData.email,
-			subject: clientConfig.messaging.clientEmailSubject(formData.name),
+	// Email subjects can't contain line breaks.
+	const nameForSubject = formData.name.replace(/\s+/g, ' ').slice(0, 100);
+	const subject = clientConfig.messaging.clientEmailSubject(nameForSubject);
+
+	const notification = {
+		from: `${clientConfig.branding.name} Website <forms@classicloghomes.biz>`,
+		// A mistyped email address would make the email service refuse the whole
+		// message, so only set reply-to when it looks valid.
+		...(looksLikeEmail(formData.email) && { replyTo: formData.email }),
+		subject: isPossibleSpam ? `[Possible spam] ${subject}` : subject,
+		react: (
+			<ClientNotificationEmail
+				branding={branding}
+				fields={clientConfig.formFields}
+				formData={formData}
+				timestamp={timestamp}
+			/>
+		),
+	};
+
+	// The inquiry goes to the main inbox and a backup inbox as two separate
+	// emails. Submissions are not saved anywhere else.
+	const inboxes = [process.env.CLIENT_EMAIL, process.env.BACKUP_EMAIL].filter(
+		Boolean,
+	);
+
+	const results = await Promise.all(
+		inboxes.map((to, i) =>
+			sendEmail(i === 0 ? 'Inquiry email' : 'Backup inquiry email', {
+				...notification,
+				to,
+			}),
+		),
+	);
+
+	// Only tell the visitor it was sent if at least one inbox got it.
+	if (!results.some(Boolean)) {
+		return res.status(502).json({
+			success: false,
+			message: SEND_FAILED_MESSAGE,
+		});
+	}
+
+	if (
+		clientConfig.features?.autoResponseEmail &&
+		!isPossibleSpam &&
+		looksLikeEmail(formData.email)
+	) {
+		await sendEmail('Auto-response email', {
+			from: `${clientConfig.branding.name} <forms@classicloghomes.biz>`,
+			to: formData.email,
+			replyTo: clientConfig.branding.contactInfo.email,
+			subject: clientConfig.messaging.autoResponseSubject(nameForSubject),
 			react: (
-				<ClientNotificationEmail
+				<AutoResponseEmail
 					branding={branding}
 					fields={clientConfig.formFields}
 					formData={formData}
+					messaging={clientConfig.messaging}
 					timestamp={timestamp}
 				/>
 			),
-		}),
-	];
-
-	if (clientConfig.features?.autoResponseEmail) {
-		emailsToSend.push(
-			resend.emails.send({
-				from: `${clientConfig.branding.name} <forms@classicloghomes.biz>`,
-				to: formData.email,
-				replyTo: clientConfig.branding.contactInfo.email,
-				subject: clientConfig.messaging.autoResponseSubject(formData.name),
-				react: (
-					<AutoResponseEmail
-						branding={branding}
-						fields={clientConfig.formFields}
-						formData={formData}
-						messaging={clientConfig.messaging}
-						timestamp={timestamp}
-					/>
-				),
-			}),
-		);
+		});
 	}
 
-	const emailPromise = Promise.all(emailsToSend)
-		.then((results) => {
-			results.forEach((result, i) => {
-				if (result.error) {
-					console.error(`Email ${i} failed to send:`, result.error);
-				}
-			});
-		})
-		.catch((error) => {
-			console.error('Error sending emails:', error);
-		});
-
-	let sanityResult = null;
-	try {
-		sanityResult = await sanityClient.create({
-			_type: 'contactForm',
-			...formData,
-			sentAt: new Date().toISOString(),
-		});
-	} catch (sanityError) {
-		console.error('Error storing data in Sanity:', sanityError);
-	}
-
-	await emailPromise;
-
-	return res.status(200).json({
-		success: true,
-		message: sanityResult
-			? 'Form submitted successfully'
-			: 'Form submitted successfully, but encountered an error storing data.',
-		data: sanityResult,
-	});
+	return res
+		.status(200)
+		.json({ success: true, message: 'Form submitted successfully' });
 }
