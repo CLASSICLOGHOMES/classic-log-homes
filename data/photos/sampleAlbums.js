@@ -30,8 +30,8 @@ export const SAMPLE_PHOTOS_PAGE = {
 	// The big picture across the top of the photo page.
 	featureImage: {
 		src: `${FOLDER}/photos-banner.jpg`,
-		width: 2400,
-		height: 1368,
+		width: 2000,
+		height: 1500,
 		alt: 'Lake lodge in Rome, Wisconsin with log siding, wavy edge siding and board and batten from Classic Log Homes',
 	},
 	seo: {
@@ -45,12 +45,12 @@ export const SAMPLE_ALBUMS = [
 	{
 		slug: 'full-log-home-northern-wisconsin',
 		title: 'Full log home on a wooded hillside',
-		location: 'Northern Wisconsin',
+		location: 'Rhinelander and Tomahawk area, Wisconsin',
 		product: 'Full log package',
 		summary:
 			'A full log home with a walkout lower level, built by a repeat customer from one of our log packages.',
 		story: [
-			'This home was built by a repeat customer from one of our full log packages.',
+			'This home was built by a repeat customer from one of our full log packages. He has built homes like it around Rhinelander and Tomahawk, Wisconsin.',
 		],
 		photos: [
 			photo('loghome', 1, 800, 533, 'Front of the home', 'Front of a full log home with log posts, a covered porch and a stone walkout lower level'),
@@ -106,7 +106,7 @@ export const SAMPLE_ALBUMS = [
 			url: 'https://laketowerlodge.com',
 		},
 		photos: [
-			photo('rome', 1, 1800, 1350, 'The lake side of the lodge', 'Lake side of a lodge with log siding on the wings, wavy edge siding on the tower, and board and batten at the foundation'),
+			photo('rome', 1, 1800, 974, 'The lake side of the lodge', 'Lake side of a lodge with log siding on the wings, wavy edge siding on the tower, and board and batten at the foundation'),
 			photo('rome', 2, 1800, 1350, 'The whole lodge from the yard', 'Lake lodge with log siding seen from across the yard'),
 			photo('rome', 3, 1800, 1350, 'The tower end', 'Tower end of a lake lodge with wavy edge siding on the tower and log siding on the wing'),
 			photo('rome', 4, 1800, 1350, 'Log siding on the wing', 'Corner of a lodge wing with log siding, rough-sawn trim and timber rafter tails'),
@@ -115,6 +115,92 @@ export const SAMPLE_ALBUMS = [
 			photo('rome', 7, 1800, 1350, 'Log siding above, board and batten below', 'Log siding wall with a band board and board and batten below it'),
 			photo('rome', 8, 1800, 1350, 'Log siding at the covered entry', 'Log siding on the walls of a covered entry'),
 			photo('rome', 9, 1350, 1800, 'Log siding inside', 'Inside corner of a room finished in log siding'),
+		],
+	},
+	{
+		slug: 'log-siding-cabin-remodel-st-louis-missouri',
+		title: 'Log siding inside a cabin remodel',
+		location: 'St. Louis, Missouri',
+		product: 'Tongue and groove log siding and trim',
+		summary:
+			'Tongue and groove log siding on the inside walls of a cabin remodel, with trimmed windows and inside corners.',
+		story: [
+			'This cabin remodel used our tongue and groove log siding on the inside walls. It was finished with a water-based clear acrylic.',
+		],
+		photos: [
+			photo('stlouis', 1, 1800, 1350, 'A full wall, finished with a water-based clear acrylic', 'Inside wall covered in log siding with a clear finish'),
+			photo('stlouis', 2, 1800, 1350, 'Trimmed windows', 'Room with log siding walls and wood trim around the windows and patio door'),
+			photo('stlouis', 3, 1350, 1800, 'Inside corner', 'Inside corner where two log siding walls meet'),
+			photo('stlouis', 4, 1350, 1800, 'Close up', 'Close view of log siding courses with a clear finish'),
+			photo('stlouis', 5, 1800, 1350, 'Outlet block, by others or custom made', 'Electrical outlet set in a wood block in a log siding wall'),
+		],
+	},
+	{
+		slug: 'log-siding-lake-cottage-montello-wisconsin',
+		title: 'Before and after: log siding on a lake cottage',
+		location: 'Montello, Wisconsin',
+		product: 'Log siding and trim',
+		summary:
+			'A lake cottage that went from plain lap siding to log siding and trim.',
+		story: [
+			'This lake cottage had plain lap siding. The owner covered it with our log siding and trim. It is an older job, and it shows what log siding can do for a cottage or cabin you already have.',
+		],
+		photos: [
+			photo('montello', 1, 512, 384, 'After: the lake side', 'Lake cottage window wall covered in log siding'),
+			photo('montello', 2, 512, 384, 'Before: the lake side', 'The same lake cottage in plain lap siding before the log siding'),
+			photo('montello', 3, 512, 384, 'After: the door corner', 'Corner of a lake cottage with log siding and a trimmed door'),
+			photo('montello', 4, 512, 384, 'Before: the cottage in lap siding', 'Lake cottage in plain lap siding before the log siding went on'),
+		],
+	},
+	{
+		slug: 'log-siding-home-pennsylvania',
+		title: 'Log siding on a home',
+		location: 'Pennsylvania',
+		product: 'Log siding',
+		summary:
+			'A two-story home on a hill, sided with our log siding over house wrap.',
+		story: [
+			'This home in Pennsylvania was sided with our log siding. The owners sent these photos, from the siding going on through the first winter.',
+		],
+		photos: [
+			photo('pa', 1, 640, 480, 'In the fall, from the front', 'Two-story home with log siding and a wraparound deck in the fall'),
+			photo('pa', 2, 640, 480, 'Deck side', 'Deck side of a home with log siding'),
+			photo('pa', 3, 640, 480, 'Riders in the snow', 'Two riders on horses in the snow in front of a log sided home'),
+			photo('pa', 4, 640, 480, 'In the winter', 'Log sided home with a covered entry in the snow'),
+			photo('pa', 5, 640, 480, 'Front entry', 'Front entry and stairs of a log sided home'),
+			photo('pa', 6, 640, 480, 'Siding going on over house wrap', 'Crew putting log siding on a home over house wrap'),
+			photo('pa', 7, 640, 480, 'Gable end', 'Gable end of a home covered in log siding'),
+			photo('pa', 8, 640, 480, 'Side and deck', 'Side of a log sided home with the deck'),
+		],
+	},
+	{
+		slug: 'log-siding-cabin-new-york',
+		title: 'Log siding on a cabin',
+		location: 'New York',
+		product: 'Log siding',
+		summary: 'A cabin in the woods in New York, sided with our log siding.',
+		story: ['This cabin in New York was sided with our log siding.'],
+		photos: [
+			photo('newyork', 1, 480, 360, 'Wall and entry door', 'Cabin wall covered in log siding with an entry door'),
+			photo('newyork', 2, 480, 360, 'Deck side', 'Deck side of a log sided cabin with a green metal roof'),
+			photo('newyork', 3, 480, 360, 'Covered porch', 'Covered porch on a log sided cabin'),
+			photo('newyork', 4, 480, 360, 'Side view', 'Side view of a log sided cabin on posts'),
+		],
+	},
+	{
+		slug: 'smooth-log-siding-home-windber-pennsylvania',
+		title: 'Smooth log siding inside a home',
+		location: 'Windber, Pennsylvania',
+		product: 'Smooth log siding and trim',
+		summary:
+			'Smooth finish log siding on the inside walls of a home, with window trim and a clear coat.',
+		story: [
+			'This home used our smooth finish log siding on the inside walls, with wood window trim and a clear coat.',
+		],
+		photos: [
+			photo('windber', 1, 1280, 960, 'Window wall with trim', 'Dining area with smooth log siding walls and wood trim around large windows'),
+			photo('windber', 2, 1280, 960, 'Living room', 'Living room with smooth log siding walls'),
+			photo('windber', 3, 1280, 960, 'Smooth finish with a clear coat', 'Room with smooth log siding walls in a clear coat'),
 		],
 	},
 ];
