@@ -31,9 +31,9 @@ const oldSiteRedirects = [
 	forNow('/floor-plans', '/#floor-plans'),
 	forNow('/instructions-for-viewing-softplan-files', '/#floor-plans'),
 
-	// Pricing
-	forNow('/log-home-package-calculator', '/#contact'),
-	forNow('/pricelist.pdf', '/#contact'),
+	// Pricing: top of the home page until there is a Prices page to send them to
+	forNow('/log-home-package-calculator', '/'),
+	forNow('/pricelist.pdf', '/'),
 
 	// How it works
 	forNow('/10-steps-to-your-dream-log-home', '/#how-it-works'),
