@@ -35,6 +35,18 @@ const SEND_FAILED_MESSAGE = `Sorry, your message didn't go through. Please text 
 const looksLikeEmail = (value) =>
 	/^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/.test(value);
 
+// The thank-you email greets the visitor by first name only when the whole
+// name box looks like a plain name (letters, up to four words). Anything else
+// typed there (a link, a sales pitch) is left out, so the site can't be used
+// to mail someone's ad.
+const safeFirstName = (name) => {
+	const full = String(name || '').trim().replace(/\s+/g, ' ');
+	if (!/^\p{L}[\p{L} .'\u2019-]{0,59}$/u.test(full)) return '';
+	const words = full.split(' ');
+	if (words.length > 4) return '';
+	return /^\p{L}[\p{L}'\u2019-]{0,24}$/u.test(words[0]) ? words[0] : '';
+};
+
 // Sends one email and reports whether the email service accepted it.
 async function sendEmail(label, email) {
 	try {
@@ -139,18 +151,20 @@ export default async function handler(req, res) {
 		!isPossibleSpam &&
 		looksLikeEmail(formData.email)
 	) {
-		await sendEmail('Auto-response email', {
+		// A thank-you to the visitor. If it fails, their inquiry has still
+		// reached the inboxes above, so the visitor is not shown an error.
+		await sendEmail('Thank-you email to visitor', {
 			from: `${clientConfig.branding.name} <forms@classicloghomes.biz>`,
 			to: formData.email,
-			replyTo: clientConfig.branding.contactInfo.email,
-			subject: clientConfig.messaging.autoResponseSubject(nameForSubject),
+			...(looksLikeEmail(clientConfig.branding.contactInfo.email || '') && {
+				replyTo: clientConfig.branding.contactInfo.email,
+			}),
+			subject: clientConfig.messaging.autoResponseSubject,
 			react: (
 				<AutoResponseEmail
 					branding={branding}
-					fields={clientConfig.formFields}
-					formData={formData}
 					messaging={clientConfig.messaging}
-					timestamp={timestamp}
+					firstName={safeFirstName(formData.name)}
 				/>
 			),
 		});

@@ -14,13 +14,15 @@ export const clientConfig = {
 		contactInfo: {
 			phone: '(715) 887-2550',
 			email: process.env.CLIENT_EMAIL,
+			website: 'https://www.classicloghomes.biz',
 		},
 	},
 
 	features: {
-		// Auto-response to the person who filled out the form is a paid add-on.
-		// Off by default — flip to true once the client's paid for it.
-		autoResponseEmail: false,
+		// Sends the visitor a short thank-you with the phone number and website
+		// after they fill out the contact form. It is skipped for suspected spam
+		// and for email addresses that don't look real. Set to false to turn off.
+		autoResponseEmail: true,
 	},
 
 	formFields: [
@@ -49,10 +51,12 @@ export const clientConfig = {
 
 	messaging: {
 		clientEmailSubject: (name) => `New Website Inquiry from ${name}`,
-		autoResponseSubject: (name) => `${name}, We Received Your Message`,
-		autoResponseGreeting: (name) => `Thanks for reaching out, ${name}!`,
-		autoResponseBody:
-			"We've received your message and will be in touch within 1-2 business days.",
-		autoResponseClosing: 'Jeff<br/>Classic Log Homes',
+		// Wording of the thank-you email sent to the visitor. Nothing the visitor
+		// typed is repeated back, apart from a checked first name in the greeting.
+		autoResponseSubject: 'Thanks for contacting Classic Log Homes',
+		autoResponseGreeting: (firstName) =>
+			firstName ? `Thanks for reaching out, ${firstName}!` : 'Thanks for reaching out!',
+		autoResponseBody: "I got your message and I'll get back to you.",
+		autoResponseClosing: ['Jeff Glaza', 'Classic Log Homes, Inc.'],
 	},
 };

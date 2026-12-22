@@ -1,133 +1,77 @@
 // /emails/AutoResponseEmail.jsx
-import {
-	Heading,
-	Text,
-	Section,
-	Row,
-	Column,
-	Hr,
-} from '@react-email/components';
+//
+// The short thank-you sent to a visitor after they fill out the contact form,
+// so they have the phone number and website in their inbox.
+//
+// On purpose, this email does NOT repeat anything the visitor typed. If it
+// did, a spammer could enter someone else's email address plus an ad as the
+// "message" and have this site mail the ad for them. The only visitor text
+// used is a first name, and only when it has been checked to look like a
+// plain name (see submitContactForm.js).
+import { Heading, Text, Link, Hr } from '@react-email/components';
 import { EmailLayout } from './EmailLayout';
-import { FieldRow } from './FieldRow';
-import {
-	previewBranding,
-	previewFields,
-	previewFormData,
-	previewMessaging,
-	previewTimestamp,
-} from './previewData';
+import { previewBranding, previewMessaging } from './previewData';
 
-const GRID_EXCLUDED_TYPES = ['textarea', 'radio'];
-
-function chunkIntoPairs(arr) {
-	const pairs = [];
-	for (let i = 0; i < arr.length; i += 2) {
-		pairs.push(arr.slice(i, i + 2));
-	}
-	return pairs;
-}
+const DEFAULT_WEBSITE = 'https://www.classicloghomes.biz';
 
 export default function AutoResponseEmail({
 	branding = previewBranding,
-	fields = previewFields,
-	formData = previewFormData,
 	messaging = previewMessaging,
-	timestamp = previewTimestamp,
+	firstName = 'Sarah',
 }) {
-	const { colors, contactInfo } = branding;
-	const { name } = formData;
-
-	const gridFields = fields.filter(
-		(f) => !GRID_EXCLUDED_TYPES.includes(f.type),
-	);
-	const fullWidthFields = fields.filter((f) =>
-		GRID_EXCLUDED_TYPES.includes(f.type),
-	);
-	const gridPairs = chunkIntoPairs(gridFields);
+	const { colors, contactInfo, name: businessName } = branding;
+	const phone = contactInfo.phone;
+	const phoneDigits = phone.replace(/\D/g, '');
+	const website = contactInfo.website || DEFAULT_WEBSITE;
+	const websiteLabel = website.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
+	const greeting = messaging.autoResponseGreeting(firstName);
 
 	const footer = (
 		<Text style={footerText(colors)}>
-			Need immediate help?
+			{businessName}
 			<br />
-			Call us at{' '}
-			<a href={`tel:${contactInfo.phone}`} style={footerLink(colors)}>
-				{contactInfo.phone}
-			</a>
+			<Link href={`tel:${phoneDigits}`} style={footerLink(colors)}>
+				{phone}
+			</Link>
+			{'  |  '}
+			<Link href={website} style={footerLink(colors)}>
+				{websiteLabel}
+			</Link>
 		</Text>
 	);
 
 	return (
-		<EmailLayout
-			branding={branding}
-			previewText={messaging.autoResponseGreeting(name)}
-			footer={footer}
-		>
+		<EmailLayout branding={branding} previewText={greeting} footer={footer}>
 			<Text style={eyebrow(colors)}>Message Received</Text>
-			<Heading style={heading(colors)}>
-				{messaging.autoResponseGreeting(name)}
-			</Heading>
+			<Heading style={heading(colors)}>{greeting}</Heading>
+
 			<Text style={paragraph(colors)}>{messaging.autoResponseBody}</Text>
+
+			<Text style={paragraph(colors)}>
+				For a faster answer, text or call{' '}
+				<Link href={`tel:${phoneDigits}`} style={inlineLink(colors)}>
+					{phone}
+				</Link>
+				. Text is usually quickest.
+			</Text>
+
+			<Text style={paragraph(colors)}>
+				Floor plans and how the log packages work are on the website:{' '}
+				<Link href={website} style={inlineLink(colors)}>
+					{websiteLabel}
+				</Link>
+			</Text>
 
 			<Hr style={divider} />
 
-			<Section style={detailsBox(colors)}>
-				<Text style={detailsBoxHeading}>Your Submission</Text>
-
-				{gridPairs.map((pair, i) => (
-					<Row key={`pair-${i}`}>
-						{pair.map((field, j) => (
-							<Column
-								key={field.name}
-								style={
-									pair.length === 1
-										? gridColumnFull
-										: j === 0
-											? gridColumnLeft
-											: gridColumnRight
-								}
-							>
-								<FieldRow
-									field={field}
-									value={formData[field.name]}
-									colors={colors}
-									compact
-								/>
-							</Column>
-						))}
-					</Row>
+			<Text style={{ ...paragraph(colors), margin: 0 }}>
+				{messaging.autoResponseClosing.map((line, i) => (
+					<span key={line}>
+						{i > 0 && <br />}
+						{i === 0 ? <strong>{line}</strong> : line}
+					</span>
 				))}
-
-				{fullWidthFields.map((field) => (
-					<FieldRow
-						key={field.name}
-						field={field}
-						value={formData[field.name]}
-						colors={colors}
-						compact
-					/>
-				))}
-
-				<FieldRow
-					field={{ name: 'sentAt', label: 'Sent', type: 'text' }}
-					value={timestamp}
-					colors={colors}
-					isLast
-				/>
-			</Section>
-
-			<Text style={paragraph(colors)}>
-				If you have any urgent questions, feel free to call us directly.
 			</Text>
-
-			<Section style={{ margin: '24px 0 0' }}>
-				<Text style={{ ...paragraph(colors), margin: 0 }}>
-					<strong>Best regards,</strong>
-					<br />
-					<span
-						dangerouslySetInnerHTML={{ __html: messaging.autoResponseClosing }}
-					/>
-				</Text>
-			</Section>
 		</EmailLayout>
 	);
 }
@@ -161,34 +105,11 @@ const divider = {
 	margin: '24px 0',
 };
 
-const detailsBox = (colors) => ({
-	backgroundColor: colors.surface,
-	padding: '24px',
-	margin: '0 0 24px',
-	borderRadius: '8px',
-	border: '1px solid #e5e7eb',
-});
-
-const detailsBoxHeading = {
+const inlineLink = (colors) => ({
+	color: colors.accent,
+	textDecoration: 'underline',
 	fontWeight: 600,
-	color: '#6b7280',
-	margin: '0 0 20px',
-	fontSize: '13px',
-	textTransform: 'uppercase',
-	letterSpacing: '0.05em',
-};
-
-const gridColumnLeft = {
-	width: '50%',
-	paddingRight: '12px',
-	verticalAlign: 'top',
-};
-const gridColumnRight = {
-	width: '50%',
-	paddingLeft: '12px',
-	verticalAlign: 'top',
-};
-const gridColumnFull = { width: '100%', verticalAlign: 'top' };
+});
 
 const footerText = (colors) => ({
 	margin: 0,

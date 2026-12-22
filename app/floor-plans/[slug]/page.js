@@ -2,6 +2,7 @@ import { notFound } from 'next/navigation';
 
 import { fetchContent as fc } from '@/utils/cms/fetchContent';
 import { buildPageMetadata as BPM } from '@/utils/seo/buildPageMetadata';
+import { floorPlanSeo } from '@/utils/seo/floorPlanSeo';
 // import { FETCH_FLOOR_PLAN_QUERY as Q } from '@/data/queries/pages/FETCH_FLOOR_PLAN_QUERY'
 import { FETCH_FLOOR_PLAN_QUERY as Q } from '@/data/queries/floor-plans/FETCH_FLOOR_PLAN_QUERY';
 import { FETCH_FLOOR_PLAN_SLUGS_QUERY as SLUGS_Q } from '@/data/queries/floor-plans/FETCH_FLOOR_PLANS_SLUGS_QUERY';
@@ -30,6 +31,7 @@ export async function generateMetadata({ params }) {
 		slug: `/floor-plans/${slug}`,
 		query: Q,
 		params: { slug },
+		fallback: floorPlanSeo,
 	});
 }
 

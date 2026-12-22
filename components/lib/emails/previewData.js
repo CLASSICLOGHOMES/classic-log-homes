@@ -13,7 +13,11 @@ export const previewBranding = {
 		text: '#1E1E1E',
 		textMuted: '#8A7E72',
 	},
-	contactInfo: { phone: '(715) 887-2550', email: 'classicloghomes@gmail.com' },
+	contactInfo: {
+		phone: '(715) 887-2550',
+		email: 'classicloghomes@gmail.com',
+		website: 'https://www.classicloghomes.biz',
+	},
 };
 
 export const previewFields = [
@@ -45,10 +49,10 @@ export const previewFormData = {
 };
 
 export const previewMessaging = {
-	autoResponseGreeting: (name) => `Thanks for reaching out, ${name}!`,
-	autoResponseBody:
-		"We've received your message and will be in touch within 1-2 business days.",
-	autoResponseClosing: 'Jeff<br/>Classic Log Homes',
+	autoResponseGreeting: (firstName) =>
+		firstName ? `Thanks for reaching out, ${firstName}!` : 'Thanks for reaching out!',
+	autoResponseBody: "I got your message and I'll get back to you.",
+	autoResponseClosing: ['Jeff Glaza', 'Classic Log Homes, Inc.'],
 };
 
 export const previewTimestamp = 'July 21, 2026 at 02:30:00 PM';
