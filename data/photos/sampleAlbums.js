@@ -48,10 +48,11 @@ export const SAMPLE_ALBUMS = [
 		location: 'Tomahawk, Wisconsin',
 		product: '10" D-log home, our Tomahawk plan',
 		summary:
-			'A log home in the woods near Tomahawk, Wisconsin, built in 2013 with 10" D-logs, log trusses and purlins, and covered decks. This is our Tomahawk plan.',
+			'A log home in the woods near Tomahawk, Wisconsin, built in 2013 and 2014 with 10" D-logs, log trusses and purlins, and covered decks. This is our Tomahawk plan.',
 		story: [
-			'We built the log shell of this home with the owners in the fall of 2013, and they finished the rest themselves. The walls are 10" D-logs, with log trusses and purlins holding up the tall ceilings and covered decks wrapped in log work.',
-			'Inside there are 3" thick slab stairs up to the loft, exposed log floor joists, and 2x8 tongue and groove for the loft floor and ceiling. The owners stained and caulked the outside, trimmed the windows and doors with wavy edge pine, and put up the 1x8 tongue and groove inside.',
+			'Jeff, the owner of Classic Log Homes, built the shell of this home personally with his crew: all the log work, the log trusses, the stairs, the roof, everything structural. The work started in the fall of 2013, and by March 2014 the shell was up with the roof on and insulated.',
+			'The owners took it from there and did the finish work themselves: the staining and caulking, the interior walls and doors, the kitchen cabinets, the wavy edge pine trim, and the 1x8 tongue and groove inside.',
+			'The walls are 10" D-logs, with log trusses and purlins holding up the tall ceilings and covered decks wrapped in log work. Inside there are 3" thick slab stairs up to the loft, exposed log floor joists, and 2x8 tongue and groove for the loft floor and ceiling.',
 			'The photos start with the finished home, then go back through the build. The floor plans at the end are our Tomahawk plan, the plan this home was built from.',
 		],
 		// A line from the customer's Google review, with a link to the whole review.
@@ -120,8 +121,10 @@ export const SAMPLE_ALBUMS = [
 			photo('larson', 8, 1800, 1350, "The build: walls up before winter", "D-log walls up over a walkout garage in the snow"),
 			photo('larson', 9, 1800, 1350, "The build: roof trusses in the snow", "Roof trusses set on log walls in winter"),
 			photo('larson', 10, 1800, 1350, "The build: log truss going up", "Forklift lifting at the log truss gable of a D-log home"),
+			photo('larson', 19, 1800, 1350, "The build: rafters going on", "D-log home with a walkout lower level, a man walking across the porch while rafters are set with a telehandler"),
 			photo('larson', 17, 1800, 1350, "The build: log posts and beam for the porch", "Log posts and a log beam framing a porch on a D-log home"),
 			photo('larson', 11, 1800, 1350, "The build: roof on", "D-log home with the roof shingled"),
+			photo('larson', 20, 1800, 1350, "Roof on, from the walkout side", "D-log home with the roof shingled and the porch on log posts, seen from the walkout side"),
 			photo('larson', 18, 1800, 1350, "The build: fireplace going in", "Fireplace being framed inside a D-log home"),
 			photo('larson', 12, 1800, 1350, "Log corners", "Side of a D-log home showing the stacked log corners in winter"),
 		],
@@ -143,9 +146,9 @@ export const SAMPLE_ALBUMS = [
 			url: 'https://www.google.com/maps/reviews/data=!4m6!14m5!1m4!2m3!1sCi9DQUlRQUNvZENodHljRjlvT2xoMVRtaHZNMjh3TVZWa1ltNUlVRlp1T1RWQ05GRRAB!2m1!1s0x880086d3ab82d0d1:0x538d38a8e21d0d04',
 		},
 		photos: [
-			photo('lange', 13, 1455, 1800, "The finished cabin from the lake side", "Finished D-log cabin with a stone chimney up the gable and a deck facing the lake"),
-			photo('lange', 14, 1800, 1350, "The loft and gable windows", "Loft of a log cabin looking at the stone chimney and tall gable windows"),
 			photo('lange', 1, 1350, 1800, "The stone fireplace", "Stone fireplace between D-log walls in a finished log cabin"),
+			photo('lange', 14, 1800, 1350, "The loft and gable windows", "Loft of a log cabin looking at the stone chimney and tall gable windows"),
+			photo('lange', 13, 1455, 1800, "The finished cabin from the lake side", "Finished D-log cabin with a stone chimney up the gable and a deck facing the lake"),
 			photo('lange', 15, 1800, 1350, "Kitchen", "Kitchen in a D-log cabin with log walls and the stone fireplace beyond"),
 			photo('lange', 2, 1800, 1012, "Stained log wall", "Stained D-log wall with windows and stacked log corners"),
 			photo('lange', 3, 1800, 1012, "Stain going on", "Close view of a D-log wall with fresh stain"),
@@ -190,11 +193,12 @@ export const SAMPLE_ALBUMS = [
 		slug: 'log-siding-lake-home-mercer-wisconsin',
 		title: 'Log siding on a lake home',
 		location: 'Mercer, Wisconsin',
-		product: 'Log siding and trim',
+		product: 'Hand-hewn 2x8 tongue and groove log siding, log corners and trim',
 		summary:
-			'A two-story lake home finished in 2024 with our log siding, log outside corners, and window and door trim.',
+			'A two-story lake home sided in 2024 with about 2,000 square feet of our hand-hewn 2" x 8" kiln dried, white pine, tongue and groove log siding, log outside corners, and window and door trim.',
 		story: [
-			'This two-story lake home was sided in 2024 with our log siding, log outside corners, and window and door trim, over a stone base with a metal roof.',
+			'This two-story lake home was sided in 2024 with about 2,000 square feet (3,560 lineal feet) of our hand-hewn 2" x 8" kiln dried, white pine, tongue and groove log siding, over a stone base with a metal roof.',
+			'The outside corners are our pre-notched natural log corners, the windows and doors are trimmed with matching hand-hewn 2x6, and the inside corners are hand-peeled 4x4.',
 		],
 		photos: [
 			photo('mercer', 1, 768, 576, 'Front of the home', 'Two-story lake home with log siding, a stone base and a metal roof'),
@@ -206,6 +210,7 @@ export const SAMPLE_ALBUMS = [
 			photo('mercer', 7, 768, 576, 'Side wall and entry roof', 'Side wall of a lake home with log siding, window trim and a covered entry'),
 			photo('mercer', 8, 768, 576, 'Back wall', 'Back wall of a two-story home with log siding above a stone base'),
 			photo('mercer', 9, 768, 576, 'Log corner under the deck', 'Log outside corner and window trim on a log sided lake home, under the deck'),
+			photo('mercer', 10, 1800, 1092, "The front entry in winter", "Front entry and deck of a log sided lake home in winter"),
 		],
 	},
 	{
@@ -239,12 +244,12 @@ export const SAMPLE_ALBUMS = [
 	{
 		slug: 'log-siding-cabin-remodel-st-louis-missouri',
 		title: 'Log siding inside a cabin remodel',
-		location: 'St. Louis, Missouri',
+		location: 'Catawissa, Missouri, near St. Louis',
 		product: 'Hand-hewn 2x8 tongue and groove log siding and trim',
 		summary:
 			'Hand-hewn 2" x 8" kiln dried, white pine, tongue and groove log siding on the inside walls of a cabin remodel, with trimmed windows and inside corners.',
 		story: [
-			'This cabin remodel used our hand-hewn 2" x 8" kiln dried, white pine, tongue and groove log siding on the inside walls. It was finished with a water-based clear acrylic.',
+			'This cabin remodel in Catawissa, Missouri, southwest of St. Louis, used about 1,250 lineal feet of our hand-hewn 2" x 8" kiln dried, white pine, tongue and groove log siding on the inside walls, with matching hand-hewn 2x4 trim and hand-peeled 4x4 inside corners. It was finished with a water-based clear acrylic.',
 		],
 		photos: [
 			photo('stlouis', 1, 1800, 1350, 'A full wall, finished with a water-based clear acrylic', 'Inside wall covered in log siding with a clear finish'),
@@ -252,6 +257,8 @@ export const SAMPLE_ALBUMS = [
 			photo('stlouis', 3, 1350, 1800, 'Inside corner', 'Inside corner where two log siding walls meet'),
 			photo('stlouis', 4, 1350, 1800, 'Close up', 'Close view of log siding courses with a clear finish'),
 			photo('stlouis', 5, 1800, 1350, 'Outlet block, by others or custom made', 'Electrical outlet set in a wood block in a log siding wall'),
+			photo('stlouis', 6, 1350, 1800, "Siding run up to the lake door", "Hand-hewn log siding on an inside wall beside a sliding door looking out at a lake"),
+			photo('stlouis', 7, 1800, 1350, "Lower level walls", "Hand-hewn log siding on lower level walls"),
 		],
 	},
 	{
@@ -310,16 +317,17 @@ export const SAMPLE_ALBUMS = [
 		slug: 'smooth-log-siding-home-windber-pennsylvania',
 		title: 'Smooth log siding inside a home',
 		location: 'Windber, Pennsylvania',
-		product: 'Smooth 2x8 tongue and groove log siding and trim',
+		product: 'Smooth 2x8 shiplap log siding',
 		summary:
-			'Smooth 2" x 8" kiln dried, white pine, tongue and groove log siding on the inside walls of a home, with window trim and a clear coat.',
+			'Smooth 2x8 shiplap log siding on the inside walls of a home, with window trim and a clear coat.',
 		story: [
-			'This home used our smooth 2" x 8" kiln dried, white pine, tongue and groove log siding on the inside walls, with wood window trim and a clear coat.',
+			'This home used about 800 lineal feet of our smooth 2x8 shiplap log siding on the inside walls, with wood window trim and a clear coat.',
 		],
 		photos: [
 			photo('windber', 1, 1280, 960, 'Window wall with trim', 'Dining area with smooth log siding walls and wood trim around large windows'),
 			photo('windber', 2, 1280, 960, 'Living room', 'Living room with smooth log siding walls'),
 			photo('windber', 3, 1280, 960, 'Smooth finish with a clear coat', 'Room with smooth log siding walls in a clear coat'),
+			photo('windber', 4, 1280, 960, "Dining corner", "Dining corner with smooth log siding walls, a log post and a log table"),
 		],
 	},
 ];
