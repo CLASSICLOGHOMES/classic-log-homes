@@ -48,7 +48,7 @@ const PhotosPage = async () => {
 							priority
 							unoptimized
 							sizes='100vw'
-							className='object-cover object-[50%_45%]'
+							className='object-cover object-center'
 						/>
 						<div className='absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent' />
 						<div className='absolute inset-x-0 bottom-0 space-y-0.5 p-1.25 lg:space-y-1 lg:p-3'>
