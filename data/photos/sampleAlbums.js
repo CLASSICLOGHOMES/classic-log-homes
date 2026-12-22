@@ -43,23 +43,24 @@ export const SAMPLE_PHOTOS_PAGE = {
 
 export const SAMPLE_ALBUMS = [
 	{
-		slug: 'full-log-home-northern-wisconsin',
-		title: 'Full log home on a wooded hillside',
+		slug: 'log-home-rhinelander-tomahawk-wisconsin',
+		title: 'Log home on a wooded hillside',
 		location: 'Rhinelander and Tomahawk area, Wisconsin',
-		product: 'Full log package',
+		product: 'Complete log package',
 		summary:
-			'A full log home with a walkout lower level, built by a repeat customer from one of our log packages.',
+			'A log home with a walkout lower level, built by a repeat customer from one of our complete log packages: structural logs, half-log siding and full log tails.',
 		story: [
-			'This home was built by a repeat customer from one of our full log packages. He has built homes like it around Rhinelander and Tomahawk, Wisconsin.',
+			'This home was built by a repeat customer from one of our complete log packages. The package had all the logs for the house: the structural logs, half-log siding for the walls, and full log tails at the corners.',
+			'He has built homes like it around Rhinelander and Tomahawk, Wisconsin.',
 		],
 		photos: [
-			photo('loghome', 1, 800, 533, 'Front of the home', 'Front of a full log home with log posts, a covered porch and a stone walkout lower level'),
-			photo('loghome', 2, 800, 599, 'At dusk', 'Full log home lit up at dusk, seen from the yard below'),
-			photo('loghome', 3, 800, 533, 'Gable end with log posts', 'Gable end of a full log home with log posts holding the porch roof'),
-			photo('loghome', 4, 800, 533, 'Garage side', 'Garage side of a full log home with two garage doors and log walls'),
+			photo('loghome', 1, 800, 533, 'Front of the home', 'Front of a log home with log posts, a covered porch and a stone walkout lower level'),
+			photo('loghome', 2, 800, 599, 'At dusk', 'Log home lit up at dusk, seen from the yard below'),
+			photo('loghome', 3, 800, 533, 'Gable end with log posts', 'Gable end of a log home with log posts holding the porch roof'),
+			photo('loghome', 4, 800, 533, 'Garage side', 'Garage side of a log home with two garage doors and log walls'),
 			photo('loghome', 5, 800, 533, 'Covered porch and log corners', 'Covered porch of a log home with stacked log corners and a log post'),
 			photo('loghome', 6, 800, 533, 'Log corners at the side entry', 'Close view of stacked log corners beside the side entry of a log home'),
-			photo('loghome', 7, 800, 533, 'The porch', 'Porch of a full log home with chairs along the log wall'),
+			photo('loghome', 7, 800, 533, 'The porch', 'Porch of a log home with chairs along the log wall'),
 			photo('loghome', 8, 800, 533, 'Lower patio', 'Lower patio under the porch with log posts on stone bases'),
 			photo('loghome', 9, 800, 533, 'Great room and loft', 'Great room of a log home with a log beam, loft railing and log walls'),
 			photo('loghome', 10, 800, 533, 'Living room', 'Living room of a log home with a wood stove and tall log walls'),
@@ -121,11 +122,11 @@ export const SAMPLE_ALBUMS = [
 		slug: 'log-siding-cabin-remodel-st-louis-missouri',
 		title: 'Log siding inside a cabin remodel',
 		location: 'St. Louis, Missouri',
-		product: 'Tongue and groove log siding and trim',
+		product: 'Hand-hewn 2x8 tongue and groove log siding and trim',
 		summary:
-			'Tongue and groove log siding on the inside walls of a cabin remodel, with trimmed windows and inside corners.',
+			'Hand-hewn 2" x 8" kiln dried, white pine, tongue and groove log siding on the inside walls of a cabin remodel, with trimmed windows and inside corners.',
 		story: [
-			'This cabin remodel used our tongue and groove log siding on the inside walls. It was finished with a water-based clear acrylic.',
+			'This cabin remodel used our hand-hewn 2" x 8" kiln dried, white pine, tongue and groove log siding on the inside walls. It was finished with a water-based clear acrylic.',
 		],
 		photos: [
 			photo('stlouis', 1, 1800, 1350, 'A full wall, finished with a water-based clear acrylic', 'Inside wall covered in log siding with a clear finish'),
@@ -191,11 +192,11 @@ export const SAMPLE_ALBUMS = [
 		slug: 'smooth-log-siding-home-windber-pennsylvania',
 		title: 'Smooth log siding inside a home',
 		location: 'Windber, Pennsylvania',
-		product: 'Smooth log siding and trim',
+		product: 'Smooth 2x8 tongue and groove log siding and trim',
 		summary:
-			'Smooth finish log siding on the inside walls of a home, with window trim and a clear coat.',
+			'Smooth 2" x 8" kiln dried, white pine, tongue and groove log siding on the inside walls of a home, with window trim and a clear coat.',
 		story: [
-			'This home used our smooth finish log siding on the inside walls, with wood window trim and a clear coat.',
+			'This home used our smooth 2" x 8" kiln dried, white pine, tongue and groove log siding on the inside walls, with wood window trim and a clear coat.',
 		],
 		photos: [
 			photo('windber', 1, 1280, 960, 'Window wall with trim', 'Dining area with smooth log siding walls and wood trim around large windows'),
