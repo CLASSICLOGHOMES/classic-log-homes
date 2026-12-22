@@ -52,7 +52,7 @@ export const SAMPLE_ALBUMS = [
 		story: [
 			'The owners came to our showroom, saw the hand-scribed log work, and asked Jeff Glaza, the owner of Classic Log Homes, to build their home. Jeff had already decided to stop building and put his time into design and helping others build their own, but they talked him into one more. It is the last home he built for a customer.',
 			'Jeff and his crew set up camp at the site, two and a half hours north, in the fall of 2013 and put up the shell: all the log work, the log trusses, the stairs and the roof, everything structural. By March 2014 it was up, roofed and insulated. The owners handled the permits and Jeff organized the trades.',
-			'Bryan Hoffman, a roofer at the time who wanted to build his own log home, worked on all the log work and learned log building on this job. He went on to become one of our best builders. Jeff\'s friend Todd, who learned to hand scribe logs alongside Jeff, helped with the trusses and the log work into early fall. Weather Control Heating & Cooling of Merrill, Wisconsin did the heating and cooling, and the electrician from Tomahawk had the wires pulled and ready as the holes were drilled.',
+			'Bryan Hoffman, a roofer at the time who wanted to build his own log home, worked on all the log work and learned log building on this job. He went on to become one of our best builders. Jeff\'s friend Todd, who learned to hand scribe logs alongside Jeff, helped with the trusses and the log work into early fall. Weather Control Heating & Cooling of Merrill, Wisconsin did the heating and cooling, and Robin Myre Electrical Contracting of Tomahawk had the wires pulled and ready as the holes were drilled.',
 			'The roof is built up over the log purlins: 2x8 tongue and groove for the ceiling, a synthetic roofing layer over that for water protection, horizontal 2x4s every 2 feet fastened to the purlins with timber screws, then 2x8 rafters on top filled with spray foam, with an air space under the roof sheathing.',
 			'The owners took it from there and did the finish work themselves: the staining and caulking, the interior walls and doors, the kitchen cabinets, the railings, the wavy edge pine trim, and the 1x8 tongue and groove inside.',
 			'The walls are 10" D-logs, with log trusses and purlins holding up the tall ceilings and covered decks wrapped in log work. Inside there are 3" thick slab stairs up to the loft, exposed log floor joists, and 2x8 tongue and groove for the loft floor.',
@@ -67,6 +67,7 @@ export const SAMPLE_ALBUMS = [
 		// When this job has a floor plan page on the site, name it here and the
 		// page shows a "See the floor plan" link:
 		// floorPlan: { slug: 'sportsman-log-cabin', title: 'Sportsman Log Cabin' },
+		floorPlan: { slug: 'the-tomahawk', title: 'The Tomahawk' },
 		photos: [
 			photo('revolinski', 23, 960, 960, "The finished home", "D-log home near Tomahawk, Wisconsin with log trusses over a covered deck, seen from the lawn"),
 			photo('revolinski', 24, 960, 960, "The front entry", "Front entry of a D-log home with a log truss over the steps"),
