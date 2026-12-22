@@ -69,7 +69,9 @@ const SubmitContactForm = ({
 				setError(result.message || 'Something went wrong. Try again.');
 			}
 		} catch (err) {
-			setError('Failed to send message. Please try again.');
+			setError(
+				"Sorry, your message didn't go through. Please text or call Jeff at (715) 887-2550.",
+			);
 		} finally {
 			setIsLoading(false);
 		}
