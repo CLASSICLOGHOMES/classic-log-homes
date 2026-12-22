@@ -8,6 +8,7 @@
 //
 // The shape every page expects:
 //   album = { slug, title, location, product, summary, story[], credit?,
+//             review?{ quote, name, url }, floorPlan?{ slug, title },
 //             photos[{ src, thumb, width, height, caption, alt }] }
 
 import { SAMPLE_ALBUMS, SAMPLE_PHOTOS_PAGE } from '@/data/photos/sampleAlbums';

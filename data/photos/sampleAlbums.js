@@ -1,7 +1,7 @@
 // data/photos/sampleAlbums.js
 //
 // TEST CONTENT for the photo page.
-// These three albums exist so the page can be looked at and tried before the
+// These albums exist so the page can be looked at and tried before the
 // albums are set up in Sanity Studio. Once albums are added in the Studio,
 // utils/photos/getAlbums.js reads them from there and this file (and the
 // pictures in /public/photos-test) can be deleted.
@@ -26,7 +26,7 @@ const photo = (name, n, width, height, caption, alt) => {
 export const SAMPLE_PHOTOS_PAGE = {
 	heading: 'Job Photos',
 	intro:
-		'Homes and cabins built or sided with logs from Classic Log Homes. Pick a job to see it up close.',
+		'Homes and cabins built or sided with logs from Classic Log Homes, many of them do-it-yourself (DIY) builds by the owners. Pick a job to see it up close.',
 	// The big picture across the top of the photo page.
 	featureImage: {
 		src: `${FOLDER}/photos-banner.jpg`,
@@ -35,13 +35,131 @@ export const SAMPLE_PHOTOS_PAGE = {
 		alt: 'Lake lodge in Rome, Wisconsin with log siding, wavy edge siding and board and batten from Classic Log Homes',
 	},
 	seo: {
-		title: 'Log Home and Log Siding Photos',
+		title: 'Log Home, DIY Cabin and Log Siding Photos',
 		description:
-			'Photos of log homes, cabins and log siding jobs built with hand-peeled Wisconsin pine logs and siding from Classic Log Homes.',
+			'Photos of log homes, DIY log cabins and log siding jobs built with hand-peeled Wisconsin pine logs and siding from Classic Log Homes.',
 	},
 };
 
 export const SAMPLE_ALBUMS = [
+	{
+		slug: 'revolinski-log-home-tomahawk-wisconsin',
+		title: 'The Revolinski log home',
+		location: 'Tomahawk, Wisconsin',
+		product: '10" D-log home, our Tomahawk plan',
+		summary:
+			'A log home in the woods near Tomahawk, Wisconsin, built in 2013 with 10" D-logs, log trusses and purlins, and covered decks. This is our Tomahawk plan.',
+		story: [
+			'We built the log shell of this home with the owners in the fall of 2013, and they finished the rest themselves. The walls are 10" D-logs, with log trusses and purlins holding up the tall ceilings and covered decks wrapped in log work.',
+			'Inside there are 3" thick slab stairs up to the loft, exposed log floor joists, and 2x8 tongue and groove for the loft floor and ceiling. The owners stained and caulked the outside, trimmed the windows and doors with wavy edge pine, and put up the 1x8 tongue and groove inside.',
+			'The photos start with the finished home, then go back through the build. The floor plans at the end are our Tomahawk plan, the plan this home was built from.',
+		],
+		// A line from the customer's Google review, with a link to the whole review.
+		review: {
+			quote: 'Our guests are taken aback by the beauty of our cabin.',
+			name: 'Revolinski',
+			url: 'https://www.google.com/maps/reviews/data=!4m6!14m5!1m4!2m3!1sCi9DQUlRQUNvZENodHljRjlvT2pkTWRsRmFlRjlWU0ZGdk9IQnROV3RUWjNoR1FuYxAB!2m1!1s0x880086d3ab82d0d1:0x538d38a8e21d0d04',
+		},
+		// When this job has a floor plan page on the site, name it here and the
+		// page shows a "See the floor plan" link:
+		// floorPlan: { slug: 'sportsman-log-cabin', title: 'Sportsman Log Cabin' },
+		photos: [
+			photo('revolinski', 23, 960, 960, "The finished home", "D-log home near Tomahawk, Wisconsin with log trusses over a covered deck, seen from the lawn"),
+			photo('revolinski', 24, 960, 960, "The front entry", "Front entry of a D-log home with a log truss over the steps"),
+			photo('revolinski', 1, 1800, 1350, "From the side", "D-log home near Tomahawk, Wisconsin with a covered wraparound deck on log posts"),
+			photo('revolinski', 3, 1800, 1350, "From the woods", "D-log home with log trusses and a covered deck seen through the trees"),
+			photo('revolinski', 4, 1800, 1350, "The covered deck", "Covered deck on a D-log home with a tongue and groove ceiling"),
+			photo('revolinski', 5, 1350, 1800, "Log posts and beams over the deck", "Log posts and beams holding the roof over a deck with a log railing"),
+			photo('revolinski', 6, 1800, 1350, "Kitchen", "Kitchen in a D-log home with log walls and a tongue and groove ceiling"),
+			photo('revolinski', 7, 1800, 1350, "Main-level bedroom", "Bedroom in a D-log home with flat log walls and a log bed"),
+			photo('revolinski', 8, 1800, 1350, "Looking down from the loft", "View down the loft stairs in a log home"),
+			photo('revolinski', 9, 1800, 1350, "The 3\" slab stairs going in", "Slab wood stair treads being built in a log home"),
+			photo('revolinski', 10, 1800, 1350, "The build: setting a log truss", "Telehandler setting a log truss next to D-log walls"),
+			photo('revolinski', 11, 1800, 1350, "The build: log walls up over the walkout", "D-log walls going up over a walkout lower level with deck piers"),
+			photo('revolinski', 12, 1800, 1350, "The build: log trusses standing", "Log trusses standing on D-log walls with a lift beside the house"),
+			photo('revolinski', 13, 1800, 1350, "The build: loft floor and gable truss", "Loft floor and a gable log truss during the build"),
+			photo('revolinski', 14, 1800, 1350, "The build: rafters going on", "D-log home with rafters going on and a telehandler lifting material"),
+			photo('revolinski', 15, 1800, 1350, "The build: roof boards", "Roof boards going on a D-log home"),
+			photo('revolinski', 16, 1800, 1350, "The build: log frame for the covered deck", "Log posts and trusses framing the covered deck"),
+			photo('revolinski', 17, 1800, 1350, "The build: first snow", "D-log home with the roof on and the first snow on the ground"),
+			photo('revolinski', 18, 1800, 1350, "The build: fall colors", "Log home under construction seen through fall trees"),
+			photo('revolinski', 19, 1132, 740, "The Tomahawk plan, 3D view", "3D drawing of the Tomahawk log home plan"),
+			photo('revolinski', 20, 831, 719, "The Tomahawk plan: main floor", "Main floor plan of the Tomahawk log home"),
+			photo('revolinski', 21, 872, 564, "The Tomahawk plan: loft", "Loft floor plan of the Tomahawk log home"),
+			photo('revolinski', 22, 881, 572, "The Tomahawk plan: lower level", "Lower level floor plan of the Tomahawk log home"),
+		],
+	},
+	{
+		slug: 'larson-diy-log-home-danbury-wisconsin',
+		title: 'The Larson DIY log home',
+		location: 'Danbury, Wisconsin',
+		product: 'DIY log home, 10" D-logs, our Webb Lake plan',
+		summary:
+			'A do-it-yourself (DIY) log home near Danbury, Wisconsin, built by the owners from our 10" D-log package.',
+		story: [
+			'This is a do-it-yourself build: the owners built this home themselves. We drew the plans and supplied the log package: 10" double-peeled D-logs for the outside walls, log truss and post logs, and cedar character posts for the back porch.',
+			'The slab went in during the summer of 2013, the logs were delivered that October, and the roof was on the next spring. The photos start with the finished home, then go back through the build. The plan is our Webb Lake.',
+		],
+		review: {
+			quote: 'The D-logs were easy to work with and stacked nicely.',
+			name: 'Larson',
+			url: 'https://www.google.com/maps/reviews/data=!4m6!14m5!1m4!2m3!1sCi9DQUlRQUNvZENodHljRjlvT25sMFVGSjRNMFY1WWxKZlUxZ3pkM2d5VFhWRE5tYxAB!2m1!1s0x880086d3ab82d0d1:0x538d38a8e21d0d04',
+		},
+		photos: [
+			photo('larson', 1, 1800, 852, "The finished home in winter", "D-log home with a log truss gable and a covered deck in the snow"),
+			photo('larson', 13, 1800, 852, "Great room and stone fireplace", "Great room of a D-log home with a stone fireplace and log beams overhead"),
+			photo('larson', 2, 1800, 1350, "Stained, with the back porch", "Stained D-log home with a covered back porch on log posts"),
+			photo('larson', 3, 1800, 1350, "Porch roof and log brace", "Underside of a porch roof with a log brace on a stained log home"),
+			photo('larson', 4, 1800, 1350, "From the driveway", "D-log home with a log truss gable over a walkout garage"),
+			photo('larson', 5, 1800, 1350, "The build: slab with in-floor heat tubing", "Concrete slab forms with in-floor heat tubing laid out"),
+			photo('larson', 6, 1800, 1350, "The build: logs delivered", "Truck load of logs and a forklift on the driveway"),
+			photo('larson', 7, 1800, 1350, "The build: first log courses", "First courses of D-logs set on the foundation"),
+			photo('larson', 14, 1800, 1350, "The build: a log corner cut on site", "First course of D-logs at a corner with a circular saw sitting on the log"),
+			photo('larson', 15, 1800, 1350, "The build: inside the first walls", "Three men standing inside the first courses of 10 inch D-log walls"),
+			photo('larson', 16, 1800, 1350, "The build: walls going up over the walkout", "D-log walls going up over a walkout lower level in late fall"),
+			photo('larson', 8, 1800, 1350, "The build: walls up before winter", "D-log walls up over a walkout garage in the snow"),
+			photo('larson', 9, 1800, 1350, "The build: roof trusses in the snow", "Roof trusses set on log walls in winter"),
+			photo('larson', 10, 1800, 1350, "The build: log truss going up", "Forklift lifting at the log truss gable of a D-log home"),
+			photo('larson', 17, 1800, 1350, "The build: log posts and beam for the porch", "Log posts and a log beam framing a porch on a D-log home"),
+			photo('larson', 11, 1800, 1350, "The build: roof on", "D-log home with the roof shingled"),
+			photo('larson', 18, 1800, 1350, "The build: fireplace going in", "Fireplace being framed inside a D-log home"),
+			photo('larson', 12, 1800, 1350, "Log corners", "Side of a D-log home showing the stacked log corners in winter"),
+		],
+	},
+	{
+		slug: 'lange-diy-log-cabin-tony-wisconsin',
+		title: 'The Lange DIY log cabin',
+		location: 'Tony, Wisconsin',
+		product: 'DIY log cabin, 10" D-logs',
+		summary:
+			'A do-it-yourself (DIY) log cabin on a lake near Tony, Wisconsin. The owners were not carpenters; they built it themselves on weekends from our 10" D-log package.',
+		story: [
+			'The owners were not carpenters, and they built this 30 x 40 cabin themselves, on weekends, over about a year. We went out, worked with them to get the first logs up, and they took it from there.',
+			'The logs are our 10" D-log package. The photos start with the finished cabin, then go back through the build.',
+		],
+		review: {
+			quote: 'We love our log cabin!',
+			name: 'Lange',
+			url: 'https://www.google.com/maps/reviews/data=!4m6!14m5!1m4!2m3!1sCi9DQUlRQUNvZENodHljRjlvT2xoMVRtaHZNMjh3TVZWa1ltNUlVRlp1T1RWQ05GRRAB!2m1!1s0x880086d3ab82d0d1:0x538d38a8e21d0d04',
+		},
+		photos: [
+			photo('lange', 13, 1455, 1800, "The finished cabin from the lake side", "Finished D-log cabin with a stone chimney up the gable and a deck facing the lake"),
+			photo('lange', 14, 1800, 1350, "The loft and gable windows", "Loft of a log cabin looking at the stone chimney and tall gable windows"),
+			photo('lange', 1, 1350, 1800, "The stone fireplace", "Stone fireplace between D-log walls in a finished log cabin"),
+			photo('lange', 15, 1800, 1350, "Kitchen", "Kitchen in a D-log cabin with log walls and the stone fireplace beyond"),
+			photo('lange', 2, 1800, 1012, "Stained log wall", "Stained D-log wall with windows and stacked log corners"),
+			photo('lange', 3, 1800, 1012, "Stain going on", "Close view of a D-log wall with fresh stain"),
+			photo('lange', 4, 1800, 1350, "The build: log walls up on the hill", "D-log cabin walls going up over a walkout lower level in the fall"),
+			photo('lange', 5, 1800, 1350, "The build: a D-log, end on", "End of a D-log on the subfloor with the lake behind"),
+			photo('lange', 6, 1800, 1350, "The build: logs on the deck, lake beyond", "Bundles of logs on the subfloor with a lake view"),
+			photo('lange', 7, 1800, 1350, "The build: log wall inside", "Inside of a D-log wall under a window with electrical boxes cut in"),
+			photo('lange', 8, 1350, 1800, "The build: fireplace going in", "Fireplace being built between tall gable windows in a log cabin"),
+			photo('lange', 9, 1800, 1350, "The build: slab stairs going in", "Slab wood stairs being built inside a log cabin"),
+			photo('lange', 10, 1800, 1350, "The build: loft floor", "Loft floor going in under the roof trusses of a log cabin"),
+			photo('lange', 11, 1800, 1350, "The build: the loft", "Loft of a log cabin with gable windows during the build"),
+			photo('lange', 12, 640, 480, "Stairs to the loft", "Slab wood stairs to the loft in a log cabin"),
+		],
+	},
 	{
 		slug: 'log-home-rhinelander-tomahawk-wisconsin',
 		title: 'Log home on a wooded hillside',

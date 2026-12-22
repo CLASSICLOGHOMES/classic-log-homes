@@ -89,6 +89,45 @@ const AlbumPage = async ({ params }) => {
 								</p>
 							)}
 
+							{album.review?.quote && (
+								<figure className='border-l-4 border-gold pl-1 lg:pl-1.25'>
+									<blockquote className='text-paragraph-lg italic'>
+										&ldquo;{album.review.quote}&rdquo;
+									</blockquote>
+									<figcaption className='pt-0.5 text-paragraph text-white/70'>
+										{[album.review.name, album.location]
+											.filter(Boolean)
+											.join(', ')}
+										{album.review.url && (
+											<>
+												{'  |  '}
+												<a
+													href={album.review.url}
+													target='_blank'
+													rel='noopener noreferrer'
+													className='font-[600] text-gold underline'
+												>
+													Read the full review on Google
+												</a>
+											</>
+										)}
+									</figcaption>
+								</figure>
+							)}
+
+							{album.floorPlan?.slug && (
+								<p className='text-paragraph'>
+									<Link
+										href={`/floor-plans/${album.floorPlan.slug}`}
+										className='font-[600] text-gold underline'
+									>
+										See the floor plan
+										{album.floorPlan.title ? `: ${album.floorPlan.title}` : ''}{' '}
+										&rarr;
+									</Link>
+								</p>
+							)}
+
 							<div className='flex flex-wrap items-center gap-1'>
 								<ShareButton
 									path={albumPath}
