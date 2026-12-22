@@ -138,13 +138,13 @@ export const SAMPLE_ALBUMS = [
 	},
 	{
 		slug: 'log-siding-lake-cottage-montello-wisconsin',
-		title: 'Before and after: log siding on a lake cottage',
+		title: 'Before and after: hand-hewn log siding on a lake cottage',
 		location: 'Montello, Wisconsin',
-		product: 'Log siding and trim',
+		product: 'Hand-hewn 2x8 shiplap log siding and trim',
 		summary:
-			'A lake cottage that went from plain lap siding to log siding and trim.',
+			'A lake cottage that went from plain lap siding to our hand-hewn 2x8 shiplap log siding and trim.',
 		story: [
-			'This lake cottage had plain lap siding. The owner covered it with our log siding and trim. It is an older job, and it shows what log siding can do for a cottage or cabin you already have.',
+			'This lake cottage had plain lap siding. The owner covered it with our hand-hewn 2x8 shiplap log siding and trim. It is an older job, and it shows what log siding can do for a cottage or cabin you already have.',
 		],
 		photos: [
 			photo('montello', 1, 512, 384, 'After: the lake side', 'Lake cottage window wall covered in log siding'),
@@ -154,14 +154,14 @@ export const SAMPLE_ALBUMS = [
 		],
 	},
 	{
-		slug: 'log-siding-home-pennsylvania',
-		title: 'Log siding on a home',
-		location: 'Pennsylvania',
-		product: 'Log siding',
+		slug: 'smooth-log-siding-home-union-city-pennsylvania',
+		title: 'Smooth log siding on a home',
+		location: 'Union City, Pennsylvania',
+		product: 'Smooth 2x8 shiplap log siding',
 		summary:
-			'A two-story home on a hill, sided with our log siding over house wrap.',
+			'A two-story home on a hill, sided with our smooth 2x8 shiplap log siding over house wrap.',
 		story: [
-			'This home in Pennsylvania was sided with our log siding. The owners sent these photos, from the siding going on through the first winter.',
+			'This home in Union City, Pennsylvania was sided with our smooth 2x8 shiplap log siding. The owners sent these photos, from the siding going on through the first winter.',
 		],
 		photos: [
 			photo('pa', 1, 640, 480, 'In the fall, from the front', 'Two-story home with log siding and a wraparound deck in the fall'),
