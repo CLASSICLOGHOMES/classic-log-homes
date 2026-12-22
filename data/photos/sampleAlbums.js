@@ -50,9 +50,12 @@ export const SAMPLE_ALBUMS = [
 		summary:
 			'A log home in the woods near Tomahawk, Wisconsin, built in 2013 and 2014 with 10" D-logs, log trusses and purlins, and covered decks. This is our Tomahawk plan.',
 		story: [
-			'Jeff, the owner of Classic Log Homes, built the shell of this home personally with his crew: all the log work, the log trusses, the stairs, the roof, everything structural. The work started in the fall of 2013, and by March 2014 the shell was up with the roof on and insulated.',
-			'The owners took it from there and did the finish work themselves: the staining and caulking, the interior walls and doors, the kitchen cabinets, the wavy edge pine trim, and the 1x8 tongue and groove inside.',
-			'The walls are 10" D-logs, with log trusses and purlins holding up the tall ceilings and covered decks wrapped in log work. Inside there are 3" thick slab stairs up to the loft, exposed log floor joists, and 2x8 tongue and groove for the loft floor and ceiling.',
+			'The owners came to our showroom, saw the hand-scribed log work, and asked Jeff Glaza, the owner of Classic Log Homes, to build their home. Jeff had already decided to stop building and put his time into design and helping others build their own, but they talked him into one more. It is the last home he built for a customer.',
+			'Jeff and his crew set up camp at the site, two and a half hours north, in the fall of 2013 and put up the shell: all the log work, the log trusses, the stairs and the roof, everything structural. By March 2014 it was up, roofed and insulated. The owners handled the permits and Jeff organized the trades.',
+			'Bryan Hoffman, a roofer at the time who wanted to build his own log home, worked on all the log work and learned log building on this job. He went on to become one of our best builders. Jeff\'s friend Todd, who learned to hand scribe logs alongside Jeff, helped with the trusses and the log work into early fall. Weather Control Heating & Cooling of Merrill, Wisconsin did the heating and cooling, and the electrician from Tomahawk had the wires pulled and ready as the holes were drilled.',
+			'The roof is built up over the log purlins: 2x8 tongue and groove for the ceiling, a synthetic roofing layer over that for water protection, horizontal 2x4s every 2 feet fastened to the purlins with timber screws, then 2x8 rafters on top filled with spray foam, with an air space under the roof sheathing.',
+			'The owners took it from there and did the finish work themselves: the staining and caulking, the interior walls and doors, the kitchen cabinets, the railings, the wavy edge pine trim, and the 1x8 tongue and groove inside.',
+			'The walls are 10" D-logs, with log trusses and purlins holding up the tall ceilings and covered decks wrapped in log work. Inside there are 3" thick slab stairs up to the loft, exposed log floor joists, and 2x8 tongue and groove for the loft floor.',
 			'The photos start with the finished home, then go back through the build. The floor plans at the end are our Tomahawk plan, the plan this home was built from.',
 		],
 		// A line from the customer's Google review, with a link to the whole review.
@@ -155,6 +158,7 @@ export const SAMPLE_ALBUMS = [
 			photo('lange', 4, 1800, 1350, "The build: log walls up on the hill", "D-log cabin walls going up over a walkout lower level in the fall"),
 			photo('lange', 5, 1800, 1350, "The build: a D-log, end on", "End of a D-log on the subfloor with the lake behind"),
 			photo('lange', 6, 1800, 1350, "The build: logs on the deck, lake beyond", "Bundles of logs on the subfloor with a lake view"),
+			photo('lange', 16, 1800, 1350, "The build: the first log corner", "First log corner set on the subfloor of a D-log cabin"),
 			photo('lange', 7, 1800, 1350, "The build: log wall inside", "Inside of a D-log wall under a window with electrical boxes cut in"),
 			photo('lange', 8, 1350, 1800, "The build: fireplace going in", "Fireplace being built between tall gable windows in a log cabin"),
 			photo('lange', 9, 1800, 1350, "The build: slab stairs going in", "Slab wood stairs being built inside a log cabin"),
@@ -202,6 +206,7 @@ export const SAMPLE_ALBUMS = [
 		],
 		photos: [
 			photo('mercer', 1, 768, 576, 'Front of the home', 'Two-story lake home with log siding, a stone base and a metal roof'),
+			photo('mercer', 10, 1800, 1092, "The front entry in winter", "Front entry and deck of a log sided lake home in winter"),
 			photo('mercer', 2, 768, 576, 'Deck corner', 'Corner of a log sided lake home with an upper deck and stairs'),
 			photo('mercer', 3, 768, 576, 'Garage side', 'Garage side of a lake home with log siding'),
 			photo('mercer', 4, 768, 576, 'Covered entry', 'Covered front entry of a lake home with log siding on both sides'),
@@ -210,7 +215,6 @@ export const SAMPLE_ALBUMS = [
 			photo('mercer', 7, 768, 576, 'Side wall and entry roof', 'Side wall of a lake home with log siding, window trim and a covered entry'),
 			photo('mercer', 8, 768, 576, 'Back wall', 'Back wall of a two-story home with log siding above a stone base'),
 			photo('mercer', 9, 768, 576, 'Log corner under the deck', 'Log outside corner and window trim on a log sided lake home, under the deck'),
-			photo('mercer', 10, 1800, 1092, "The front entry in winter", "Front entry and deck of a log sided lake home in winter"),
 		],
 	},
 	{
