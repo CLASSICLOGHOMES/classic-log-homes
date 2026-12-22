@@ -7,6 +7,7 @@
 import { fetchContent } from '@/utils/cms/fetchContent';
 import { fetchSeoSettings } from '@/utils/cms/fetchSeoSettings';
 import { buildSitemapEntries } from '@/utils/seo/buildSitemapEntries';
+import { getAlbums } from '@/utils/photos/getAlbums';
 
 const SITEMAP_QUERY = `{
   "home": *[_type == "homePage" && _id == "homePage"][0]{ _updatedAt },
@@ -37,5 +38,6 @@ export default async function sitemap() {
 		siteUrl,
 		home: content.home,
 		plans: content.plans,
+		albums: await getAlbums(),
 	});
 }
