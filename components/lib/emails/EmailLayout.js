@@ -1,5 +1,5 @@
 // /emails/EmailLayout.js
-import { Html, Head, Preview, Body, Container, Section, Img, Link, Text } from '@react-email/components';
+import { Html, Head, Preview, Body, Container, Section, Img, Text } from '@react-email/components';
 
 // Shared shell for every client's transactional emails.
 // Per-client look is driven entirely by the `branding` object (colors, logo, name) —
@@ -24,15 +24,6 @@ export function EmailLayout({ branding, previewText, footer, children }) {
 					<Section style={body(colors)}>{children}</Section>
 
 					<Section style={footerWrap(colors)}>{footer}</Section>
-
-					<Section style={poweredBy}>
-						<Link
-							href='https://www.latzwebdesign.com'
-							style={poweredByLink}
-						>
-							Powered by <strong>Latz Web Design</strong>
-						</Link>
-					</Section>
 				</Container>
 			</Body>
 		</Html>
@@ -87,18 +78,3 @@ const footerWrap = (colors) => ({
 	padding: '24px',
 	textAlign: 'center',
 });
-
-const poweredBy = {
-	textAlign: 'center',
-	padding: '20px 24px',
-	fontSize: '12px',
-	color: '#9ca3af',
-	backgroundColor: '#f9fafb',
-	borderTop: '1px solid #e5e7eb',
-};
-
-const poweredByLink = {
-	color: '#6b7280',
-	textDecoration: 'none',
-	fontWeight: 500,
-};
