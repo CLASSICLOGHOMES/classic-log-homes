@@ -1,0 +1,410 @@
+'use client';
+
+// The log package calculator. A visitor types in a size, picks a log, and
+// sees a ballpark right away. The line-by-line list comes after they say
+// who they are, which is what turns a visitor playing with numbers into
+// someone Jeff can follow up with.
+//
+// MOCK-UP: the "send me the list" form does not send anything yet. It only
+// opens the list on the page.
+
+import { useMemo, useState } from 'react';
+
+import { LOG_STYLES, PRICES_AS_OF, SCREWS } from '@/data/calculator/prices';
+import {
+	DEFAULT_INPUT,
+	cornerChoices,
+	figurePackage,
+	findLog,
+	gableChoices,
+} from '@/utils/calculator/figurePackage';
+
+const dollars = (n, cents = false) =>
+	n.toLocaleString('en-US', {
+		style: 'currency',
+		currency: 'USD',
+		minimumFractionDigits: cents ? 2 : 0,
+		maximumFractionDigits: cents ? 2 : 0,
+	});
+
+const field =
+	'w-full px-0.75 py-0.5 border border-black/60 rounded bg-white text-paragraph-sm text-black focus:outline-none focus:border-black';
+const labelText = 'block mb-0.25 text-paragraph-sm font-[700] text-black';
+const help = 'mt-0.25 text-[0.8rem] leading-snug text-black/65';
+
+const GABLE_WORDS = {
+	none: 'None (framed gables, or figure them later)',
+	siding: 'Half-log siding to match the walls',
+	full: 'Full logs to match the walls',
+};
+const CORNER_WORDS = {
+	none: 'Butt and pass, cut on site (no charge)',
+	natural: 'Natural tails (log ends left round)',
+	dovetail: 'Dovetails, pre-cut',
+};
+
+const NumberBox = ({ id, label, unit, value, onChange, min, max, step = 1, note }) => (
+	<div>
+		<label htmlFor={id} className={labelText}>
+			{label}
+		</label>
+		<div className='flex items-center gap-0.5'>
+			<input
+				id={id}
+				type='number'
+				inputMode='decimal'
+				min={min}
+				max={max}
+				step={step}
+				value={value}
+				onChange={(e) => onChange(e.target.value)}
+				className={field}
+			/>
+			{unit && <span className='text-paragraph-sm text-black/70'>{unit}</span>}
+		</div>
+		{note && <p className={help}>{note}</p>}
+	</div>
+);
+
+const Check = ({ id, checked, onChange, children, note }) => (
+	<label htmlFor={id} className='flex cursor-pointer items-start gap-0.5'>
+		<input
+			id={id}
+			type='checkbox'
+			checked={checked}
+			onChange={(e) => onChange(e.target.checked)}
+			className='mt-[0.3rem] size-[1.05rem] shrink-0 accent-[#704D02]'
+		/>
+		<span>
+			<span className='block text-paragraph-sm font-[600] text-black'>{children}</span>
+			{note && <span className='block text-[0.8rem] leading-snug text-black/65'>{note}</span>}
+		</span>
+	</label>
+);
+
+const Lines = ({ title, lines, total }) => (
+	<div>
+		<h3 className='!text-[1.15rem] font-[700] text-white'>{title}</h3>
+		<div className='mt-0.5 divide-y divide-white/15 border-y border-white/15'>
+			{lines.map((line) => (
+				<div key={line.key} className='grid grid-cols-[1fr_auto] gap-x-1 py-0.75'>
+					<div>
+						<p className='text-paragraph font-[700]'>{line.label}</p>
+						<p className='text-paragraph-sm opacity-75'>{line.detail}</p>
+						<p className='text-paragraph-sm text-gold'>
+							{line.qty.toLocaleString()} {line.unit} x {dollars(line.price, true)}
+						</p>
+					</div>
+					<p className='text-paragraph font-[700] tabular-nums'>{dollars(line.total, true)}</p>
+				</div>
+			))}
+		</div>
+		<p className='mt-0.5 flex justify-between text-paragraph font-[700]'>
+			<span>{title} total</span>
+			<span className='tabular-nums'>{dollars(total, true)}</span>
+		</p>
+	</div>
+);
+
+const PackageCalculator = ({ phone = '715-887-2550' }) => {
+	const [input, setInput] = useState(DEFAULT_INPUT);
+	const [who, setWho] = useState({ name: '', email: '', phone: '', where: '' });
+	const [unlocked, setUnlocked] = useState(false);
+	const [formNote, setFormNote] = useState('');
+
+	const set = (key) => (value) => setInput((old) => ({ ...old, [key]: value }));
+
+	// Changing the log style resets the size, and drops a gable or corner
+	// choice that the new log does not allow.
+	const tidy = (next) => {
+		const { style, size } = findLog(next.style, next.size);
+		const gables = gableChoices(style.id, size.id);
+		const cornersOk = cornerChoices(style.id, size.id);
+		return {
+			...next,
+			size: size.id,
+			gable: gables.includes(next.gable) ? next.gable : 'none',
+			cornerStyle: cornersOk.includes(next.cornerStyle) ? next.cornerStyle : 'none',
+		};
+	};
+	const setStyle = (styleId) =>
+		setInput((old) => {
+			const style = LOG_STYLES.find((s) => s.id === styleId);
+			return tidy({ ...old, style: styleId, size: style.defaultSize });
+		});
+	const setSize = (sizeId) => setInput((old) => tidy({ ...old, size: sizeId }));
+
+	const result = useMemo(() => figurePackage(input), [input]);
+	const { style, size } = findLog(input.style, input.size);
+	const gables = gableChoices(style.id, size.id);
+	const cornerList = cornerChoices(style.id, size.id);
+	const digits = phone.replace(/\D/g, '');
+
+	const askForList = (e) => {
+		e.preventDefault();
+		if (!who.name.trim() || (!who.email.trim() && !who.phone.trim())) {
+			setFormNote('Please give your name and an email or a phone number.');
+			return;
+		}
+		setFormNote('');
+		setUnlocked(true);
+	};
+
+	return (
+		<div className='grid gap-2 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-3'>
+			{/* What the visitor fills in */}
+			<div className='space-y-1.5 rounded-lg bg-white p-1.25 text-black lg:p-2'>
+				<div>
+					<h2 className='!text-[1.35rem] font-[700] text-black'>1. Size of the building</h2>
+					<div className='mt-0.75 grid grid-cols-3 gap-0.75'>
+						<NumberBox id='width' label='Width' unit='ft' min={8} max={80} value={input.width} onChange={set('width')} />
+						<NumberBox id='length' label='Length' unit='ft' min={8} max={200} value={input.length} onChange={set('length')} />
+						<NumberBox id='height' label='Wall height' unit='ft' min={7} max={20} value={input.height} onChange={set('height')} />
+					</div>
+					<div className='mt-0.75 grid grid-cols-2 gap-0.75'>
+						<NumberBox
+							id='corners'
+							label='Outside corners'
+							min={4}
+							max={20}
+							value={input.corners}
+							onChange={set('corners')}
+							note='A plain rectangle has 4.'
+						/>
+						<NumberBox
+							id='inside'
+							label='Inside log walls'
+							unit='ft'
+							min={0}
+							max={500}
+							value={input.insideWalls}
+							onChange={set('insideWalls')}
+							note='Total length, if any.'
+						/>
+					</div>
+				</div>
+
+				<div>
+					<h2 className='!text-[1.35rem] font-[700] text-black'>2. The logs</h2>
+					<div className='mt-0.75 grid gap-0.5 sm:grid-cols-3'>
+						{LOG_STYLES.map((s) => (
+							<button
+								key={s.id}
+								type='button'
+								onClick={() => setStyle(s.id)}
+								aria-pressed={input.style === s.id}
+								className={`rounded border px-0.75 py-0.5 text-left transition-colors ${
+									input.style === s.id
+										? 'border-darkGold bg-darkGold text-white'
+										: 'border-black/40 bg-white text-black hover:border-black'
+								}`}
+							>
+								<span className='block text-paragraph-sm font-[700] text-inherit'>{s.name}</span>
+							</button>
+						))}
+					</div>
+					<p className={help}>{style.blurb}</p>
+
+					<div className='mt-0.75 grid gap-0.75 sm:grid-cols-2'>
+						<div className={style.peels ? '' : 'sm:col-span-2'}>
+							<label htmlFor='size' className={labelText}>
+								Log size
+							</label>
+							<select id='size' value={size.id} onChange={(e) => setSize(e.target.value)} className={field}>
+								{style.sizes.map((s) => (
+									<option key={s.id} value={s.id}>
+										{s.label}
+									</option>
+								))}
+							</select>
+						</div>
+						{style.peels && (
+							<div>
+								<label htmlFor='peel' className={labelText}>
+									Peel
+								</label>
+								<select id='peel' value={input.peel} onChange={(e) => set('peel')(e.target.value)} className={field}>
+									<option value='double'>Double peeled (recommended)</option>
+									<option value='single'>Single peeled</option>
+								</select>
+							</div>
+						)}
+					</div>
+
+					<div className='mt-0.75 grid gap-0.75 sm:grid-cols-2'>
+						<div>
+							<label htmlFor='gable' className={labelText}>
+								Gable ends
+							</label>
+							<select id='gable' value={result.input.gable} onChange={(e) => set('gable')(e.target.value)} className={field}>
+								{gables.map((g) => (
+									<option key={g} value={g}>
+										{GABLE_WORDS[g]}
+									</option>
+								))}
+							</select>
+						</div>
+						<div>
+							<label htmlFor='cornerStyle' className={labelText}>
+								Corners
+							</label>
+							<select
+								id='cornerStyle'
+								value={result.input.cornerStyle}
+								onChange={(e) => set('cornerStyle')(e.target.value)}
+								className={field}
+							>
+								{cornerList.map((c) => (
+									<option key={c} value={c}>
+										{CORNER_WORDS[c]}
+									</option>
+								))}
+							</select>
+						</div>
+					</div>
+
+					<div className='mt-0.75'>
+						<Check id='kiln' checked={input.kiln} onChange={set('kiln')} note='Adds about 4 weeks. Air dried, double peeled logs are the standard.'>
+							Kiln dry the logs
+						</Check>
+					</div>
+				</div>
+
+				<div>
+					<h2 className='!text-[1.35rem] font-[700] text-black'>3. What goes with them</h2>
+					<div className='mt-0.75 space-y-0.75'>
+						<Check id='tape' checked={input.tape} onChange={set('tape')} note='Two strips between every course.'>
+							Foam gasket tape
+						</Check>
+						<div>
+							<Check id='screws' checked={input.screws} onChange={set('screws')} note='One for every 2 feet of log, plus a box for the log ends and a box for the window and door bucks.'>
+								Log screws
+							</Check>
+							{input.screws && (
+								<select
+									aria-label='Kind of log screw'
+									value={input.screwType}
+									onChange={(e) => set('screwType')(e.target.value)}
+									className={`${field} mt-0.5`}
+								>
+									{Object.entries(SCREWS).map(([id, kind]) => (
+										<option key={id} value={id}>
+											{kind.name}
+										</option>
+									))}
+								</select>
+							)}
+						</div>
+						<Check id='loftJoists' checked={input.loftJoists} onChange={set('loftJoists')} note='Round logs, flat on top, about every 4 feet.'>
+							Log floor joists for a loft
+						</Check>
+						<Check id='loftBeam' checked={input.loftBeam} onChange={set('loftBeam')} note='Carries the loft joists.'>
+							Log beam under the loft joists
+						</Check>
+						<Check id='loftFloor' checked={input.loftFloor} onChange={set('loftFloor')} note='The loft floor is also the ceiling below.'>
+							Loft floor, 2&quot; x 8&quot; tongue and groove
+						</Check>
+						<Check id='ridge' checked={input.ridge} onChange={set('ridge')} note='12" top, with a 4 ft overhang on each end.'>
+							Log ridge beam
+						</Check>
+						<div className='max-w-[14rem]'>
+							<NumberBox id='posts' label='Log posts' min={0} max={40} value={input.posts} onChange={set('posts')} note='How many, 8" top, as tall as the wall.' />
+						</div>
+					</div>
+				</div>
+			</div>
+
+			{/* What they get back */}
+			<div className='space-y-1.5 lg:sticky lg:top-[9.5rem] lg:self-start'>
+				<div className='rounded-lg border border-gold/60 bg-white/5 p-1.25 lg:p-2'>
+					<p className='text-overline text-gold'>Your ballpark</p>
+					<p className='mt-0.25 !text-[clamp(2.25rem,4.5vw,3.5rem)] font-[700] leading-none text-white tabular-nums'>
+						{dollars(result.grandTotal)}
+					</p>
+					<p className='mt-0.5 text-paragraph-sm opacity-80'>{result.plan.logWords}</p>
+
+					<dl className='mt-1 grid grid-cols-2 gap-x-1 gap-y-0.5 text-paragraph-sm'>
+						<dt className='opacity-75'>Log package</dt>
+						<dd className='text-right font-[700] tabular-nums'>{dollars(result.basicTotal)}</dd>
+						<dt className='opacity-75'>What goes with it</dt>
+						<dd className='text-right font-[700] tabular-nums'>{dollars(result.optionsTotal)}</dd>
+					</dl>
+
+					<dl className='mt-1 grid grid-cols-2 gap-x-1 gap-y-0.25 border-t border-white/15 pt-1 text-paragraph-sm'>
+						<dt className='opacity-75'>Courses of logs</dt>
+						<dd className='text-right'>
+							{result.plan.courses} ({result.plan.actualHeight} wall)
+						</dd>
+						<dt className='opacity-75'>Around the building</dt>
+						<dd className='text-right'>{result.plan.perimeter.toLocaleString()} ft</dd>
+						<dt className='opacity-75'>Wall logs</dt>
+						<dd className='text-right'>{result.plan.wallFeet.toLocaleString()} ln ft</dd>
+						<dt className='opacity-75'>Main floor</dt>
+						<dd className='text-right'>{result.plan.mainSqFt.toLocaleString()} sq ft</dd>
+						<dt className='opacity-75'>Loft (two thirds of main)</dt>
+						<dd className='text-right'>{result.plan.loftSqFt.toLocaleString()} sq ft</dd>
+					</dl>
+
+					<p className='mt-1 text-[0.8rem] leading-snug opacity-70'>
+						A ballpark for the log package only, at {PRICES_AS_OF} prices. Windows and doors are not taken out of the
+						wall footage; that covers waste. Not included: shipping, labor, foundation, subfloor, roof system, interior
+						framed walls, windows, doors and plans. For an exact price, send Jeff your plan.
+					</p>
+				</div>
+
+				{!unlocked ? (
+					<form onSubmit={askForList} className='rounded-lg bg-white p-1.25 text-black lg:p-2'>
+						<h2 className='!text-[1.35rem] font-[700] text-black'>Get the line-by-line list</h2>
+						<p className='mt-0.25 text-paragraph-sm text-black/75'>
+							Every piece, the footage and the price of each. Jeff gets a copy, so he can answer questions about your
+							numbers.
+						</p>
+						<div className='mt-0.75 grid gap-0.5 sm:grid-cols-2'>
+							<input aria-label='Your name' placeholder='First and last name' value={who.name} onChange={(e) => setWho({ ...who, name: e.target.value })} className={field} />
+							<input aria-label='Where you plan to build' placeholder='Building where? (city, state)' value={who.where} onChange={(e) => setWho({ ...who, where: e.target.value })} className={field} />
+							<input aria-label='Email' type='email' placeholder='Email' value={who.email} onChange={(e) => setWho({ ...who, email: e.target.value })} className={field} />
+							<input aria-label='Phone' type='tel' placeholder='Phone (text is fine)' value={who.phone} onChange={(e) => setWho({ ...who, phone: e.target.value })} className={field} />
+						</div>
+						{formNote && <p className='mt-0.5 text-paragraph-sm font-[600] text-[#9B1C1C]'>{formNote}</p>}
+						<div className='mt-0.75 flex flex-wrap items-center gap-1'>
+							<button type='submit' className='rounded bg-darkGold px-1.25 py-0.75 text-button text-white transition-opacity hover:opacity-90'>
+								Show me the list
+							</button>
+							<a href={`sms:+1${digits}`} className='text-paragraph-sm font-[700] text-darkGold underline'>
+								or text Jeff at {phone}
+							</a>
+						</div>
+						<p className='mt-0.75 rounded border border-dashed border-black/40 p-0.5 text-[0.8rem] leading-snug text-black/70'>
+							Mock-up note for Jeff: nothing is sent yet. In the finished one, pressing the button emails this list to
+							the visitor and a copy to you.{' '}
+							<button type='button' onClick={() => setUnlocked(true)} className='font-[700] text-darkGold underline'>
+								Skip the form and show the list
+							</button>
+						</p>
+					</form>
+				) : (
+					<div className='space-y-1.5 rounded-lg border border-white/20 bg-white/5 p-1.25 lg:p-2'>
+						<Lines title='Log package' lines={result.basic} total={result.basicTotal} />
+						{result.options.length > 0 && (
+							<Lines title='What goes with it' lines={result.options} total={result.optionsTotal} />
+						)}
+						<p className='flex justify-between border-t border-gold/60 pt-0.75 !text-[1.25rem] font-[700] text-white'>
+							<span>Ballpark total</span>
+							<span className='tabular-nums'>{dollars(result.grandTotal, true)}</span>
+						</p>
+						<div className='flex flex-wrap items-center gap-1'>
+							<a href={`sms:+1${digits}`} className='rounded bg-gold px-1.25 py-0.75 text-button text-black transition-colors hover:bg-darkGold hover:text-white'>
+								Text Jeff about these numbers
+							</a>
+							<button type='button' onClick={() => setUnlocked(false)} className='text-paragraph-sm text-gold underline'>
+								Hide the list
+							</button>
+						</div>
+					</div>
+				)}
+			</div>
+		</div>
+	);
+};
+
+export default PackageCalculator;
