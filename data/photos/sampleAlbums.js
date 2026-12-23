@@ -44,7 +44,7 @@ export const SAMPLE_PHOTOS_PAGE = {
 export const SAMPLE_ALBUMS = [
 	{
 		slug: 'revolinski-log-home-tomahawk-wisconsin',
-		title: 'The Revolinski log home – The Tomahawk',
+		title: 'The Revolinski Log Home – The Tomahawk',
 		location: 'Tomahawk, Wisconsin',
 		product: '10" D-log home, The Tomahawk plan, 28 x 44',
 		summary:
@@ -103,7 +103,7 @@ export const SAMPLE_ALBUMS = [
 	},
 	{
 		slug: 'larson-diy-log-home-danbury-wisconsin',
-		title: 'The Larson DIY log home',
+		title: 'The Larson DIY Log Home',
 		location: 'Danbury, Wisconsin',
 		product: 'DIY log home, 10" D-logs, our Webb Lake plan',
 		summary:
@@ -142,7 +142,7 @@ export const SAMPLE_ALBUMS = [
 	},
 	{
 		slug: 'lange-diy-log-cabin-tony-wisconsin',
-		title: 'The Lange DIY log cabin',
+		title: 'The Lange DIY Log Cabin',
 		location: 'Tony, Wisconsin',
 		product: 'DIY log cabin, 10" double round logs',
 		summary:
@@ -180,7 +180,7 @@ export const SAMPLE_ALBUMS = [
 	},
 	{
 		slug: 'log-home-rhinelander-tomahawk-wisconsin',
-		title: 'Log home on a wooded hillside',
+		title: 'Log Home on a Wooded Hillside',
 		location: 'Rhinelander and Tomahawk area, Wisconsin',
 		product: 'Complete log package',
 		summary:
@@ -206,7 +206,7 @@ export const SAMPLE_ALBUMS = [
 	},
 	{
 		slug: 'log-sign-posts-gatineau-park-canada',
-		title: 'Log posts for park entrance signs',
+		title: 'Log Posts for Park Entrance Signs',
 		location: 'Gatineau Park, Quebec, Canada',
 		product: 'Hand-peeled white pine logs',
 		summary:
@@ -226,7 +226,7 @@ export const SAMPLE_ALBUMS = [
 	},
 	{
 		slug: 'diy-island-log-cabin-canada',
-		title: 'DIY log cabin on an island',
+		title: 'DIY Log Cabin on an Island',
 		location: 'Canada',
 		product: '8" D-logs',
 		summary:
@@ -248,7 +248,7 @@ export const SAMPLE_ALBUMS = [
 	},
 	{
 		slug: 'log-siding-lake-home-mercer-wisconsin',
-		title: 'Log siding on a lake home',
+		title: 'Log Siding on a Lake Home',
 		location: 'Mercer, Wisconsin',
 		product: 'Hand-hewn 2x8 tongue and groove log siding, log corners and trim',
 		summary:
@@ -272,7 +272,7 @@ export const SAMPLE_ALBUMS = [
 	},
 	{
 		slug: 'lake-tower-lodge-rome-wisconsin',
-		title: 'Log siding, wavy edge siding, and board and batten on a lake lodge',
+		title: 'Log Siding, Wavy Edge Siding, and Board and Batten on a Lake Lodge',
 		location: 'Rome, Wisconsin',
 		product: 'Log siding, wavy edge siding and trim',
 		summary:
@@ -300,7 +300,7 @@ export const SAMPLE_ALBUMS = [
 	},
 	{
 		slug: 'log-siding-cabin-remodel-st-louis-missouri',
-		title: 'Log siding inside a cabin remodel',
+		title: 'Log Siding Inside a Cabin Remodel',
 		location: 'Catawissa, Missouri, near St. Louis',
 		product: 'Hand-hewn 2x8 tongue and groove log siding and trim',
 		summary:
@@ -320,7 +320,7 @@ export const SAMPLE_ALBUMS = [
 	},
 	{
 		slug: 'log-siding-lake-cottage-montello-wisconsin',
-		title: 'Before and after: hand-hewn log siding on a lake cottage',
+		title: 'Before and After: Hand-Hewn Log Siding on a Lake Cottage',
 		location: 'Montello, Wisconsin',
 		product: 'Hand-hewn 2x8 shiplap log siding and trim',
 		summary:
@@ -337,7 +337,7 @@ export const SAMPLE_ALBUMS = [
 	},
 	{
 		slug: 'smooth-log-siding-home-union-city-pennsylvania',
-		title: 'Smooth log siding on a home',
+		title: 'Smooth Log Siding on a Home',
 		location: 'Union City, Pennsylvania',
 		product: 'Smooth 2x8 shiplap log siding',
 		summary:
@@ -358,7 +358,7 @@ export const SAMPLE_ALBUMS = [
 	},
 	{
 		slug: 'log-siding-cabin-new-york',
-		title: 'Log siding on a cabin',
+		title: 'Log Siding on a Cabin',
 		location: 'New York',
 		product: 'Log siding',
 		summary: 'A cabin in the woods in New York, sided with our log siding.',
@@ -372,7 +372,7 @@ export const SAMPLE_ALBUMS = [
 	},
 	{
 		slug: 'smooth-log-siding-home-windber-pennsylvania',
-		title: 'Smooth log siding inside a home',
+		title: 'Smooth Log Siding Inside a Home',
 		location: 'Windber, Pennsylvania',
 		product: 'Smooth 2x8 shiplap log siding',
 		summary:
