@@ -69,7 +69,7 @@ const PhotosPage = async () => {
 
 					<div className='flex flex-col items-start gap-1 border-t border-white/15 pt-2 lg:flex-row lg:items-center lg:justify-between lg:pt-3'>
 						<p className='text-paragraph-lg'>
-							Building or re-siding? Tell Jeff what you have in mind.
+							Are you ready to build your story? Let&apos;s get started with some ideas.
 						</p>
 						<ButtonLink
 							href='/#contact'
