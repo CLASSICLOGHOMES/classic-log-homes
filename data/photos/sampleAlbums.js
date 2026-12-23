@@ -74,6 +74,7 @@ export const SAMPLE_ALBUMS = [
 		// When this job has a floor plan page on the site, name it here and the
 		// page shows a "See the floor plan" link:
 		// floorPlan: { slug: 'sportsman-log-cabin', title: 'Sportsman Log Cabin' },
+		floorPlan: { slug: 'the-tomahawk', title: 'The Tomahawk' },
 		photos: [
 			photo('revolinski', 23, 960, 960, "The finished home", "D-log home near Tomahawk, Wisconsin with log trusses over a covered deck, seen from the lawn"),
 			photo('revolinski', 24, 960, 960, "The front entry", "Front entry of a D-log home with a log truss over the steps"),
