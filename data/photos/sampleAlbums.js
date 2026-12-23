@@ -23,6 +23,26 @@ const photo = (name, n, width, height, caption, alt) => {
 	};
 };
 
+// Photos kept in Sanity instead of in /public/photos-test. These came from
+// customers' own Google reviews. The id is the picture's file id in Sanity,
+// which ends with its size (for example ...-2048x1536).
+const SANITY_CDN = 'https://cdn.sanity.io/images/jeiwl3td/production';
+const sanityPhoto = (id, caption, alt) => {
+	const [w, h] = id.split('-').pop().split('x').map(Number);
+	const scale = Math.min(1, 1800 / Math.max(w, h));
+	return {
+		src: `${SANITY_CDN}/${id}.jpg?w=1800&h=1800&fit=max&q=82`,
+		thumb: `${SANITY_CDN}/${id}.jpg?w=720&h=540&fit=crop&q=80`,
+		width: Math.round(w * scale),
+		height: Math.round(h * scale),
+		caption,
+		alt,
+	};
+};
+
+const GOOGLE_REVIEW = (reviewId) =>
+	`https://www.google.com/maps/reviews/data=!4m6!14m5!1m4!2m3!1s${reviewId}!2m1!1s0x880086d3ab82d0d1:0x538d38a8e21d0d04`;
+
 export const SAMPLE_PHOTOS_PAGE = {
 	heading: 'Job Photos',
 	intro:
@@ -76,7 +96,7 @@ export const SAMPLE_ALBUMS = [
 		// floorPlan: { slug: 'sportsman-log-cabin', title: 'Sportsman Log Cabin' },
 		floorPlan: { slug: 'the-tomahawk', title: 'The Tomahawk' },
 		photos: [
-			photo('revolinski', 23, 960, 960, "The finished home", "D-log home near Tomahawk, Wisconsin with log trusses over a covered deck, seen from the lawn"),
+			photo('revolinski', 25, 960, 960, "The finished home", "D-log home near Tomahawk, Wisconsin with log trusses over a covered deck, seen from the lawn"),
 			photo('revolinski', 24, 960, 960, "The front entry", "Front entry of a D-log home with a log truss over the steps"),
 			photo('revolinski', 1, 1800, 1350, "From the side", "D-log home near Tomahawk, Wisconsin with a covered wraparound deck on log posts"),
 			photo('revolinski', 3, 1800, 1350, "From the woods", "D-log home with log trusses and a covered deck seen through the trees"),
@@ -189,12 +209,14 @@ export const SAMPLE_ALBUMS = [
 			'This is the cabin the Sportsman plan was drawn for. The owner lives in Pennsylvania and wanted a cabin on his land on Tug Hill, in upstate New York. In 2016 Jeff Glaza, the owner of Classic Log Homes, drew the plans with him: a 24 x 30 cabin with a loft, over a walkout lower level, with a covered porch along the front. The log package was sold through our eBay listing.',
 			'The walls are our 8" double round logs, round inside and out and double peeled, with natural log tails at the corners. The rest of the package was the timber work that makes the cabin: ridge logs, a log post with a flared bottom to carry the ridge in the loft, 8 x 8 rough-sawn loft joists, 12 x 12 porch beams on round log posts, 4 x 10 rough-sawn porch rafters, matching log siding for the gables, and 3" thick slab stairs.',
 			'The logs left Wisconsin Rapids by truck in the spring of 2017, and the walls were going up by June. By the fall of 2018 the cabin was finished and lived in: a woodstove in the corner, a kitchen with an island, a loft for sleeping, and a porch looking out over the farm fields.',
-			'A note on the roof. The plans call for wide roof overhangs, and the builder on this job cut them back shorter than drawn. We would build them as drawn: big overhangs keep the rain and sun off the logs, and that means less upkeep. The owner has since screened in the porch.',
+			'A note on the roof. The plans call for wide roof overhangs, and the builder on this job cut them back shorter than drawn. We would build them as drawn: big overhangs keep the rain and sun off the logs, and that means less upkeep.',
 			'Jeff drew this plan, and it has turned into one of our most popular. A lot of people ask about this size and layout. It works as a hunting cabin, a weekend place or a small home, and the package can be made with double round logs, D-logs or square logs.',
+			'The owner has since screened in the porch. That is the first photo: the cabin today, stained, with the screen room looking out over the hill.',
 			'The photos start with the finished cabin outside, then go inside, then back to the build.',
 		],
 		floorPlan: { slug: 'sportsman-log-cabin', title: 'Sportsman Log Cabin' },
 		photos: [
+			sanityPhoto('3a1387dcc8eae9d997f4a10e8253fd31d89d6494-2048x1536', "The cabin today, with the porch screened in", "Stained double round log cabin on a hillside with a screened-in porch across the front"),
 			photo('sportsman', 1, 800, 600, "The finished cabin and its covered porch", "Double round log cabin with a covered porch on a hillside near Turin, New York"),
 			photo('sportsman', 2, 640, 480, "The gable end and entry stairs", "Gable end of a double round log cabin with stairs up to the porch and farm fields behind"),
 			photo('sportsman', 3, 800, 600, "The walkout side, with the valley beyond", "Log cabin gable end over a walkout lower level with a garage door, looking out over a valley"),
@@ -207,6 +229,61 @@ export const SAMPLE_ALBUMS = [
 			photo('sportsman', 10, 1024, 768, "Bathroom", "Bathroom in a log cabin with a wood vanity and log walls"),
 			photo('sportsman', 11, 1800, 1350, "The build: first logs on the foundation", "First courses of log walls on a walkout foundation, seen from down the hill"),
 			photo('sportsman', 12, 1800, 1350, "The build: double round walls going up", "Double round log walls going up on a foundation with openings left for windows"),
+		],
+	},
+	{
+		slug: 'on-site-help-diy-log-home-birnamwood-wisconsin',
+		title: 'On-Site Help to Start a DIY Log Home',
+		location: 'Birnamwood, Wisconsin',
+		product: 'On-site log building help and equipment',
+		summary:
+			'A do-it-yourself (DIY) log home near Birnamwood, Wisconsin. The owner bought his logs elsewhere and did not know how to get started, so Jeff came out with his equipment and worked alongside him until he could take over.',
+		story: [
+			'This owner was building his own log home and did not know how to get started. He had bought his log package from another company. He called Jeff Glaza, the owner of Classic Log Homes, for help.',
+			'Jeff set his own work aside, loaded up his equipment and went. He came a few days a week for a few weeks in the fall of 2025, staying over in his truck some nights, and worked alongside the owner: setting the first logs, cutting and fitting, and showing him how each step goes. When the owner was ready to take over, Jeff left the forklift with him on rent so he could finish.',
+			'We sell logs, but this job was only our time and our know-how. Helping people build their own log home is what Jeff likes best. If you are building your own and want help getting it off the ground, with our logs or someone else\'s, ask.',
+			'One thing Jeff took home from this job: the Log Boss screws that came with this package pulled the logs down even better than he expected. They are the heavy-duty log screws we recommend.',
+		],
+		review: {
+			quote: 'Jeff was helpful in getting me started on my DIY log home. He came a few days a week for a few weeks until I could take over.',
+			name: 'Wellhoefer',
+			url: GOOGLE_REVIEW('Ci9DQUlRQUNvZENodHljRjlvT21wRVNXZ3RRakZaTVdwQlVETXhkazlLVUZoaVZtYxAB'),
+		},
+		photos: [
+			sanityPhoto('57afdf5b74d548e37ee51a1ae7761ceb854f1265-2048x1153', "Log walls up and the roof framed", "Log home under construction with the log walls up, the roof framed and a framed garage beside it"),
+			sanityPhoto('dc3da61f93a23d7f028e4619e1de9218ff328802-2048x1153', "Setting a log with the telehandler", "Telehandler holding a log on straps while it is fitted at the corner of a log wall"),
+			sanityPhoto('15d845f73d37c9e42b91e03d8297243ecca8cad9-1153x2048', "Fitting a log at the top of the wall", "Man working on top of a log wall with a ladder against it, under a blue sky"),
+			sanityPhoto('6e0be7e56eb2788e161d12ee1f270ebe4cf3d313-1153x2048', "Roof trusses going up", "Roof trusses going up on a log home, seen from the yard"),
+		],
+	},
+	{
+		slug: 'half-logs-replace-rotted-logs-manhattan-illinois',
+		title: 'Half Logs to Replace Rotted Logs on a Log Home',
+		location: 'Manhattan, Illinois',
+		product: 'Extra thick half-log siding, 8" stack, kiln dried, with corner extensions',
+		summary:
+			'A log home in Manhattan, Illinois that had been neglected before the owner bought it. He replaced the rotted logs himself with our extra thick half-log siding, made to match the logs already on the house.',
+		story: [
+			'The owner bought this log home after it had been neglected, and some of the logs had rotted. He ordered our extra thick half-log siding to replace the bad ones: 8" stack and 4 1/2" thick, kiln dried, made to match the logs already on the house.',
+			'He did the work himself, a section at a time. He has come back for more as he worked his way around the house, from his first order in 2012 to the latest in 2023. Along with the half logs he got half-log corner extensions with double round tails, and log outside corners.',
+			'It was his first log home, and Jeff talked him through it along the way.',
+			'The photos start with the home as it looks now, then show the repair: a weathered wall, the new half logs fitted in among the old, and a bundle of half logs ready to go on.',
+		],
+		review: {
+			quote: 'I ordered half logs to replace rotten ones for my home since it was neglected before I purchased. The fit and match was perfect.',
+			name: 'Pfizenmaier',
+			url: GOOGLE_REVIEW('ChZDSUhNMG9nS0VJQ0FnSUNycDhmMEZBEAE'),
+		},
+		photos: [
+			sanityPhoto('63b29d0a97da8cbda62b34a62ef86859682f535e-2048x1158', "The home from the front", "Large stained log home with dormers and a covered front porch, seen across the lawn"),
+			sanityPhoto('7e6342fa6d81c5a3aa7b2d36e9133ef22c6f8334-2048x1158', "The side with the stone chimney", "Stained log home with arched windows and a tall stone chimney"),
+			sanityPhoto('702a86a1e8fce60b58cbf1218a6aaaf1c88b4c92-2048x1158', "Log wall over a stone base", "Stained log wall with two windows over a fieldstone base"),
+			sanityPhoto('3404e7d3d713ebb05f1682190e6eca772e9c1f81-2048x1158', "Stained logs around a bay window", "Close view of stained log walls around a bay window"),
+			sanityPhoto('7410790b48f9ea995bee41aed1e3706530711cf6-2048x1158', "The repair: a weathered gable wall", "Weathered gray gable wall of a log home before staining"),
+			sanityPhoto('ee537e1917d4571d2eedba99871a0e122177f418-2048x1158', "The repair: new half logs fitted in among the old", "Gable wall of a log home with new light-colored half logs fitted in among the weathered ones"),
+			sanityPhoto('f460fedaf1b8b4f1a343b275941ea45a6cef36fa-2048x1158', "The repair: new logs beside the arched window", "New light-colored logs on a log home beside an arched window, with a ladder against the wall"),
+			sanityPhoto('3923a7eb92efb786a84b09499c39cb736388f0ee-1542x2048', "Half logs ready to go on", "Bundle of new peeled half logs stacked on a porch"),
+			sanityPhoto('808371290027272b398e662396c7aac65a2c5ad5-2048x1158', "From across the yard", "Log home with a stone chimney seen from across the yard under a dark sky"),
 		],
 	},
 	{
@@ -286,6 +363,34 @@ export const SAMPLE_ALBUMS = [
 			photo('island', 14, 640, 480, 'The porch, looking toward the door', 'Enclosed porch on a log cabin with the log wall on one side, windows on the other and a door at the end'),
 			photo('island', 15, 640, 480, 'Log rafters and the loft ladder', 'Inside a log cabin looking up at log rafters and a log tie beam, with a ladder to the loft'),
 			photo('island', 5, 640, 425, 'The lake', 'Calm lake at evening with forested hills reflected in the water'),
+		],
+	},
+	{
+		slug: 'hand-hewn-log-siding-new-home-devils-lake-north-dakota',
+		title: 'Hand-Hewn Log Siding on a New Home',
+		location: 'Devils Lake, North Dakota',
+		product: '2" x 8" hand-hewn tongue and groove log siding, kiln dried white pine',
+		summary:
+			'A new home at Devils Lake, North Dakota, sided by a design-build contractor with our 2" x 8" hand-hewn tongue and groove log siding.',
+		story: [
+			'A design-build contractor from Fargo sided this new home at Devils Lake, North Dakota with our 2" x 8" hand-hewn tongue and groove log siding: kiln dried white pine, in 12 and 16 foot lengths.',
+			'It took two orders in 2023, about 8,500 lineal feet in all, to cover the house and the attached garage.',
+			'The siding measures 1 1/2" x 6 3/4". The hand-hewn face gives it the look of a hewn log wall, and it goes up like any tongue and groove siding.',
+		],
+		review: {
+			quote: 'The siding was milled well, was uniform, and installed well.',
+			name: 'rddf DesignBuild',
+			url: GOOGLE_REVIEW('ChdDSUhNMG9nS0VJQ0FnSURYX2JYbzZRRRAB'),
+		},
+		photos: [
+			sanityPhoto('8d276631bc01535f0be42806c0a29ecff54a77a4-2048x1536', "The front of the home", "Two-story home with hand-hewn log siding, stone chimneys and a timber entry, seen from the drive"),
+			sanityPhoto('fc61f639e368740b43692900793486af189b9bb3-2048x1536', "Front entry and stone chimney", "Front corner of a home with log siding, a covered timber entry and a stone chimney"),
+			sanityPhoto('f6691a6c170441e1622b42be80c94e45fd04aa53-2048x1536', "The gable end", "Gable end of a home with log siding and a stone chimney"),
+			sanityPhoto('bc371a1ade392e40e3cd7dc1fee3864709fea110-2048x1536', "The side entry", "Side of a home with log siding, a stone chimney and a side entry"),
+			sanityPhoto('2b6dc464575132d82080b6282089ff49494dd317-2048x1536', "The attached garage", "Attached three-stall garage with log siding and a stone chimney at the house"),
+			sanityPhoto('a2d15d6680b3421d515dadc32b5a657687b6742d-2048x1536', "From the field", "Home with log siding seen from the field behind it"),
+			sanityPhoto('97f0d7d4979d08eeafa0981d85874aa390a79ae0-2048x1536', "The back of the home", "Back of a home with log siding on the house and garage"),
+			sanityPhoto('50a4c8f1bff8b3128c9e25aa84c5c23f357902ec-2048x1536', "The garage end", "Garage end of a home with log siding and a concrete apron"),
 		],
 	},
 	{
