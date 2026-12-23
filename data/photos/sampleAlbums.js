@@ -159,6 +159,7 @@ export const SAMPLE_ALBUMS = [
 			photo('lange', 5, 1800, 1350, "The build: a double round log, end on", "End of a double round log on the subfloor with the lake behind"),
 			photo('lange', 6, 1800, 1350, "The build: logs on the deck, lake beyond", "Bundles of logs on the subfloor with a lake view"),
 			photo('lange', 16, 1800, 1350, "The build: the first log corner", "First log corner set on the subfloor of a double round log cabin"),
+			photo('lange', 18, 1350, 1800, "The build: Jeff and the owner after the first log corner", "Two men standing arm in arm behind the first log corner of a log cabin, fall colors behind"),
 			photo('lange', 17, 1350, 1800, "The build: one of the owners cutting a notch", "Woman in a red sweatshirt cutting the kerfs for a notch in a log with a chainsaw, with the lake behind"),
 			photo('lange', 7, 1800, 1350, "The build: log wall inside", "Inside of a log wall under a window with electrical boxes cut in"),
 			photo('lange', 8, 1350, 1800, "The build: fireplace going in", "Fireplace being built between tall gable windows in a log cabin"),
