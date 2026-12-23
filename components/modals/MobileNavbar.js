@@ -90,7 +90,7 @@ const MobileNavbar = ({ navLinks = [], variant, logoUrl }) => {
 	return (
 		<div className='lg:hidden relative z-20'>
 			<header className='flex items-center justify-between'>
-				<Logo className='w-[13rem] h-auto' variant={variant} url={logoUrl} />
+				<Logo className='w-[15rem] h-auto' variant={variant} url={logoUrl} />
 				<MenuIcon
 					isNavOpen={isNavOpen}
 					toggleNav={toggleNav}
@@ -126,7 +126,7 @@ const MobileNavbar = ({ navLinks = [], variant, logoUrl }) => {
 								>
 									<div className='flex flex-col h-full px-xs py-xs'>
 										<div className='flex items-center justify-between mb-xl'>
-											<Logo className='w-[10rem] h-auto' white url={logoUrl} />
+											<Logo className='w-[13rem] h-auto' white url={logoUrl} />
 										</div>
 
 										<motion.ul
