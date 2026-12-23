@@ -2,6 +2,7 @@ import HeadingWithOverline from '@/components/ui/HeadingWithOverline';
 import FloorPlanCard from '../shared/FloorPlanCard';
 import Link from 'next/link';
 import Stagger, { StaggerItem } from '@/components/animations/Stagger';
+import ButtonLink from '@/components/ui/ButtonLink';
 
 const FeaturedPlans = ({ data }) => {
 	const { overline, heading, subheadline, plans } = data;
@@ -38,6 +39,17 @@ const FeaturedPlans = ({ data }) => {
 					</StaggerItem>
 				))}
 			</Stagger>
+
+			{/* Every published plan is on its own page; this row is only the featured ones. */}
+			<div className='flex justify-center pt-0.5 lg:pt-1'>
+				<ButtonLink
+					href='/floor-plans'
+					variant='secondary-on-dark'
+					event='Featured Plans - See All Plans'
+				>
+					See all floor plans
+				</ButtonLink>
+			</div>
 		</div>
 	);
 };

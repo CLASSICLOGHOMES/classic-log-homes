@@ -20,6 +20,11 @@ export function buildSitemapEntries({ siteUrl, home, plans, albums }) {
 			...(newest && { lastModified: newest }),
 			priority: 1,
 		},
+		{
+			url: `${base}/floor-plans`,
+			...(newest && { lastModified: newest }),
+			priority: 0.9,
+		},
 		...planList.map((plan) => ({
 			url: `${base}/floor-plans/${plan.slug}`,
 			...(plan._updatedAt && { lastModified: plan._updatedAt }),

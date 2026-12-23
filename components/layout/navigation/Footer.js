@@ -48,7 +48,7 @@ const Footer = async () => {
 					<div className='flex flex-col justify-between items-center lg:items-start text-center lg:text-left'>
 						<div className='flex gap-2 lg:gap-4 text-paragraph-lg font-[600] text-gold py-2 lg:py-0'>
 							<Link href='/#how-it-works'>About</Link>
-							<Link href='/#floor-plans'>Floor Plans</Link>
+							<Link href='/floor-plans'>Floor Plans</Link>
 							<Link href='/#contact'>Contact</Link>
 						</div>
 
