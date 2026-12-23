@@ -10,10 +10,11 @@
 
 import { useMemo, useState } from 'react';
 
-import { LOG_STYLES, PRICES_AS_OF, SCREWS } from '@/data/calculator/prices';
+import { CEILING_BOARDS, LOG_STYLES, PRICES_AS_OF, SCREWS } from '@/data/calculator/prices';
 import {
 	DEFAULT_INPUT,
 	cornerChoices,
+	crossTieChoices,
 	figurePackage,
 	findLog,
 	gableChoices,
@@ -66,12 +67,16 @@ const NumberBox = ({ id, label, unit, value, onChange, min, max, step = 1, note 
 	</div>
 );
 
-const Check = ({ id, checked, onChange, children, note }) => (
-	<label htmlFor={id} className='flex cursor-pointer items-start gap-0.5'>
+const Check = ({ id, checked, onChange, children, note, disabled = false }) => (
+	<label
+		htmlFor={id}
+		className={`flex items-start gap-0.5 ${disabled ? 'cursor-not-allowed opacity-45' : 'cursor-pointer'}`}
+	>
 		<input
 			id={id}
 			type='checkbox'
 			checked={checked}
+			disabled={disabled}
 			onChange={(e) => onChange(e.target.checked)}
 			className='mt-[0.3rem] size-[1.05rem] shrink-0 accent-[#704D02]'
 		/>
@@ -138,6 +143,8 @@ const PackageCalculator = ({ phone = '715-887-2550' }) => {
 	const { style, size } = findLog(input.style, input.size);
 	const gables = gableChoices(style.id, size.id);
 	const cornerList = cornerChoices(style.id, size.id);
+	const tieList = crossTieChoices(result.input.width);
+	const squareSizes = LOG_STYLES.find((s) => s.id === 'square').sizes;
 	const digits = phone.replace(/\D/g, '');
 
 	const askForList = (e) => {
@@ -172,16 +179,36 @@ const PackageCalculator = ({ phone = '715-887-2550' }) => {
 							note='A plain rectangle has 4.'
 						/>
 						<NumberBox
-							id='inside'
-							label='Inside log walls'
+							id='extraWalls'
+							label='Additional log walls'
 							unit='ft'
 							min={0}
 							max={500}
-							value={input.insideWalls}
-							onChange={set('insideWalls')}
-							note='Total length, if any.'
+							value={input.extraWalls}
+							onChange={set('extraWalls')}
+							note='Total length. For a cut-up shape, or a log wall inside to carry the loft.'
 						/>
 					</div>
+					{Number(input.extraWalls) > 0 && (
+						<div className='mt-0.75'>
+							<label htmlFor='extraWallLog' className={labelText}>
+								Log for the additional walls
+							</label>
+							<select
+								id='extraWallLog'
+								value={input.extraWallLog}
+								onChange={(e) => set('extraWallLog')(e.target.value)}
+								className={field}
+							>
+								<option value='same'>Same log as the outside walls</option>
+								{squareSizes.map((s) => (
+									<option key={s.id} value={s.id}>
+										Square log, {s.label}
+									</option>
+								))}
+							</select>
+						</div>
+					)}
 				</div>
 
 				<div>
@@ -270,8 +297,13 @@ const PackageCalculator = ({ phone = '715-887-2550' }) => {
 					</div>
 
 					<div className='mt-0.75'>
-						<Check id='kiln' checked={input.kiln} onChange={set('kiln')} note='Adds about 4 weeks. Air dried, double peeled logs are the standard.'>
-							Kiln dry the logs
+						<Check
+							id='kiln'
+							checked={input.kiln}
+							onChange={set('kiln')}
+							note='Kiln drying takes about 4 weeks and sets the pitch. Air drying takes months: 6 months to a year for big logs, less for D-logs and square logs.'
+						>
+							Kiln dry the logs (recommended)
 						</Check>
 					</div>
 				</div>
@@ -301,18 +333,83 @@ const PackageCalculator = ({ phone = '715-887-2550' }) => {
 								</select>
 							)}
 						</div>
+						<p className='pt-0.25 text-paragraph-sm font-[700] text-black'>The loft</p>
 						<Check id='loftJoists' checked={input.loftJoists} onChange={set('loftJoists')} note='Round logs, flat on top, about every 4 feet.'>
 							Log floor joists for a loft
 						</Check>
-						<Check id='loftBeam' checked={input.loftBeam} onChange={set('loftBeam')} note='Carries the loft joists.'>
-							Log beam under the loft joists
+						<Check id='loftBeam' checked={input.loftBeam} onChange={set('loftBeam')} note='Carries log floor joists, or a framed floor set on top of it.'>
+							Log beam to carry the loft
 						</Check>
 						<Check id='loftFloor' checked={input.loftFloor} onChange={set('loftFloor')} note='The loft floor is also the ceiling below.'>
 							Loft floor, 2&quot; x 8&quot; tongue and groove
 						</Check>
+						<Check id='stairs' checked={input.stairs} onChange={set('stairs')} note='An allowance. Every set is custom, priced once the plan is set.'>
+							Slab stairs to the loft
+						</Check>
+
+						<p className='pt-0.25 text-paragraph-sm font-[700] text-black'>The roof</p>
 						<Check id='ridge' checked={input.ridge} onChange={set('ridge')} note='12" top, with a 4 ft overhang on each end.'>
 							Log ridge beam
 						</Check>
+						<Check
+							id='rafters'
+							checked={input.roofLogs === 'rafters'}
+							disabled={input.roofLogs === 'purlins'}
+							onChange={(on) => set('roofLogs')(on ? 'rafters' : 'none')}
+							note='Run from the ridge down to the eaves, one every 4 feet.'
+						>
+							Log rafters
+						</Check>
+						<Check
+							id='purlins'
+							checked={input.roofLogs === 'purlins'}
+							disabled={input.roofLogs === 'rafters'}
+							onChange={(on) => set('roofLogs')(on ? 'purlins' : 'none')}
+							note='Run the length of the building. It is rafters or purlins, one or the other.'
+						>
+							Log purlins
+						</Check>
+						<div className='grid grid-cols-2 gap-0.75'>
+							<NumberBox id='crossTies' label='Log cross ties' min={0} max={12} value={input.crossTies} onChange={set('crossTies')} note='How many. Usually 1 or 2.' />
+							<div>
+								<label htmlFor='crossTieSize' className={labelText}>
+									Cross tie size
+								</label>
+								{tieList.length > 0 ? (
+									<select
+										id='crossTieSize'
+										value={tieList.some((t) => t.id === input.crossTieSize) ? input.crossTieSize : tieList[0].id}
+										onChange={(e) => set('crossTieSize')(e.target.value)}
+										className={field}
+									>
+										{tieList.map((t) => (
+											<option key={t.id} value={t.id}>
+												{t.label}
+											</option>
+										))}
+									</select>
+								) : (
+									<p className={help}>Over 32 ft wide: call or text Jeff for cross ties.</p>
+								)}
+							</div>
+						</div>
+						<div>
+							<label htmlFor='ceiling' className={labelText}>
+								Roof ceiling boards
+							</label>
+							<select id='ceiling' value={input.ceiling} onChange={(e) => set('ceiling')(e.target.value)} className={field}>
+								<option value='none'>None</option>
+								{CEILING_BOARDS.map((b) => (
+									<option key={b.id} value={b.id}>
+										{b.label}
+									</option>
+								))}
+							</select>
+							<p className={help}>
+								Your roof is about {result.plan.roofSqFt.toLocaleString()} sq ft, with 4 ft overhangs all the way around.
+							</p>
+						</div>
+
 						<div className='max-w-[14rem]'>
 							<NumberBox id='posts' label='Log posts' min={0} max={40} value={input.posts} onChange={set('posts')} note='How many, 8" top, as tall as the wall.' />
 						</div>
@@ -349,6 +446,8 @@ const PackageCalculator = ({ phone = '715-887-2550' }) => {
 						<dd className='text-right'>{result.plan.mainSqFt.toLocaleString()} sq ft</dd>
 						<dt className='opacity-75'>Loft (two thirds of main)</dt>
 						<dd className='text-right'>{result.plan.loftSqFt.toLocaleString()} sq ft</dd>
+						<dt className='opacity-75'>Roof, with 4 ft overhangs</dt>
+						<dd className='text-right'>{result.plan.roofSqFt.toLocaleString()} sq ft</dd>
 					</dl>
 
 					<p className='mt-1 text-[0.8rem] leading-snug opacity-70'>
