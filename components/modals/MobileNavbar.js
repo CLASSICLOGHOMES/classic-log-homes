@@ -8,7 +8,7 @@ import Link from 'next/link';
 import MenuIcon from '../layout/navigation/MenuIcon';
 import Logo from '../lib/Logo';
 
-const MobileNavbar = ({ navLinks = [], variant, logoUrl }) => {
+const MobileNavbar = ({ navLinks = [], variant, logoUrl, phone }) => {
 	const [isNavOpen, setIsNavOpen] = useState(false);
 	const [mounted, setMounted] = useState(false);
 	const isNavigatingRef = useRef(false);
@@ -89,13 +89,33 @@ const MobileNavbar = ({ navLinks = [], variant, logoUrl }) => {
 
 	return (
 		<div className='lg:hidden relative z-20'>
-			<header className='flex items-center justify-between'>
-				<Logo className='w-[min(17rem,72vw)] h-auto' variant={variant} url={logoUrl} />
-				<MenuIcon
-					isNavOpen={isNavOpen}
-					toggleNav={toggleNav}
-					variant={isNavOpen ? 'light' : variant}
-				/>
+			<header className='space-y-0.25'>
+				{/* The logo has a row of its own, as wide as the screen allows. */}
+				<div className='flex justify-center'>
+					<Logo
+						className='w-[min(30rem,calc(100vw-2rem))] md:w-[min(30rem,calc(100vw-4rem))] h-auto'
+						variant={variant}
+						url={logoUrl}
+					/>
+				</div>
+
+				<div className='flex items-center justify-between'>
+					{phone ? (
+						<a
+							href={`sms:+1${phone.replace(/\D/g, '')}`}
+							className='block text-paragraph-sm font-[700] text-darkGold'
+						>
+							Text or call {phone}
+						</a>
+					) : (
+						<span />
+					)}
+					<MenuIcon
+						isNavOpen={isNavOpen}
+						toggleNav={toggleNav}
+						variant={isNavOpen ? 'light' : variant}
+					/>
+				</div>
 			</header>
 
 			{mounted &&
@@ -175,7 +195,7 @@ const MobileNavbar = ({ navLinks = [], variant, logoUrl }) => {
 									exit={{ opacity: 0 }}
 									transition={{ duration: 0.2 }}
 								>
-									<div className='flex justify-end px-1 py-0.5 mt-0.25'>
+									<div className='flex justify-end py-1'>
 										<div className='pointer-events-auto'>
 											<MenuIcon isNavOpen={isNavOpen} toggleNav={toggleNav} />
 										</div>
