@@ -118,7 +118,7 @@ export const SAMPLE_ALBUMS = [
 			url: 'https://www.google.com/maps/reviews/data=!4m6!14m5!1m4!2m3!1sCi9DQUlRQUNvZENodHljRjlvT25sMFVGSjRNMFY1WWxKZlUxZ3pkM2d5VFhWRE5tYxAB!2m1!1s0x880086d3ab82d0d1:0x538d38a8e21d0d04',
 		},
 		photos: [
-			photo('larson', 1, 1800, 852, "The finished home in winter", "D-log home with a log truss gable and a covered deck in the snow"),
+			photo('larson', 21, 1800, 926, "The finished home in winter", "D-log home with a log truss gable and a covered deck in the snow"),
 			photo('larson', 13, 1800, 852, "Great room and stone fireplace", "Great room of a D-log home with a stone fireplace and log beams overhead"),
 			photo('larson', 2, 1800, 1350, "Stained, with the back porch", "Stained D-log home with a covered back porch on log posts"),
 			photo('larson', 3, 1800, 1350, "Porch roof and log brace", "Underside of a porch roof with a log brace on a stained log home"),
