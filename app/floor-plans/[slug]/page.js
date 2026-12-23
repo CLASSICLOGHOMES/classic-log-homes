@@ -1,4 +1,5 @@
 import { notFound } from 'next/navigation';
+import Link from 'next/link';
 
 import { fetchContent as fc } from '@/utils/cms/fetchContent';
 import { buildPageMetadata as BPM } from '@/utils/seo/buildPageMetadata';
@@ -6,6 +7,7 @@ import { floorPlanSeo } from '@/utils/seo/floorPlanSeo';
 // import { FETCH_FLOOR_PLAN_QUERY as Q } from '@/data/queries/pages/FETCH_FLOOR_PLAN_QUERY'
 import { FETCH_FLOOR_PLAN_QUERY as Q } from '@/data/queries/floor-plans/FETCH_FLOOR_PLAN_QUERY';
 import { FETCH_FLOOR_PLAN_SLUGS_QUERY as SLUGS_Q } from '@/data/queries/floor-plans/FETCH_FLOOR_PLANS_SLUGS_QUERY';
+import { getAlbums } from '@/utils/photos/getAlbums';
 
 import PageContainer from '@/components/animations/PageContainer';
 import TopHeading from '@/components/sections/cabin-plans/TopHeading';
@@ -43,6 +45,12 @@ const FloorPlan = async ({ params }) => {
 
 	const data = { ...raw, startingPrice: raw.startingPrice?.trim() || null };
 
+	// Job pages that name this plan (the floorPlan line on a job in
+	// data/photos/sampleAlbums.js). Each gets a link under the pictures.
+	const builtJobs = (await getAlbums()).filter(
+		(album) => album.floorPlan?.slug === slug,
+	);
+
 	return (
 		<>
 			<NavigationContainer />
@@ -60,6 +68,21 @@ const FloorPlan = async ({ params }) => {
 						heroImage={data.heroImage}
 						additionalImages={data.renderings}
 					/>
+					{builtJobs.length > 0 && (
+						<div className='space-y-0.5 pt-1.5 lg:pt-2'>
+							{builtJobs.map((job) => (
+								<p key={job.slug} className='text-paragraph-lg'>
+									<Link
+										href={`/photos/${job.slug}`}
+										className='font-[600] text-gold underline'
+										data-event={`Floor Plan - Built Job - ${job.title}`}
+									>
+										See this plan built: {job.title} &rarr;
+									</Link>
+								</p>
+							))}
+						</div>
+					)}
 				</div>
 
 				<div className='max-container space-y-5 lg:space-y-10 mt-5 lg:mt-10'>
