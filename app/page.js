@@ -1,6 +1,7 @@
 import { fetchContent as fc } from '@/utils/cms/fetchContent';
 import { buildPageMetadata as BPM } from '@/utils/seo/buildPageMetadata';
 import { FETCH_HOME_PAGE_QUERY as Q } from '@/data/queries/pages/FETCH_HOME_PAGE_QUERY';
+import { getAlbums } from '@/utils/photos/getAlbums';
 
 import PageContainer from '@/components/animations/PageContainer';
 
@@ -32,6 +33,38 @@ export default async function Home() {
 		reviews,
 		contact,
 	} = data;
+
+	// A review whose customer has a job page (matched by the last name on the
+	// job's own review block) gets that job's first photo as a small picture
+	// on its card, and the card links to the job page.
+	const albums = await getAlbums();
+	const jobFor = (customerName = '') => {
+		const name = customerName.toLowerCase();
+		return albums.find(
+			(album) =>
+				album.review?.name && name.includes(album.review.name.toLowerCase()),
+		);
+	};
+	const reviewsWithJobs = reviews
+		? {
+				...reviews,
+				testimonials: (reviews.testimonials || []).map((item) => {
+					const album = jobFor(item?.customerName);
+					const cover = album?.photos?.[0];
+					return album && cover
+						? {
+								...item,
+								job: {
+									slug: album.slug,
+									title: album.title,
+									thumb: cover.thumb,
+									alt: cover.alt,
+								},
+							}
+						: item;
+				}),
+			}
+		: reviews;
 
 	const featuredPlans = {
 		...data.featuredPlans,
@@ -90,7 +123,7 @@ export default async function Home() {
 					</Reveal>
 
 					<Reveal amount={0.1}>
-						<Reviews data={reviews} />
+						<Reviews data={reviewsWithJobs} />
 					</Reveal>
 
 					<Reveal amount={0.1}>
