@@ -44,11 +44,11 @@ export const SAMPLE_PHOTOS_PAGE = {
 export const SAMPLE_ALBUMS = [
 	{
 		slug: 'revolinski-log-home-tomahawk-wisconsin',
-		title: 'The Revolinski log home',
+		title: 'The Revolinski log home – The Tomahawk',
 		location: 'Tomahawk, Wisconsin',
-		product: '10" D-log home, our Tomahawk plan',
+		product: '10" D-log home, The Tomahawk plan, 28 x 44',
 		summary:
-			'A log home in the woods near Tomahawk, Wisconsin, built in 2013 and 2014 with 10" D-logs, log trusses and purlins, and covered decks. This is our Tomahawk plan.',
+			'A log home in the woods near Tomahawk, Wisconsin, built in 2013 and 2014 with 10" D-logs, log trusses and purlins, and covered decks. This is The Tomahawk plan.',
 		story: [
 			'The owners came to our showroom, saw the hand-scribed log work, and asked Jeff Glaza, the owner of Classic Log Homes, to build their home. Jeff had already decided to stop building and put his time into design and helping others build their own, but they talked him into one more. It is the last home he built for a customer.',
 			'Jeff and his crew set up camp at the site, two and a half hours north, in the fall of 2013 and put up the shell: all the log work, the log trusses, the stairs and the roof, everything structural. By March 2014 it was up, roofed and insulated. The owners handled the permits and Jeff organized the trades.',
@@ -56,7 +56,8 @@ export const SAMPLE_ALBUMS = [
 			'The roof is built up over the log purlins: 2x8 tongue and groove for the ceiling, a synthetic roofing layer over that for water protection, horizontal 2x4s every 2 feet fastened to the purlins with timber screws, then 2x8 rafters on top filled with spray foam, with an air space under the roof sheathing.',
 			'The owners took it from there and did the finish work themselves: the staining and caulking, the interior walls and doors, the kitchen cabinets, the railings, the wavy edge pine trim, and the 1x8 tongue and groove inside.',
 			'The walls are 10" D-logs, with log trusses and purlins holding up the tall ceilings and covered decks wrapped in log work. Inside there are 3" thick slab stairs up to the loft, exposed log floor joists, and 2x8 tongue and groove for the loft floor.',
-			'The photos start with the finished home, then go back through the build. The floor plans at the end are our Tomahawk plan, the plan this home was built from.',
+			'The owner and Jeff designed this home together. He knew the size he wanted and how he wanted the rooms, and they worked the plan back and forth until it was the way he wanted it. Jeff drew the plans and named the plan The Tomahawk. It is 28 x 44.',
+			'The photos start with the finished home, then go back through the build. The floor plans at the end are The Tomahawk plan.',
 		],
 		// A link under the story to a business that worked on the job.
 		credit: {
@@ -290,6 +291,7 @@ export const SAMPLE_ALBUMS = [
 		summary:
 			'A do-it-yourself (DIY) log cabin on an island in Canada. The owner took our 8" D-logs across the lake by boat and built it himself.',
 		story: [
+			'One man, one boat, a load of logs, and a whole lake to cross.',
 			'These logs took the long way to get where they were going. The owner ordered 1,686 lineal feet of our 8" D-logs in 2008, hand-peeled with hewn corners. We shipped them to him in northern Michigan by semi.',
 			'From there he hauled them up into Canada himself by truck and trailer, then took them across the lake to an island by boat, a few logs at a time. Then he built the cabin.',
 			'The photos are his, from the summer and fall of 2011: logs crossing the lake in August, the roof going on in September, the cabin standing in October, and the door and windows in by the first of November.',
