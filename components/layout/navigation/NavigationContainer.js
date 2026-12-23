@@ -2,10 +2,12 @@ import MobileNavbar from '../../modals/MobileNavbar';
 import DesktopNavbar from './DesktopNavbar';
 import { fetchContent as fc } from '@/utils/cms/fetchContent';
 import { FETCH_NAVIGATION_QUERY as Q } from '@/data/queries/navigation/FETCH_NAVIGATION_QUERY';
+import { FETCH_SITE_SETTINGS_QUERY as SETTINGS_Q } from '@/data/queries/settings/FETCH_SITE_SETTINGS_QUERY';
 import StickyNavWrapper from './StickyNavWrapper';
 
-const NavigationContainer = async () => {
-	const data = await fc(Q);
+// `ownSpace` is for the home page: the pictures start right under the band.
+const NavigationContainer = async ({ ownSpace = false }) => {
+	const [data, settings] = await Promise.all([fc(Q), fc(SETTINGS_Q).catch(() => null)]);
 	const savedLinks = data?.navLinks || [];
 
 	// The menu comes from Sanity. Until a "Photos" link is added there, slip
@@ -20,17 +22,19 @@ const NavigationContainer = async () => {
 			: [...savedLinks.slice(0, buttonAt), photosLink, ...savedLinks.slice(buttonAt)];
 	const logoUrl = data?.logo?.asset?.url || null;
 
+	// The phone number shown in the band is the one in Site Settings.
+	const phone = settings?.contact?.phone?.trim() || null;
+
 	return (
-		<StickyNavWrapper>
-			<nav className='px-1 py-0.5 bg-white/75 backdrop-blur-sm mt-1.25 mb-3 rounded'>
-				<MobileNavbar navLinks={navlinks} logoUrl={logoUrl} />
-				<DesktopNavbar navLinks={navlinks} logoUrl={logoUrl} />
-			</nav>
+		<StickyNavWrapper ownSpace={ownSpace}>
+			<div className='bg-white border-b border-darkGold/30 shadow-[0_2px_14px_rgba(0,0,0,0.35)]'>
+				<nav className='max-container py-0.5 lg:py-0.75'>
+					<MobileNavbar navLinks={navlinks} logoUrl={logoUrl} phone={phone} />
+					<DesktopNavbar navLinks={navlinks} logoUrl={logoUrl} phone={phone} />
+				</nav>
+			</div>
 		</StickyNavWrapper>
 	);
 };
 
 export default NavigationContainer;
-
-export const revalidate = 10;
-
