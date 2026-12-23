@@ -18,7 +18,7 @@ export function EmailLayout({ branding, previewText, footer, children }) {
 					</Section>
 
 					<Section style={header(colors)}>
-						<Img src={logoUrl} alt={`${name} Logo`} style={logo} />
+						<Img src={logoUrl} alt={`${name} Logo`} width='420' style={logo} />
 					</Section>
 
 					<Section style={body(colors)}>{children}</Section>
@@ -48,7 +48,7 @@ const container = {
 };
 
 const header = (colors) => ({
-	backgroundColor: colors.background,
+	backgroundColor: colors.surface || colors.background,
 	padding: '32px 24px',
 	textAlign: 'center',
 	borderBottom: '1px solid #e5e7eb',
@@ -65,7 +65,10 @@ const topBarSpacer = {
 	lineHeight: '4px',
 };
 
-const logo = { maxWidth: '250px', margin: '0 auto' };
+// The logo picture has a cream background of its own (so it still reads in
+// a mail program's dark mode), and the header behind it is the same cream.
+// The width is given twice on purpose: Outlook only obeys the one on the tag.
+const logo = { width: '100%', maxWidth: '420px', height: 'auto', margin: '0 auto' };
 
 const body = (colors) => ({
 	backgroundColor: colors.background,
