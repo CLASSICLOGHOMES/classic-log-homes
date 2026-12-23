@@ -18,7 +18,9 @@ async function getBranding() {
 		if (settings?.emailLogo) {
 			return {
 				...clientConfig.branding,
-				logoUrl: builder.image(settings.emailLogo).width(180).url(),
+				// The logo is a wide eagle-and-name band. It shows 420 wide in the
+				// email, so ask for twice that to keep the lettering sharp.
+				logoUrl: builder.image(settings.emailLogo).width(840).url(),
 			};
 		}
 	} catch (err) {
