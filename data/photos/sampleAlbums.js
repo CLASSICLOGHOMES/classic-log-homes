@@ -142,7 +142,7 @@ export const SAMPLE_ALBUMS = [
 		story: [
 			'The owners were not carpenters, and they built this 30 x 40 cabin themselves, on weekends, over about a year. We went out, worked with them to get the first logs up, and they took it from there.',
 			'The logs are our 10" double round log package, round inside and out. The photos start with the finished cabin, then go back through the build.',
-			'The roof is 10/12 scissors trusses, which are very do-it-yourself friendly. They give the cabin its steep-pitch look, let the angled gable windows follow the pitch of the roof, and leave room for the loft upstairs and a big overhang outside.',
+			'The roof is engineered 10/12 scissors trusses, which are very do-it-yourself friendly on a log cabin. With a crane they go up quick, so you can get the cabin shelled in and dried in fast. They give the cabin its steep-pitch look and extra height, with room for the loft upstairs, a big overhang outside and good insulation. The ceiling inside runs at the same pitch as the roof, so the angled windows in the great room match it.',
 		],
 		review: {
 			quote: 'We love our log cabin!',
