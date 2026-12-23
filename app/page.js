@@ -43,7 +43,7 @@ export default async function Home() {
 
 	return (
 		<>
-			<NavigationContainer />
+			<NavigationContainer ownSpace />
 
 			<PageContainer>
 				{/* Hero stays unwrapped — it's your LCP element. */}
