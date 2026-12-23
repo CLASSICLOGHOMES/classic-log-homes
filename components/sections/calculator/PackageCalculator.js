@@ -151,7 +151,7 @@ const PackageCalculator = ({ phone = '715-887-2550' }) => {
 	};
 
 	return (
-		<div className='grid gap-2 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-3'>
+		<div className='grid gap-2 pb-3 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-3 lg:pb-0'>
 			{/* What the visitor fills in */}
 			<div className='space-y-1.5 rounded-lg bg-white p-1.25 text-black lg:p-2'>
 				<div>
@@ -199,7 +199,13 @@ const PackageCalculator = ({ phone = '715-887-2550' }) => {
 										: 'border-black/40 bg-white text-black hover:border-black'
 								}`}
 							>
-								<span className='block text-paragraph-sm font-[700] text-inherit'>{s.name}</span>
+								<span
+									className={`block text-paragraph-sm font-[700] ${
+										input.style === s.id ? 'text-white' : 'text-black'
+									}`}
+								>
+									{s.name}
+								</span>
 							</button>
 						))}
 					</div>
@@ -316,7 +322,7 @@ const PackageCalculator = ({ phone = '715-887-2550' }) => {
 
 			{/* What they get back */}
 			<div className='space-y-1.5 lg:sticky lg:top-[9.5rem] lg:self-start'>
-				<div className='rounded-lg border border-gold/60 bg-white/5 p-1.25 lg:p-2'>
+				<div id='ballpark' className='scroll-mt-[7rem] rounded-lg border border-gold/60 bg-white/5 p-1.25 lg:p-2'>
 					<p className='text-overline text-gold'>Your ballpark</p>
 					<p className='mt-0.25 !text-[clamp(2.25rem,4.5vw,3.5rem)] font-[700] leading-none text-white tabular-nums'>
 						{dollars(result.grandTotal)}
@@ -403,6 +409,18 @@ const PackageCalculator = ({ phone = '715-887-2550' }) => {
 					</div>
 				)}
 			</div>
+
+			{/* On a phone the price is a long way below the boxes, so it also
+			    rides along the bottom of the screen. */}
+			<a
+				href='#ballpark'
+				className='fixed inset-x-0 bottom-0 z-40 flex items-center justify-between gap-1 border-t border-gold/60 bg-black px-1 py-0.75 lg:hidden'
+			>
+				<span className='text-paragraph-sm'>Your ballpark</span>
+				<span className='text-paragraph font-[700] text-gold tabular-nums'>
+					{dollars(result.grandTotal)} &darr;
+				</span>
+			</a>
 		</div>
 	);
 };
