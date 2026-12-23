@@ -30,8 +30,9 @@ const oldSiteRedirects = [
 	forNow('/plans/:path*', '/floor-plans'),
 	forNow('/instructions-for-viewing-softplan-files', '/#floor-plans'),
 
-	// Pricing: top of the home page until there is a Prices page to send them to
-	forNow('/log-home-package-calculator', '/'),
+	// Pricing: top of the home page until there is a Prices page to send them to.
+	// The old calculator address is NOT forwarded any more: the calculator page
+	// itself now lives there (app/log-home-package-calculator).
 	forNow('/pricelist.pdf', '/'),
 
 	// How it works
