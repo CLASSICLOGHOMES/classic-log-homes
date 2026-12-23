@@ -103,7 +103,7 @@ const MobileNavbar = ({ navLinks = [], variant, logoUrl, phone }) => {
 					{phone ? (
 						<a
 							href={`sms:+1${phone.replace(/\D/g, '')}`}
-							className='block text-paragraph-sm font-[700] text-darkGold'
+							className='block text-paragraph-sm font-[700] text-black'
 						>
 							Text or call {phone} (text preferred)
 						</a>
