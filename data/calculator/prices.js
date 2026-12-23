@@ -101,6 +101,11 @@ export const LONG_LOG_12 = 32.06;
 // length in feet. Used for the stair allowance.
 export const SLABS = { 8: 132, 10: 165, 12: 210, planing: 10 };
 
+// Stair allowance. Stringers are one full-length slab each, figured per foot
+// at the 12 ft slab rate until there is a price for long slabs from the mill.
+// Risers are rough-sawn 2x8 behind each tread, per lineal foot.
+export const STAIRS = { stringerPerFoot: 17.5, riserPerFoot: 1.75, treadFeet: 4 };
+
 // Boards for the roof ceiling, price per square foot.
 export const CEILING_BOARDS = [
 	{ id: '1x8', label: '1" x 8" tongue and groove paneling', sqft: 2.17 },
