@@ -176,7 +176,7 @@ const PackageCalculator = ({ phone = '715-887-2550' }) => {
 							max={20}
 							value={input.corners}
 							onChange={set('corners')}
-							note='A plain rectangle has 4.'
+							note='A plain rectangle has 4. More corners only change how many natural tails or dovetails are figured.'
 						/>
 						<NumberBox
 							id='extraWalls'
@@ -189,6 +189,10 @@ const PackageCalculator = ({ phone = '715-887-2550' }) => {
 							note='Total length. For a cut-up shape, or a log wall inside to carry the loft.'
 						/>
 					</div>
+					<p className={help}>
+						For a building with jogs in it, enter the overall footprint. The distance around comes out the same when
+						a corner steps in, so the log count holds. The square footage will read a little high.
+					</p>
 					{Number(input.extraWalls) > 0 && (
 						<div className='mt-0.75'>
 							<label htmlFor='extraWallLog' className={labelText}>
@@ -301,7 +305,7 @@ const PackageCalculator = ({ phone = '715-887-2550' }) => {
 							id='kiln'
 							checked={input.kiln}
 							onChange={set('kiln')}
-							note='Kiln drying takes about 4 weeks and sets the pitch. Air drying takes months: 6 months to a year for big logs, less for D-logs and square logs.'
+							note='Kiln drying sets the pitch and takes about 4 weeks in the kiln. Air drying takes months: 6 months to a year for big logs, less for D-logs and square logs, depending on size. Either way, allow time for peeling, packaging and your place in line with other orders.'
 						>
 							Kiln dry the logs (recommended)
 						</Check>
@@ -334,9 +338,18 @@ const PackageCalculator = ({ phone = '715-887-2550' }) => {
 							)}
 						</div>
 						<p className='pt-0.25 text-paragraph-sm font-[700] text-black'>The loft</p>
-						<Check id='loftJoists' checked={input.loftJoists} onChange={set('loftJoists')} note='Round logs, flat on top, about every 4 feet.'>
-							Log floor joists for a loft
-						</Check>
+						<div>
+							<label htmlFor='loftJoists' className={labelText}>
+								Loft floor joists
+							</label>
+							<select id='loftJoists' value={input.loftJoists} onChange={(e) => set('loftJoists')(e.target.value)} className={field}>
+								<option value='none'>None</option>
+								<option value='dr'>Double round logs, to match the wall logs</option>
+								<option value='sq-8x8'>Square 8&quot; x 8&quot; timbers</option>
+								<option value='sq-8x10'>Square 8&quot; x 10&quot; timbers, for longer spans</option>
+							</select>
+							<p className={help}>Flat top and bottom, so they sit on the beam with no scribing. About one every 4 feet.</p>
+						</div>
 						<Check id='loftBeam' checked={input.loftBeam} onChange={set('loftBeam')} note='Carries log floor joists, or a framed floor set on top of it.'>
 							Log beam to carry the loft
 						</Check>
@@ -459,10 +472,10 @@ const PackageCalculator = ({ phone = '715-887-2550' }) => {
 
 				{!unlocked ? (
 					<form onSubmit={askForList} className='rounded-lg bg-white p-1.25 text-black lg:p-2'>
-						<h2 className='!text-[1.35rem] font-[700] text-black'>Get the line-by-line list</h2>
+						<h2 className='!text-[1.35rem] font-[700] text-black'>Get the line-by-line list in your email</h2>
 						<p className='mt-0.25 text-paragraph-sm text-black/75'>
-							Every piece, the footage and the price of each. Jeff gets a copy, so he can answer questions about your
-							numbers.
+							You get every piece, the footage and the price of each. Jeff also gets a copy, so he can answer
+							questions about your numbers. It gives us both a record, and it puts the list in your inbox.
 						</p>
 						<div className='mt-0.75 grid gap-0.5 sm:grid-cols-2'>
 							<input aria-label='Your name' placeholder='First and last name' value={who.name} onChange={(e) => setWho({ ...who, name: e.target.value })} className={field} />
