@@ -27,8 +27,7 @@ const oldSiteRedirects = [
 	moved('/plans/the-north-carolina', '/floor-plans/north-carolina'),
 
 	// Every other old plan, plan PDF and SoftPlan viewer file -> the plans list
-	forNow('/plans/:path*', '/#floor-plans'),
-	forNow('/floor-plans', '/#floor-plans'),
+	forNow('/plans/:path*', '/floor-plans'),
 	forNow('/instructions-for-viewing-softplan-files', '/#floor-plans'),
 
 	// Pricing: top of the home page until there is a Prices page to send them to
