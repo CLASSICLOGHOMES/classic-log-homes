@@ -230,7 +230,7 @@ export const SAMPLE_ALBUMS = [
 		summary:
 			'Hand-peeled white pine logs from Classic Log Homes, used as the posts for the entrance signs at Gatineau Park, near Ottawa, Canada.',
 		story: [
-			'Not every log we sell goes into a cabin. In the fall of 2010 a company near Ottawa, Ontario ordered 167 hand-peeled Wisconsin white pine logs from us to use as sign posts. They set the logs in black steel bases and hung the signs between them.',
+			'Not every log we sell goes into a cabin. In the fall of 2010 Dymech Engineering Inc. of Greely, Ontario, near Ottawa, ordered 167 hand-peeled Wisconsin white pine logs from us to use as sign posts. They set the logs in black steel bases and hung the signs between them.',
 			'The order called for clean, straight logs: peeled completely clean by hand, with the knots cut flush but the natural mound of the log left on, and every log sorted into one of three sizes, about 10", 12" and 18" across at the butt. Lengths ran from 8 feet to 24 feet, about 2,300 lineal feet in all.',
 			'The logs were bundled five to eight at a time, marked by size and length, and went across the border on three truckloads in curtain-side trailers.',
 			'These are the photos the customer sent back in 2011: the welcome sign and the Philippe Lake entrance sign at Gatineau Park, a single post sign, and a map kiosk with a roof.',
