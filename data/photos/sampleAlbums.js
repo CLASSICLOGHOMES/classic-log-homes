@@ -200,7 +200,7 @@ export const SAMPLE_ALBUMS = [
 	},
 	{
 		slug: 'sportsman-log-cabin-new-york',
-		title: 'The Sportsman: A 24 x 30 Log Cabin in New York',
+		title: 'The Sportsman: A 24 x 30 Log Cabin with a Loft',
 		location: 'New York',
 		product: '8" double round log cabin, The Sportsman plan, 24 x 30',
 		summary:
