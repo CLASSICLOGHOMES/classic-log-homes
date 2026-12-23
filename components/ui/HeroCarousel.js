@@ -12,12 +12,12 @@ const FADE_DURATION = 6.5; // crossfade length (s)
 // off. Cutting it twice is what was losing the rooftops.
 const HERO_SIZE = { width: 2000, height: null, quality: 85, fit: 'max' };
 
-// Keep the top of the picture (the roof) and let the ground go instead. A
-// focus circle set in Studio still steers it left and right, and up and down
-// within the upper part of the picture.
+// Which part of the picture stays in view is set per picture, by the round
+// focus circle in Studio. Put the circle up on the roof and the roof stays;
+// with no circle the middle of the picture shows.
 const heroFocus = (image) => {
 	const x = image?.hotspot?.x ?? 0.5;
-	const y = image?.hotspot ? Math.min(image.hotspot.y * 0.6, 0.35) : 0.15;
+	const y = image?.hotspot?.y ?? 0.5;
 	return { objectPosition: `${x * 100}% ${y * 100}%` };
 };
 
