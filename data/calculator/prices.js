@@ -74,15 +74,39 @@ export const CORNER_PRICES = {
 	dovetail: { 6: 40.7, 8: 40.7, 10: 44.77, 12: 61.05 },
 };
 
-// Round logs for posts, joists and ridge logs, 8' to 24', by top diameter.
+// Round logs for posts, rafters, joists and ridge logs, 8' to 24', by top
+// diameter in inches.
 export const ROUND_LOGS = {
+	6: { price: 9.34, kiln: 2.24 },
 	8: { price: 10.34, kiln: 2.96 },
 	10: { price: 15.41, kiln: 4.63 },
 	12: { price: 18.85, kiln: 6.66 },
+	14: { price: 22.29, kiln: 8.88 },
+	16: { price: 29.14, kiln: 11.58 },
+	18: { price: 30.97, kiln: 14.28 },
+	20: { price: 36.85, kiln: 17.0 },
 };
 
-// Long round logs, 26' to 32' (the "collar ties" table), 11" to 12" top.
+// Long round logs, 26' to 32' (the "Collar Ties" table), by top diameter.
+// Over 32' is a call for availability and price.
+export const LONG_LOGS = [
+	{ id: '9-10', label: '9" to 10" top', price: 26.97 },
+	{ id: '11-12', label: '11" to 12" top', price: 32.06 },
+	{ id: '13-14', label: '13" to 14" top', price: 37.15 },
+	{ id: '15-16', label: '15" to 16" top', price: 42.74 },
+];
 export const LONG_LOG_12 = 32.06;
+
+// 3" thick, kiln dried white pine slabs, 16" to 20" wide, price each by
+// length in feet. Used for the stair allowance.
+export const SLABS = { 8: 132, 10: 165, 12: 210, planing: 10 };
+
+// Boards for the roof ceiling, price per square foot.
+export const CEILING_BOARDS = [
+	{ id: '1x8', label: '1" x 8" tongue and groove paneling', sqft: 2.17 },
+	{ id: '1x6', label: '1" x 6" tongue and groove paneling', sqft: 2.28 },
+	{ id: '2x8', label: '2" x 8" tongue and groove', sqft: 3.52 },
+];
 
 // 10" stack double round log, used as the beam under the loft joists.
 export const LOFT_BEAM = { price: 17.37, kiln: 5.55 };
