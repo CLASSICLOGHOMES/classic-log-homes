@@ -11,6 +11,7 @@
 //                    for waste and cut-offs.
 //   gable ends     = figured for a 12/12 roof, both ends, plus 15%
 //   loft           = two thirds of the main floor
+//   roof           = a 12/12 roof with 4 ft overhangs all the way around
 // Screws and foam tape follow Jeff's take-off standards.
 
 import {
@@ -18,7 +19,10 @@ import {
 	GABLE_SIDING,
 	CORNER_PRICES,
 	ROUND_LOGS,
+	LONG_LOGS,
 	LONG_LOG_12,
+	SLABS,
+	CEILING_BOARDS,
 	LOFT_BEAM,
 	LOFT_FLOOR_SQFT,
 	FOAM_TAPE,
@@ -32,7 +36,8 @@ export const DEFAULT_INPUT = {
 	length: 34,
 	height: 9,
 	corners: 4,
-	insideWalls: 0,
+	extraWalls: 0,
+	extraWallLog: 'same', // 'same' or a square log size id
 	style: 'd-log',
 	size: 'd-8-9.5',
 	peel: 'double',
@@ -45,9 +50,25 @@ export const DEFAULT_INPUT = {
 	loftBeam: false,
 	loftJoists: false,
 	loftFloor: false,
+	stairs: false,
 	ridge: false,
+	roofLogs: 'none', // none | rafters | purlins (one or the other)
+	crossTies: 0,
+	crossTieSize: '',
+	ceiling: 'none', // none | a CEILING_BOARDS id
 	posts: 0,
 };
+
+// Cross ties run the width of the building. Up to 24 ft they come off the
+// regular round log table; 26 to 32 ft off the long log table.
+export function crossTieChoices(width) {
+	const w = Number(width) || 0;
+	if (w <= 24) {
+		return [8, 10, 12].map((d) => ({ id: String(d), label: `${d}" top`, price: ROUND_LOGS[d].price }));
+	}
+	if (w <= 32) return LONG_LOGS.map((l) => ({ id: l.id, label: l.label, price: l.price }));
+	return [];
+}
 
 export function findLog(styleId, sizeId) {
 	const style = LOG_STYLES.find((s) => s.id === styleId) || LOG_STYLES[0];
@@ -89,8 +110,9 @@ export function figurePackage(raw = {}) {
 	const length = num(input.length, 8, 200, DEFAULT_INPUT.length);
 	const height = num(input.height, 7, 20, DEFAULT_INPUT.height);
 	const corners = Math.round(num(input.corners, 4, 20, 4));
-	const insideWalls = num(input.insideWalls, 0, 500, 0);
+	const extraWalls = num(input.extraWalls, 0, 500, 0);
 	const posts = Math.round(num(input.posts, 0, 40, 0));
+	const crossTies = Math.round(num(input.crossTies, 0, 12, 0));
 
 	const { style, size } = findLog(input.style, input.size);
 	const peel = style.peels ? (input.peel === 'single' ? 'single' : 'double') : null;
@@ -113,6 +135,11 @@ export function figurePackage(raw = {}) {
 	const mainSqFt = width * length;
 	const loftSqFt = Math.round((mainSqFt * 2) / 3);
 
+	// The roof, at 12/12 with a 4 ft overhang on every side. A rafter runs
+	// from the ridge to 4 ft past the wall, rounded up to an even length.
+	const rafterFeet = Math.ceil((Math.hypot(width / 2, width / 2) + 4) / 2) * 2;
+	const roofSqFt = (length + 8) * rafterFeet * 2;
+
 	const basic = [];
 	const options = [];
 
@@ -128,17 +155,26 @@ export function figurePackage(raw = {}) {
 		total: money(wallFeet * logPrice),
 	});
 
-	// Inside log walls, same log.
-	const insideFeet = insideWalls * courses;
-	if (insideFeet > 0) {
+	// Additional log walls: more outside wall on a cut-up shape, or a log
+	// wall inside. Same log as the outside walls, or a square log.
+	let extraFeet = 0;
+	if (extraWalls > 0) {
+		const square = LOG_STYLES.find((st) => st.id === 'square');
+		const other = square.sizes.find((sz) => sz.id === input.extraWallLog);
+		const xStack = other ? other.stack : stack;
+		let xCourses = Math.floor((height * 12) / xStack);
+		if (height * 12 - xCourses * xStack > 4) xCourses += 1;
+		const xPrice = other ? money(other.price + (kiln ? other.kiln : 0)) : logPrice;
+		const xWords = other ? `Square Log, ${other.label}, rough-sawn, ${dryWords}` : logWords;
+		extraFeet = extraWalls * xCourses;
 		basic.push({
-			key: 'inside',
-			label: 'Inside log walls',
-			detail: `${insideWalls} ft of wall, ${logWords}`,
-			qty: insideFeet,
+			key: 'extra',
+			label: 'Additional log walls',
+			detail: `${extraWalls} ft of wall, ${xCourses} courses. ${xWords}`,
+			qty: extraFeet,
 			unit: 'ln ft',
-			price: logPrice,
-			total: money(insideFeet * logPrice),
+			price: xPrice,
+			total: money(extraFeet * xPrice),
 		});
 	}
 
@@ -202,16 +238,19 @@ export function figurePackage(raw = {}) {
 		});
 	}
 
-	const allLogFeet = wallFeet + insideFeet + gableFeet;
+	const allLogFeet = wallFeet + extraFeet + gableFeet;
 
-	// Foam tape: two strips per course, sold by the case.
+	// Foam tape: two strips under every full log, one strip under log siding,
+	// and 10% more for the butt joints. Sold by the case, rounded up.
 	if (input.tape) {
-		const tapeFeet = allLogFeet * 2;
+		const sidingFeet = gable === 'siding' ? gableFeet : 0;
+		const fullLogFeet = allLogFeet - sidingFeet;
+		const tapeFeet = Math.ceil((fullLogFeet * 2 + sidingFeet) * 1.1);
 		const cases = Math.max(1, Math.ceil(tapeFeet / FOAM_TAPE.caseFeet));
 		options.push({
 			key: 'tape',
 			label: 'Foam gasket tape',
-			detail: `3/8" x 3/8" PVC foam tape, two strips between every course (${tapeFeet.toLocaleString()} ft needed). Sold by the ${FOAM_TAPE.caseFeet.toLocaleString()} ft case.`,
+			detail: `3/8" x 3/8" PVC foam tape: two strips between every course of logs${sidingFeet ? ', one strip under the log siding,' : ''} and the butt joints (about ${tapeFeet.toLocaleString()} ft). Sold by the ${FOAM_TAPE.caseFeet.toLocaleString()} ft case.`,
 			qty: cases,
 			unit: cases === 1 ? 'case' : 'cases',
 			price: FOAM_TAPE.casePrice,
@@ -221,7 +260,12 @@ export function figurePackage(raw = {}) {
 
 	// Log screws: about 4" longer than the log, one for every 2 feet of log,
 	// plus a box of 8" for the log ends and a box of 6" for the window and
-	// door bucks.
+	// door bucks. When there are big timbers (ridge, joists, beams, rafters,
+	// purlins, cross ties) a box of 16" goes along for those.
+	const roofLogs = ['rafters', 'purlins'].includes(input.roofLogs) ? input.roofLogs : 'none';
+	const tieChoices = crossTieChoices(width);
+	const bigTimbers =
+		input.loftBeam || input.loftJoists || input.ridge || roofLogs !== 'none' || (crossTies > 0 && tieChoices.length > 0);
 	if (input.screws) {
 		const kind = SCREWS[input.screwType] || SCREWS.standard;
 		const screwLength = Math.min(16, stack + 4);
@@ -255,6 +299,17 @@ export function figurePackage(raw = {}) {
 			price: kind.box[6],
 			total: kind.box[6],
 		});
+		if (bigTimbers) {
+			options.push({
+				key: 'screws-16',
+				label: '16" log screws',
+				detail: `One box of ${kind.perBox(16)}, for the ridge, joists, beams and other big timbers.`,
+				qty: 1,
+				unit: 'box',
+				price: kind.box[16],
+				total: kind.box[16],
+			});
+		}
 	}
 
 	// Loft pieces.
@@ -263,8 +318,8 @@ export function figurePackage(raw = {}) {
 		const price = money(LOFT_BEAM.price + (kiln ? LOFT_BEAM.kiln : 0));
 		options.push({
 			key: 'loft-beam',
-			label: 'Log beam under the loft joists',
-			detail: '10" stack double round log, flat top and bottom, double peeled.',
+			label: 'Log beam to carry the loft',
+			detail: '10" stack double round log, flat top and bottom, double peeled. It can carry log floor joists or a framed floor.',
 			qty: feet,
 			unit: 'ln ft',
 			price,
@@ -297,6 +352,23 @@ export function figurePackage(raw = {}) {
 			total: money(sqft * LOFT_FLOOR_SQFT),
 		});
 	}
+	// Slab stairs: an allowance only. Every set is custom.
+	if (input.stairs) {
+		const steps = Math.ceil(((height + 1) * 12) / 8);
+		const treadSlabs = Math.ceil(steps / 2);
+		const slabCount = treadSlabs + 4;
+		const total = money(treadSlabs * SLABS[8] + 2 * SLABS[12] + 2 * SLABS[8] + slabCount * SLABS.planing);
+		options.push({
+			key: 'stairs',
+			label: 'Slab stairs to the loft (allowance)',
+			detail: `3" thick kiln dried white pine slabs, planed: ${treadSlabs} for about ${steps} treads, and 4 for the stringers. Every set of stairs is custom, so this is an allowance until the plan is set.`,
+			qty: 1,
+			unit: 'set',
+			price: total,
+			total,
+		});
+	}
+
 	if (input.ridge) {
 		const feet = length + 8;
 		const pieces = Math.ceil(feet / 32);
@@ -313,6 +385,69 @@ export function figurePackage(raw = {}) {
 			total: money(feet * price),
 		});
 	}
+	// Log rafters or log purlins: one or the other.
+	if (roofLogs === 'rafters') {
+		const count = (Math.ceil(length / 4) + 1) * 2;
+		const feet = count * rafterFeet;
+		const short = rafterFeet <= 24;
+		const price = money(short ? ROUND_LOGS[12].price + (kiln ? ROUND_LOGS[12].kiln : 0) : LONG_LOG_12);
+		options.push({
+			key: 'rafters',
+			label: 'Log rafters',
+			detail: `Round logs with one flat side, 12" top. ${count} rafters, ${rafterFeet} ft each, one every 4 feet, with a 4 ft overhang.${rafterFeet > 32 ? ' Over 32 ft long: call to confirm the price.' : ''}`,
+			qty: feet,
+			unit: 'ln ft',
+			price,
+			total: money(feet * price),
+		});
+	} else if (roofLogs === 'purlins') {
+		const run = length + 8;
+		const pieces = Math.ceil(run / 32);
+		const each = Math.ceil(run / pieces / 2) * 2;
+		const count = Math.ceil(Math.hypot(width / 2, width / 2) / 8) * 2 * pieces;
+		const feet = count * each;
+		const short = each <= 24;
+		const price = money(short ? ROUND_LOGS[12].price + (kiln ? ROUND_LOGS[12].kiln : 0) : LONG_LOG_12);
+		options.push({
+			key: 'purlins',
+			label: 'Log purlins',
+			detail: `Round logs with one flat side, 12" top. ${count} purlins, ${each} ft each, about one every 8 feet up the roof, with a 4 ft overhang at each end.`,
+			qty: feet,
+			unit: 'ln ft',
+			price,
+			total: money(feet * price),
+		});
+	}
+
+	// Cross ties, the width of the building.
+	if (crossTies > 0 && tieChoices.length > 0) {
+		const tie = tieChoices.find((t) => t.id === input.crossTieSize) || tieChoices[0];
+		const feet = crossTies * width;
+		options.push({
+			key: 'cross-ties',
+			label: 'Log cross ties',
+			detail: `${crossTies} at ${width} ft, ${tie.label}, double peeled.`,
+			qty: feet,
+			unit: 'ln ft',
+			price: tie.price,
+			total: money(feet * tie.price),
+		});
+	}
+
+	// Boards for the roof ceiling, out to the ends of the overhangs.
+	const board = CEILING_BOARDS.find((b) => b.id === input.ceiling);
+	if (board) {
+		options.push({
+			key: 'ceiling',
+			label: 'Roof ceiling boards',
+			detail: `${board.label}, kiln dried white pine. Covers the whole roof, with the 4 ft overhangs all the way around.`,
+			qty: roofSqFt,
+			unit: 'sq ft',
+			price: board.sqft,
+			total: money(roofSqFt * board.sqft),
+		});
+	}
+
 	if (posts > 0) {
 		const feet = posts * height;
 		const price = money(ROUND_LOGS[8].price + (kiln ? ROUND_LOGS[8].kiln : 0));
@@ -331,8 +466,8 @@ export function figurePackage(raw = {}) {
 	const optionsTotal = money(options.reduce((sum, line) => sum + line.total, 0));
 
 	return {
-		input: { ...input, width, length, height, corners, insideWalls, posts, gable, cornerStyle, peel, kiln },
-		plan: { courses, actualHeight, perimeter, mainSqFt, loftSqFt, wallFeet, logWords },
+		input: { ...input, width, length, height, corners, extraWalls, posts, crossTies, roofLogs, gable, cornerStyle, peel, kiln },
+		plan: { courses, actualHeight, perimeter, mainSqFt, loftSqFt, roofSqFt, rafterFeet, wallFeet, logWords },
 		basic,
 		options,
 		basicTotal,
