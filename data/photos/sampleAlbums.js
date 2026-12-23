@@ -142,6 +142,7 @@ export const SAMPLE_ALBUMS = [
 		story: [
 			'The owners were not carpenters, and they built this 30 x 40 cabin themselves, on weekends, over about a year. We went out, worked with them to get the first logs up, and they took it from there.',
 			'The logs are our 10" double round log package, round inside and out. The photos start with the finished cabin, then go back through the build.',
+			'The roof is 10/12 scissors trusses, which are very do-it-yourself friendly. They give the cabin its steep-pitch look, let the angled gable windows follow the pitch of the roof, and leave room for the loft upstairs and a big overhang outside.',
 		],
 		review: {
 			quote: 'We love our log cabin!',
@@ -156,7 +157,7 @@ export const SAMPLE_ALBUMS = [
 			photo('lange', 2, 1800, 1012, "Stained log wall", "Stained double round log wall with windows and stacked log corners"),
 			photo('lange', 3, 1800, 1012, "Stain going on", "Close view of a double round log wall with fresh stain"),
 			photo('lange', 4, 1800, 1350, "The build: log walls up on the hill", "Double round log cabin walls going up over a walkout lower level in the fall"),
-			photo('lange', 5, 1800, 1350, "The build: a double round log, end on", "End of a double round log on the subfloor with the lake behind"),
+			photo('lange', 5, 1800, 1350, "The build: a double round log on foam sill seal, with a kerf cut in it for the flashing", "End of a double round log sitting on foam sill seal on the subfloor, with a kerf cut in the log for flashing and the lake behind"),
 			photo('lange', 6, 1800, 1350, "The build: logs on the deck, lake beyond", "Bundles of logs on the subfloor with a lake view"),
 			photo('lange', 16, 1800, 1350, "The build: the first log corner", "First log corner set on the subfloor of a double round log cabin"),
 			photo('lange', 18, 1350, 1800, "The build: Jeff and the owner after the first log corner", "Two men standing arm in arm behind the first log corner of a log cabin, fall colors behind"),
