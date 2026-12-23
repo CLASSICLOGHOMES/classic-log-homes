@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
@@ -44,6 +45,8 @@ const AlbumPage = async ({ params }) => {
 	if (!album) notFound();
 
 	const count = album.photos.length;
+	// The job's first photo, shown under the title beside the story.
+	const cover = album.photos[0];
 	const albumPath = `/photos/${album.slug}`;
 
 	return (
@@ -59,11 +62,30 @@ const AlbumPage = async ({ params }) => {
 					</Link>
 
 					<div className='grid gap-1.5 lg:grid-cols-2 lg:gap-6 xl:gap-8'>
-						<div className='space-y-0.75 lg:space-y-1'>
+						<div className='space-y-0.75 lg:sticky lg:top-[6rem] lg:space-y-1 lg:self-start'>
 							<p className='text-overline text-gold'>
 								{[album.location, album.product].filter(Boolean).join('  |  ')}
 							</p>
 							<h1 className='!text-[clamp(1.9rem,3.2vw,3.75rem)]'>{album.title}</h1>
+
+							{cover && (
+								<figure className='pt-0.75 lg:pt-1.5'>
+									<Image
+										src={cover.src}
+										alt={cover.alt || cover.caption || ''}
+										width={cover.width}
+										height={cover.height}
+										unoptimized
+										priority
+										className='h-auto max-h-[60vh] w-auto max-w-full rounded-sm'
+									/>
+									{cover.caption && (
+										<figcaption className='mt-0.5 text-paragraph-sm text-white/80'>
+											{cover.caption}
+										</figcaption>
+									)}
+								</figure>
+							)}
 						</div>
 
 						<div className='space-y-1 lg:space-y-1.25'>
