@@ -194,6 +194,47 @@ export const SAMPLE_ALBUMS = [
 		],
 	},
 	{
+		slug: 'log-sign-posts-gatineau-park-canada',
+		title: 'Log posts for park entrance signs',
+		location: 'Gatineau Park, Quebec, Canada',
+		product: 'Hand-peeled white pine logs',
+		summary:
+			'Hand-peeled white pine logs from Classic Log Homes, used as the posts for the entrance signs at Gatineau Park, near Ottawa, Canada.',
+		story: [
+			'Not every log we sell goes into a cabin. In the fall of 2010 a company near Ottawa, Ontario ordered 167 hand-peeled Wisconsin white pine logs from us to use as sign posts. They set the logs in black steel bases and hung the signs between them.',
+			'The order called for clean, straight logs: peeled completely clean by hand, with the knots cut flush but the natural mound of the log left on, and every log sorted into one of three sizes, about 10", 12" and 18" across at the butt. Lengths ran from 8 feet to 24 feet, about 2,300 lineal feet in all.',
+			'The logs were bundled five to eight at a time, marked by size and length, and went across the border on three truckloads in curtain-side trailers.',
+			'These are the photos the customer sent back in 2011: the welcome sign and the Philippe Lake entrance sign at Gatineau Park, a single post sign, and a map kiosk with a roof.',
+		],
+		photos: [
+			photo('gatineau', 1, 1024, 683, 'Welcome sign at the park entrance', 'Large Gatineau Park welcome sign in front of a rock face, held up by four peeled log posts in black steel bases'),
+			photo('gatineau', 2, 1024, 768, 'Philippe Lake entrance', 'Philippe Lake entrance sign held up by four peeled log posts with boulders around it'),
+			photo('gatineau', 3, 683, 1024, 'Single log post sign', 'Gatineau Park sign hung from one peeled log post in a black steel base beside a path'),
+			photo('gatineau', 4, 1024, 768, 'Map kiosk with a roof', 'Map kiosk with a wood roof on two peeled log posts in a park'),
+		],
+	},
+	{
+		slug: 'diy-island-log-cabin-canada',
+		title: 'DIY log cabin on an island',
+		location: 'Canada',
+		product: '8" D-logs',
+		summary:
+			'A do-it-yourself (DIY) log cabin on an island in Canada. The owner took our 8" D-logs across the lake by boat and built it himself.',
+		story: [
+			'These logs took the long way to get where they were going. The owner ordered 1,686 lineal feet of our 8" D-logs in 2008, hand-peeled with hewn corners. We shipped them to him in northern Michigan by semi.',
+			'From there he hauled them up into Canada himself and took them across the lake to an island by boat, a few logs at a time. Then he built the cabin.',
+			'The photos are his, from the summer and fall of 2011: logs crossing the lake in August, the roof going on in September, the cabin standing in October, and the door and windows in by the first of November.',
+			'It is a good one to look at if you are thinking about building your own cabin somewhere hard to reach. Logs can go just about anywhere you are willing to take them.',
+		],
+		photos: [
+			photo('island', 1, 640, 425, 'Logs going across the lake by boat', 'Boat crossing a lake with cabin logs laid across it'),
+			photo('island', 2, 640, 359, 'Door and windows in, November 2011', 'Small log cabin in the woods with a green door and green window trim'),
+			photo('island', 3, 640, 425, 'The cabin from below', 'Log cabin on posts among birch trees with an open porch and a board and batten gable'),
+			photo('island', 4, 640, 480, 'Log roof from inside', 'Inside a log cabin under construction, looking up at log purlins, log rafters and a pine board ceiling'),
+			photo('island', 5, 640, 425, 'The lake', 'Calm lake at evening with forested hills reflected in the water'),
+		],
+	},
+	{
 		slug: 'log-siding-lake-home-mercer-wisconsin',
 		title: 'Log siding on a lake home',
 		location: 'Mercer, Wisconsin',
