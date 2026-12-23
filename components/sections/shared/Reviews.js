@@ -2,6 +2,8 @@
 
 import { useRef, useState, useEffect, useCallback } from 'react';
 import { motion } from 'framer-motion';
+import Image from 'next/image';
+import Link from 'next/link';
 import HeadingWithOverline from '@/components/ui/HeadingWithOverline';
 import ButtonLink from '@/components/ui/ButtonLink';
 
@@ -115,7 +117,7 @@ const ReviewCarousel = ({ overline, heading, items, googleReviewsUrl }) => {
 };
 
 const ReviewCard = ({ data }) => {
-	const { quote, customerName, projectLocation, rating, audienceType } =
+	const { quote, customerName, projectLocation, rating, audienceType, job } =
 		data || {};
 
 	return (
@@ -124,11 +126,44 @@ const ReviewCard = ({ data }) => {
 
 			<p className='text-subheading'>{quote}</p>
 
-			<div>
-				<p className='font-semibold'>{customerName}</p>
-				<p className='text-sm opacity-70'>
-					{[projectLocation, audienceType].filter(Boolean).join(' · ')}
-				</p>
+			<div className='flex items-center gap-0.75'>
+				{/* When this customer has a job page, its first photo shows here
+				    and leads to the page, so the visitor stays on the site. */}
+				{job && (
+					<Link
+						href={`/photos/${job.slug}`}
+						draggable={false}
+						className='block shrink-0'
+						aria-label={`See the job photos: ${job.title}`}
+						data-event={`Reviews - Job Photo - ${job.title}`}
+					>
+						<Image
+							src={job.thumb}
+							alt={job.alt || job.title}
+							width={720}
+							height={540}
+							unoptimized
+							draggable={false}
+							className='h-[4.5rem] w-[6rem] rounded-sm object-cover lg:h-[5.25rem] lg:w-[7rem]'
+						/>
+					</Link>
+				)}
+				<div>
+					<p className='font-semibold'>{customerName}</p>
+					<p className='text-sm opacity-70'>
+						{[projectLocation, audienceType].filter(Boolean).join(' · ')}
+					</p>
+					{job && (
+						<Link
+							href={`/photos/${job.slug}`}
+							draggable={false}
+							className='text-sm font-[600] text-gold underline'
+							data-event={`Reviews - Job Link - ${job.title}`}
+						>
+							See the job photos &rarr;
+						</Link>
+					)}
+				</div>
 			</div>
 		</div>
 	);
