@@ -23,7 +23,7 @@ const Footer = async () => {
 			/>
 			<div className='max-container space-y-1 lg:space-y-1.5'>
 				<div className=' grid place-items-center lg:place-items-start '>
-					<Logo className='w-[18rem] lg:w-[24rem] h-auto' white />
+					<Logo className='w-[min(20rem,84vw)] lg:w-[30rem] h-auto' white />
 				</div>
 
 				<div className='lg:flex lg:gap-[25rem] pb-2 lg:pb-4 pt-1 lg:pt-0'>
