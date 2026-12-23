@@ -14,10 +14,11 @@ const DesktopNavbar = ({ navLinks, logoUrl, phone }) => {
 	const phoneDigits = phone ? phone.replace(/\D/g, '') : '';
 
 	return (
-		<div className='hidden lg:flex items-center w-full gap-1.5'>
-			{/* The logo is as large as the band allows next to the links, and the
-			    phone line sits right under the name so the eye finds it there. */}
-			<div className='flex shrink-0 flex-col lg:w-[26rem] xl:w-[35rem] min-[1400px]:w-[42rem] min-[1460px]:w-[45rem] 2xl:w-[48rem] 3xl:w-[60rem]'>
+		<div className='hidden lg:flex items-center w-full gap-1.5 xl:gap-2'>
+			{/* The logo takes all the room the links leave, so it is as large as
+			    the band allows on every screen, up to a limit on very wide ones.
+			    The phone line sits right under the name so the eye finds it there. */}
+			<div className='flex min-w-0 flex-1 flex-col max-w-[60rem]'>
 				<Logo className='w-full h-auto' url={logoUrl} />
 				{phone && (
 					<a
@@ -30,8 +31,8 @@ const DesktopNavbar = ({ navLinks, logoUrl, phone }) => {
 				)}
 			</div>
 
-			<div className='ml-auto flex flex-col items-end gap-0.5'>
-				<nav className='flex gap-0.75 xl:gap-1 2xl:gap-1.5 items-center'>
+			<div className='ml-auto flex shrink-0 flex-col items-end gap-0.5'>
+				<nav className='flex gap-0.75 xl:gap-1 2xl:gap-1.25 3xl:gap-1.5 items-center'>
 					{mainLinks.map((link, index) => (
 						<a
 							key={index}
