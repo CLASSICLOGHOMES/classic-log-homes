@@ -17,7 +17,7 @@ const DesktopNavbar = ({ navLinks, logoUrl, phone }) => {
 		<div className='hidden lg:flex items-center w-full gap-1.5'>
 			{/* The logo is as large as the band allows next to the links. */}
 			<Logo
-				className='lg:w-[20rem] xl:w-[28rem] min-[1400px]:w-[34rem] 2xl:w-[38rem] 3xl:w-[46rem] h-auto'
+				className='lg:w-[21rem] xl:w-[30rem] min-[1400px]:w-[38rem] 2xl:w-[44rem] 3xl:w-[54rem] h-auto'
 				url={logoUrl}
 			/>
 
@@ -28,11 +28,11 @@ const DesktopNavbar = ({ navLinks, logoUrl, phone }) => {
 						onClick={() => handleNavClick('Phone', `tel:+1${phoneDigits}`)}
 						className='block text-paragraph-sm font-[700] text-darkGold hover:underline'
 					>
-						Text or call {phone}
+						Text or call {phone} (text preferred)
 					</a>
 				)}
 
-				<nav className='flex gap-1.25 xl:gap-1.75 items-center'>
+				<nav className='flex gap-1.25 xl:gap-1.5 2xl:gap-1.75 items-center'>
 					{mainLinks.map((link, index) => (
 						<a
 							key={index}

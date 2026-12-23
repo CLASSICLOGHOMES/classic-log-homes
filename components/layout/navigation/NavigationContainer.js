@@ -8,7 +8,11 @@ import StickyNavWrapper from './StickyNavWrapper';
 // `ownSpace` is for the home page: the pictures start right under the band.
 const NavigationContainer = async ({ ownSpace = false }) => {
 	const [data, settings] = await Promise.all([fc(Q), fc(SETTINGS_Q).catch(() => null)]);
-	const savedLinks = data?.navLinks || [];
+	// The top menu's Floor Plans link goes to the page that shows every plan,
+	// not down the home page to the featured ones.
+	const savedLinks = (data?.navLinks || []).map((link) =>
+		link.url === '/#floor-plans' ? { ...link, url: '/floor-plans' } : link,
+	);
 
 	// The menu comes from Sanity. Until a "Photos" link is added there, slip
 	// one in ahead of the Contact button so the photo page can be reached.
