@@ -23,7 +23,7 @@ const DesktopNavbar = ({ navLinks, logoUrl, phone }) => {
 					<a
 						href={`tel:+1${phoneDigits}`}
 						onClick={() => handleNavClick('Phone', `tel:+1${phoneDigits}`)}
-						className='block pl-[28.5%] -mt-[0.15rem] whitespace-nowrap text-paragraph-sm xl:text-paragraph font-[700] text-darkGold hover:underline'
+						className='block pl-[28.5%] -mt-[0.1rem] whitespace-nowrap font-default text-[0.9rem] xl:text-[1.05rem] min-[1400px]:text-[1.2rem] 2xl:text-[1.3rem] 3xl:text-[1.5rem] leading-tight font-[700] text-darkGold hover:underline'
 					>
 						Text or call {phone} (text preferred)
 					</a>
