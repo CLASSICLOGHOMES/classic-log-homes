@@ -251,7 +251,7 @@ export const SAMPLE_ALBUMS = [
 			'A do-it-yourself (DIY) log cabin on an island in Canada. The owner took our 8" D-logs across the lake by boat and built it himself.',
 		story: [
 			'These logs took the long way to get where they were going. The owner ordered 1,686 lineal feet of our 8" D-logs in 2008, hand-peeled with hewn corners. We shipped them to him in northern Michigan by semi.',
-			'From there he hauled them up into Canada himself and took them across the lake to an island by boat, a few logs at a time. Then he built the cabin.',
+			'From there he hauled them up into Canada himself by truck and trailer, then took them across the lake to an island by boat, a few logs at a time. Then he built the cabin.',
 			'The photos are his, from the summer and fall of 2011: logs crossing the lake in August, the roof going on in September, the cabin standing in October, and the door and windows in by the first of November.',
 			'It is a good one to look at if you are thinking about building your own cabin somewhere hard to reach. Logs can go just about anywhere you are willing to take them.',
 		],
