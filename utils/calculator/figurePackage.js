@@ -22,6 +22,7 @@ import {
 	LONG_LOGS,
 	LONG_LOG_12,
 	SLABS,
+	STAIRS,
 	CEILING_BOARDS,
 	LOFT_BEAM,
 	LOFT_FLOOR_SQFT,
@@ -48,7 +49,7 @@ export const DEFAULT_INPUT = {
 	screws: true,
 	screwType: 'standard',
 	loftBeam: false,
-	loftJoists: false,
+	loftJoists: 'none', // none | dr | sq-8x8 | sq-8x10
 	loftFloor: false,
 	stairs: false,
 	ridge: false,
@@ -264,8 +265,9 @@ export function figurePackage(raw = {}) {
 	// purlins, cross ties) a box of 16" goes along for those.
 	const roofLogs = ['rafters', 'purlins'].includes(input.roofLogs) ? input.roofLogs : 'none';
 	const tieChoices = crossTieChoices(width);
+	const joistKind = ['dr', 'sq-8x8', 'sq-8x10'].includes(input.loftJoists) ? input.loftJoists : 'none';
 	const bigTimbers =
-		input.loftBeam || input.loftJoists || input.ridge || roofLogs !== 'none' || (crossTies > 0 && tieChoices.length > 0);
+		input.loftBeam || joistKind !== 'none' || input.ridge || roofLogs !== 'none' || (crossTies > 0 && tieChoices.length > 0);
 	if (input.screws) {
 		const kind = SCREWS[input.screwType] || SCREWS.standard;
 		const screwLength = Math.min(16, stack + 4);
@@ -326,14 +328,32 @@ export function figurePackage(raw = {}) {
 			total: money(feet * price),
 		});
 	}
-	if (input.loftJoists) {
+	// Loft floor joists, flat top and bottom so they sit on the beam and the
+	// wall without scribing: double round to match the wall logs, or square.
+	if (joistKind !== 'none') {
 		const count = Math.ceil((length * 2) / 3 / 4) + 1;
 		const feet = count * (width + 2);
-		const price = money(ROUND_LOGS[10].price + (kiln ? ROUND_LOGS[10].kiln : 0));
+		const square = LOG_STYLES.find((st) => st.id === 'square');
+		const round = LOG_STYLES.find((st) => st.id === 'double-round');
+		let joist;
+		if (joistKind === 'dr') {
+			const match = round.sizes.find((sz) => sz.stack === stack) || round.sizes[1];
+			joist = {
+				price: match.double + (kiln ? match.kiln : 0),
+				words: `Double round logs, flat top and bottom, ${match.stack}" stack to match the wall logs, double peeled`,
+			};
+		} else if (joistKind === 'sq-8x10') {
+			const sq = square.sizes.find((sz) => sz.id === 'sq-10-8');
+			joist = { price: sq.price + (kiln ? sq.kiln : 0), words: 'Square 8" x 10" timbers, set with the 10" side up for longer spans' };
+		} else {
+			const sq = square.sizes.find((sz) => sz.id === 'sq-8-8');
+			joist = { price: sq.price + (kiln ? sq.kiln : 0), words: 'Square 8" x 8" timbers' };
+		}
+		const price = money(joist.price);
 		options.push({
 			key: 'loft-joists',
-			label: 'Log floor joists for the loft',
-			detail: `Round logs with one flat side, 10" top. ${count} joists, about one every 4 feet, over two thirds of the main floor.`,
+			label: 'Loft floor joists',
+			detail: `${joist.words}. ${count} joists, about one every 4 feet, over two thirds of the main floor.`,
 			qty: feet,
 			unit: 'ln ft',
 			price,
@@ -345,7 +365,7 @@ export function figurePackage(raw = {}) {
 		options.push({
 			key: 'loft-floor',
 			label: 'Loft floor, 2" x 8" tongue and groove',
-			detail: 'Kiln dried white pine. Loft area plus 10%.',
+			detail: 'Kiln dried white pine. The loft is figured at two thirds of the main floor, plus 10%.',
 			qty: sqft,
 			unit: 'sq ft',
 			price: LOFT_FLOOR_SQFT,
@@ -354,14 +374,22 @@ export function figurePackage(raw = {}) {
 	}
 	// Slab stairs: an allowance only. Every set is custom.
 	if (input.stairs) {
-		const steps = Math.ceil(((height + 1) * 12) / 8);
+		const rise = height + 1;
+		const steps = Math.ceil((rise * 12) / 8);
+		const run = (steps * 10) / 12;
+		const stringerFeet = Math.ceil(Math.hypot(rise, run) / 2) * 2;
 		const treadSlabs = Math.ceil(steps / 2);
-		const slabCount = treadSlabs + 4;
-		const total = money(treadSlabs * SLABS[8] + 2 * SLABS[12] + 2 * SLABS[8] + slabCount * SLABS.planing);
+		const riserFeet = steps * STAIRS.treadFeet;
+		const total = money(
+			treadSlabs * SLABS[8] +
+				2 * stringerFeet * STAIRS.stringerPerFoot +
+				(treadSlabs + 2) * SLABS.planing +
+				riserFeet * STAIRS.riserPerFoot,
+		);
 		options.push({
 			key: 'stairs',
 			label: 'Slab stairs to the loft (allowance)',
-			detail: `3" thick kiln dried white pine slabs, planed: ${treadSlabs} for about ${steps} treads, and 4 for the stringers. Every set of stairs is custom, so this is an allowance until the plan is set.`,
+			detail: `3" thick kiln dried white pine slabs, planed: ${treadSlabs} for about ${steps} treads, and 2 full-length stringers of about ${stringerFeet} ft. Rough-sawn 2x8 risers behind the treads. Every set of stairs is custom, so this is an allowance until the plan is set.`,
 			qty: 1,
 			unit: 'set',
 			price: total,
