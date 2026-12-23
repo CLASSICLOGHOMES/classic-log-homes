@@ -18,6 +18,7 @@ import {
 	figurePackage,
 	findLog,
 	gableChoices,
+	hasPeel,
 } from '@/utils/calculator/figurePackage';
 
 const dollars = (n, cents = false) =>
@@ -42,6 +43,18 @@ const CORNER_WORDS = {
 	none: 'Butt and pass, cut on site (no charge)',
 	natural: 'Natural tails (log ends left round)',
 	dovetail: 'Dovetails, pre-cut',
+};
+// The same two boxes when the walls are log siding.
+const SIDING_GABLE_WORDS = {
+	none: 'None (figure them later)',
+	full: 'The same log siding',
+};
+const SIDING_CORNER_WORDS = {
+	none: 'None (trim boards, or figure them later)',
+	'vertical-7-8': 'Vertical log corners, 7" to 8"',
+	'vertical-9-10': 'Vertical log corners, 9" to 10"',
+	'ext-dr': 'Half-log corner extensions, double round',
+	'ext-natural': 'Half-log corner extensions, natural tail',
 };
 
 const NumberBox = ({ id, label, unit, value, onChange, min, max, step = 1, note }) => (
@@ -145,6 +158,10 @@ const PackageCalculator = ({ phone = '715-887-2550' }) => {
 	const cornerList = cornerChoices(style.id, size.id);
 	const tieList = crossTieChoices(result.input.width);
 	const squareSizes = LOG_STYLES.find((s) => s.id === 'square').sizes;
+	const isSiding = Boolean(style.siding);
+	const peels = hasPeel(size);
+	const gableWords = isSiding ? SIDING_GABLE_WORDS : GABLE_WORDS;
+	const cornerWords = isSiding ? SIDING_CORNER_WORDS : CORNER_WORDS;
 	const digits = phone.replace(/\D/g, '');
 
 	const askForList = (e) => {
@@ -189,7 +206,7 @@ const PackageCalculator = ({ phone = '715-887-2550' }) => {
 							note='Total length. For a cut-up shape, or a log wall inside to carry the loft.'
 						/>
 					</div>
-					<p className={help}>
+					<p className={`${help} !mt-1.25`}>
 						For a building with jogs in it, enter the overall footprint. The distance around comes out the same when
 						a corner steps in, so the log count holds. The square footage will read a little high.
 					</p>
@@ -204,7 +221,7 @@ const PackageCalculator = ({ phone = '715-887-2550' }) => {
 								onChange={(e) => set('extraWallLog')(e.target.value)}
 								className={field}
 							>
-								<option value='same'>Same log as the outside walls</option>
+								<option value='same'>{isSiding ? 'Same log siding as the walls' : 'Same log as the outside walls'}</option>
 								{squareSizes.map((s) => (
 									<option key={s.id} value={s.id}>
 										Square log, {s.label}
@@ -217,7 +234,7 @@ const PackageCalculator = ({ phone = '715-887-2550' }) => {
 
 				<div>
 					<h2 className='!text-[1.35rem] font-[700] text-black'>2. The logs</h2>
-					<div className='mt-0.75 grid gap-0.5 sm:grid-cols-3'>
+					<div className='mt-0.75 grid grid-cols-2 gap-0.5 sm:grid-cols-4'>
 						{LOG_STYLES.map((s) => (
 							<button
 								key={s.id}
@@ -243,9 +260,9 @@ const PackageCalculator = ({ phone = '715-887-2550' }) => {
 					<p className={help}>{style.blurb}</p>
 
 					<div className='mt-0.75 grid gap-0.75 sm:grid-cols-2'>
-						<div className={style.peels ? '' : 'sm:col-span-2'}>
+						<div className={peels ? '' : 'sm:col-span-2'}>
 							<label htmlFor='size' className={labelText}>
-								Log size
+								{isSiding ? 'Siding' : 'Log size'}
 							</label>
 							<select id='size' value={size.id} onChange={(e) => setSize(e.target.value)} className={field}>
 								{style.sizes.map((s) => (
@@ -255,7 +272,7 @@ const PackageCalculator = ({ phone = '715-887-2550' }) => {
 								))}
 							</select>
 						</div>
-						{style.peels && (
+						{peels && (
 							<div>
 								<label htmlFor='peel' className={labelText}>
 									Peel
@@ -268,6 +285,10 @@ const PackageCalculator = ({ phone = '715-887-2550' }) => {
 						)}
 					</div>
 
+					{size.kilnDried && (
+						<p className={help}>Always kiln dried. The actual size is 1 1/2&quot; x 6 3/4&quot;.</p>
+					)}
+
 					<div className='mt-0.75 grid gap-0.75 sm:grid-cols-2'>
 						<div>
 							<label htmlFor='gable' className={labelText}>
@@ -276,7 +297,7 @@ const PackageCalculator = ({ phone = '715-887-2550' }) => {
 							<select id='gable' value={result.input.gable} onChange={(e) => set('gable')(e.target.value)} className={field}>
 								{gables.map((g) => (
 									<option key={g} value={g}>
-										{GABLE_WORDS[g]}
+										{gableWords[g]}
 									</option>
 								))}
 							</select>
@@ -293,7 +314,7 @@ const PackageCalculator = ({ phone = '715-887-2550' }) => {
 							>
 								{cornerList.map((c) => (
 									<option key={c} value={c}>
-										{CORNER_WORDS[c]}
+										{cornerWords[c]}
 									</option>
 								))}
 							</select>
@@ -315,11 +336,29 @@ const PackageCalculator = ({ phone = '715-887-2550' }) => {
 				<div>
 					<h2 className='!text-[1.35rem] font-[700] text-black'>3. What goes with them</h2>
 					<div className='mt-0.75 space-y-0.75'>
-						<Check id='tape' checked={input.tape} onChange={set('tape')} note='Two strips between every course.'>
+						<Check
+							id='tape'
+							checked={input.tape}
+							onChange={set('tape')}
+							note={
+								isSiding
+									? 'One strip under half-log siding. Tongue and groove siding does not use it.'
+									: 'Two strips between every course.'
+							}
+						>
 							Foam gasket tape
 						</Check>
 						<div>
-							<Check id='screws' checked={input.screws} onChange={set('screws')} note='One for every 2 feet of log, plus a box for the log ends and a box for the window and door bucks.'>
+							<Check
+								id='screws'
+								checked={input.screws}
+								onChange={set('screws')}
+								note={
+									isSiding
+										? 'Siding fasteners are not included. A box of 16" log screws is added when you pick big timbers below.'
+										: 'One for every 2 feet of log, plus a box for the log ends and a box for the window and door bucks.'
+								}
+							>
 								Log screws
 							</Check>
 							{input.screws && (
@@ -361,7 +400,12 @@ const PackageCalculator = ({ phone = '715-887-2550' }) => {
 						</Check>
 
 						<p className='pt-0.25 text-paragraph-sm font-[700] text-black'>The roof</p>
-						<Check id='ridge' checked={input.ridge} onChange={set('ridge')} note='12" top, with a 4 ft overhang on each end.'>
+						<Check
+							id='ridge'
+							checked={input.ridge}
+							onChange={set('ridge')}
+							note='14" top, with a 4 ft overhang on each end. Usually in two pieces, spliced over a post at the loft, with the big ends out.'
+						>
 							Log ridge beam
 						</Check>
 						<Check
@@ -369,7 +413,7 @@ const PackageCalculator = ({ phone = '715-887-2550' }) => {
 							checked={input.roofLogs === 'rafters'}
 							disabled={input.roofLogs === 'purlins'}
 							onChange={(on) => set('roofLogs')(on ? 'rafters' : 'none')}
-							note='Run from the ridge down to the eaves, one every 4 feet.'
+							note='Run from the ridge down to the eaves, giving the 4 ft overhang. One every 4 feet, with log blocking scribed in between each one.'
 						>
 							Log rafters
 						</Check>
@@ -378,10 +422,15 @@ const PackageCalculator = ({ phone = '715-887-2550' }) => {
 							checked={input.roofLogs === 'purlins'}
 							disabled={input.roofLogs === 'rafters'}
 							onChange={(on) => set('roofLogs')(on ? 'purlins' : 'none')}
-							note='Run the length of the building. It is rafters or purlins, one or the other.'
+							note='Run the length of the building, carried on log trusses or log posts inside, with log blocking scribed in between them at the gable ends. It is rafters or purlins, one or the other.'
 						>
 							Log purlins
 						</Check>
+						<p className={help}>
+							Log rafters and purlins take a lot of scribing and fitting, so they call for someone who knows log
+							work. Parallel chord trusses with decorative logs are a more do-it-yourself friendly way to get the
+							look. Ask Jeff.
+						</p>
 						<div className='grid grid-cols-2 gap-0.75'>
 							<NumberBox id='crossTies' label='Log cross ties' min={0} max={12} value={input.crossTies} onChange={set('crossTies')} note='How many. Usually 1 or 2.' />
 							<div>
@@ -447,13 +496,13 @@ const PackageCalculator = ({ phone = '715-887-2550' }) => {
 					</dl>
 
 					<dl className='mt-1 grid grid-cols-2 gap-x-1 gap-y-0.25 border-t border-white/15 pt-1 text-paragraph-sm'>
-						<dt className='opacity-75'>Courses of logs</dt>
+						<dt className='opacity-75'>{result.plan.isSiding ? 'Courses of siding' : 'Courses of logs'}</dt>
 						<dd className='text-right'>
 							{result.plan.courses} ({result.plan.actualHeight} wall)
 						</dd>
 						<dt className='opacity-75'>Around the building</dt>
 						<dd className='text-right'>{result.plan.perimeter.toLocaleString()} ft</dd>
-						<dt className='opacity-75'>Wall logs</dt>
+						<dt className='opacity-75'>{result.plan.isSiding ? 'Wall siding' : 'Wall logs'}</dt>
 						<dd className='text-right'>{result.plan.wallFeet.toLocaleString()} ln ft</dd>
 						<dt className='opacity-75'>Main floor</dt>
 						<dd className='text-right'>{result.plan.mainSqFt.toLocaleString()} sq ft</dd>
