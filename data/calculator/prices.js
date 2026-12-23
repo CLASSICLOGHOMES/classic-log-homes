@@ -56,7 +56,47 @@ export const LOG_STYLES = [
 		],
 		defaultSize: 'sq-10-8',
 	},
+	// Log siding for a framed wall. "stack" is the height one course covers.
+	// The 2x8 tongue and groove is always kiln dried (actual 1 1/2" x 6 3/4").
+	// The half-log sidings are peeled and dried like the logs.
+	{
+		id: 'siding',
+		name: 'Log Siding',
+		blurb: 'For a framed wall. Figured for one side of the wall, outside or inside.',
+		peels: false,
+		siding: true,
+		sizes: [
+			{ id: 'sd-2x8-hewn', label: '2" x 8" tongue and groove, hand-hewn', stack: 6.75, price: 2.45, kiln: 0, kilnDried: true },
+			{ id: 'sd-2x8-smooth', label: '2" x 8" tongue and groove, smooth', stack: 6.75, price: 2.01, kiln: 0, kilnDried: true },
+			{ id: 'sd-half-6', label: 'Thick natural half-log, 6" stack, 2" thick', stack: 6, single: 3.33, double: 3.94, kiln: 1.02 },
+			{ id: 'sd-half-8', label: 'Thick natural half-log, 8" stack, 3" thick', stack: 8, single: 4.44, double: 4.92, kiln: 1.26 },
+			{ id: 'sd-half-10', label: 'Thick natural half-log, 10" stack, 4" thick', stack: 10, single: 7.38, double: 7.53, kiln: 2.22 },
+			{ id: 'sd-half-12', label: 'Thick natural half-log, 12" stack, 5" thick', stack: 12, single: 10.23, double: 10.97, kiln: 3.09 },
+			{ id: 'sd-xhalf-6', label: 'Extra thick natural half-log, 6" stack, 3 1/2" thick', stack: 6, single: 4.31, double: 4.92, kiln: 1.28 },
+			{ id: 'sd-xhalf-8', label: 'Extra thick natural half-log, 8" stack, 4 1/2" thick', stack: 8, single: 5.81, double: 6.53, kiln: 1.74 },
+			{ id: 'sd-xhalf-10', label: 'Extra thick natural half-log, 10" stack, 6" thick', stack: 10, single: 9.6, double: 10.49, kiln: 2.87 },
+			{ id: 'sd-xhalf-12', label: 'Extra thick natural half-log, 12" stack, 7 1/2" thick', stack: 12, single: 12.21, double: 13.04, kiln: 3.66 },
+		],
+		defaultSize: 'sd-2x8-hewn',
+	},
 ];
+
+// Corners for log siding.
+// Vertical log outside corners, notched to match the siding: per lineal foot,
+// by average diameter.
+// Half-log corner extensions: priced each, by stack height. They carry the
+// full-log tail outside the wall and come attached to the half-log siding.
+export const SIDING_CORNERS = {
+	vertical: {
+		'7-8': { label: '7" to 8"', price: 13.04, kiln: 2.96 },
+		'9-10': { label: '9" to 10"', price: 16.87, kiln: 5.75 },
+	},
+	extensions: {
+		6: { dr: 36.63, natural: 46.81 },
+		8: { dr: 42.74, natural: 61.05 },
+		10: { dr: 61.05, natural: 69.19 },
+	},
+};
 
 // Thick, natural, half-log siding for the gable ends, by stack height.
 export const GABLE_SIDING = {
