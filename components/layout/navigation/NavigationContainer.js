@@ -32,7 +32,7 @@ const NavigationContainer = async ({ ownSpace = false }) => {
 	return (
 		<StickyNavWrapper ownSpace={ownSpace}>
 			<div className='bg-white border-b border-darkGold/30 shadow-[0_2px_14px_rgba(0,0,0,0.35)]'>
-				<nav className='max-container py-0.5 lg:py-0.75'>
+				<nav className='max-container xl:!px-2.5 py-0.5 lg:py-0.75'>
 					<MobileNavbar navLinks={navlinks} logoUrl={logoUrl} phone={phone} />
 					<DesktopNavbar navLinks={navlinks} logoUrl={logoUrl} phone={phone} />
 				</nav>

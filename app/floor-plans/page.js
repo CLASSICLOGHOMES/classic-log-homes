@@ -10,6 +10,11 @@ import ButtonLink from '@/components/ui/ButtonLink';
 
 // The all-plans page. It lists every floor plan that is published in the
 // Studio, so a new plan shows here as soon as Publish is pressed.
+//
+// Order: the plans in the home page's "Plans to Feature" list come first, in
+// the order they are arranged there in the Studio. The rest follow by name.
+// Rearranging the featured list in the Studio rearranges this page too.
+const FEATURED_ORDER_QUERY = `*[_type == "homePage" && _id == "homePage"][0].featuredPlans.plans[]._ref`;
 
 const TITLE = 'Log Home and Log Cabin Floor Plans';
 const DESCRIPTION =
@@ -23,11 +28,22 @@ export const metadata = {
 };
 
 const FloorPlansPage = async () => {
-	const raw = (await fc(Q)) || [];
-	const plans = raw.map((plan) => ({
-		...plan,
-		startingPrice: plan.startingPrice?.trim() || null,
-	}));
+	const [raw, featured] = await Promise.all([
+		fc(Q).then((r) => r || []),
+		fc(FEATURED_ORDER_QUERY).catch(() => null),
+	]);
+	const featuredIds = Array.isArray(featured) ? featured : [];
+	const place = (plan) => {
+		const i = featuredIds.indexOf(plan._id);
+		return i === -1 ? featuredIds.length : i;
+	};
+	const plans = raw
+		.map((plan, i) => ({
+			...plan,
+			startingPrice: plan.startingPrice?.trim() || null,
+			_i: i,
+		}))
+		.sort((a, b) => place(a) - place(b) || a._i - b._i);
 
 	return (
 		<>

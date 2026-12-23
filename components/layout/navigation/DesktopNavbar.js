@@ -14,17 +14,21 @@ const DesktopNavbar = ({ navLinks, logoUrl, phone }) => {
 	const phoneDigits = phone ? phone.replace(/\D/g, '') : '';
 
 	return (
-		<div className='hidden lg:flex items-center w-full gap-1.5 xl:gap-2'>
+		<div className='hidden lg:flex items-center w-full gap-1.5 xl:gap-[7rem]'>
 			{/* The logo takes all the room the links leave, so it is as large as
 			    the band allows on every screen, up to a limit on very wide ones.
-			    The phone line sits right under the name so the eye finds it there. */}
+			    The phone line sits right under the name so the eye finds it there.
+			    On wide screens the band's side margins are tighter than the page's
+			    and the freed room is left open between the logo and the links, as
+			    a place for more links (About and so on). When a link is added,
+			    take its width off the xl gap above. */}
 			<div className='flex min-w-0 flex-1 flex-col max-w-[60rem]'>
 				<Logo className='w-full h-auto' url={logoUrl} />
 				{phone && (
 					<a
 						href={`tel:+1${phoneDigits}`}
 						onClick={() => handleNavClick('Phone', `tel:+1${phoneDigits}`)}
-						className='block pl-[28.5%] whitespace-nowrap text-paragraph font-[700] text-black hover:underline'
+						className='block pl-[28.5%] whitespace-nowrap text-paragraph-sm font-[700] text-black hover:underline'
 					>
 						Text or call {phone} (text preferred)
 					</a>
