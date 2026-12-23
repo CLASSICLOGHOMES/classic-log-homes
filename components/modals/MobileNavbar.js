@@ -93,7 +93,7 @@ const MobileNavbar = ({ navLinks = [], variant, logoUrl, phone }) => {
 				{/* The logo has a row of its own, as wide as the screen allows. */}
 				<div className='flex justify-center'>
 					<Logo
-						className='w-[min(30rem,calc(100vw-2rem))] md:w-[min(30rem,calc(100vw-4rem))] h-auto'
+						className='w-[min(34rem,calc(100vw-2rem))] md:w-[min(34rem,calc(100vw-4rem))] h-auto'
 						variant={variant}
 						url={logoUrl}
 					/>
@@ -105,7 +105,7 @@ const MobileNavbar = ({ navLinks = [], variant, logoUrl, phone }) => {
 							href={`sms:+1${phone.replace(/\D/g, '')}`}
 							className='block text-paragraph-sm font-[700] text-darkGold'
 						>
-							Text or call {phone}
+							Text or call {phone} (text preferred)
 						</a>
 					) : (
 						<span />
