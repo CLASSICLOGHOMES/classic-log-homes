@@ -19,11 +19,30 @@ const NavigationContainer = async ({ ownSpace = false }) => {
 	const hasPhotos = savedLinks.some((link) => link.url?.startsWith('/photos'));
 	const buttonAt = savedLinks.findIndex((link) => link.isButton);
 	const photosLink = { label: 'Photos', url: '/photos', isButton: false };
-	const navlinks = hasPhotos
+	const withPhotos = hasPhotos
 		? savedLinks
 		: buttonAt < 0
 			? [...savedLinks, photosLink]
 			: [...savedLinks.slice(0, buttonAt), photosLink, ...savedLinks.slice(buttonAt)];
+
+	// The order of the links across the top, Jeff's choice (Dec 2026): what
+	// visitors look for most comes first. A link not named here (About, when
+	// it is added) follows these, and the Contact button is always last.
+	// To change the order, change this list.
+	const LINK_ORDER = ['floor plans', 'photos', 'reviews', 'how it works', 'support'];
+	const place = (link) => {
+		const i = LINK_ORDER.indexOf((link.label || '').trim().toLowerCase());
+		return i === -1 ? LINK_ORDER.length : i;
+	};
+	const navlinks = withPhotos
+		.map((link, i) => ({ link, i }))
+		.sort(
+			(a, b) =>
+				Number(Boolean(a.link.isButton)) - Number(Boolean(b.link.isButton)) ||
+				place(a.link) - place(b.link) ||
+				a.i - b.i,
+		)
+		.map(({ link }) => link);
 	const logoUrl = data?.logo?.asset?.url || null;
 
 	// The phone number shown in the band is the one in Site Settings.
