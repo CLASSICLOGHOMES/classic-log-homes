@@ -7,6 +7,20 @@ import SanityImage from '@/components/ui/SanityImage';
 const SLIDE_DURATION = 5200; // how long each image holds (ms)
 const FADE_DURATION = 6.5; // crossfade length (s)
 
+// Ask Sanity for the whole picture, not one already trimmed to a TV shape.
+// The pictures fill a wide, short window, so some of each one is always cut
+// off. Cutting it twice is what was losing the rooftops.
+const HERO_SIZE = { width: 2000, height: null, quality: 85, fit: 'max' };
+
+// Keep the top of the picture (the roof) and let the ground go instead. A
+// focus circle set in Studio still steers it left and right, and up and down
+// within the upper part of the picture.
+const heroFocus = (image) => {
+	const x = image?.hotspot?.x ?? 0.5;
+	const y = image?.hotspot ? Math.min(image.hotspot.y * 0.6, 0.35) : 0.15;
+	return { objectPosition: `${x * 100}% ${y * 100}%` };
+};
+
 const HeroCarousel = ({ images, alt = '', className = '' }) => {
 	const slides = images?.length ? images : [];
 	const [active, setActive] = useState(0);
@@ -42,10 +56,11 @@ const HeroCarousel = ({ images, alt = '', className = '' }) => {
 					<SanityImage
 						image={image}
 						alt={alt}
-						preset='hero'
+						customSize={HERO_SIZE}
 						fill
 						priority={i === 0}
 						sizes='100vw'
+						style={heroFocus(image)}
 					/>
 				</motion.div>
 			))}
