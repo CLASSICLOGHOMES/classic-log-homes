@@ -18,6 +18,7 @@ import {
 	LOG_STYLES,
 	GABLE_SIDING,
 	CORNER_PRICES,
+	SIDING_CORNERS,
 	ROUND_LOGS,
 	LONG_LOGS,
 	LONG_LOG_12,
@@ -44,7 +45,9 @@ export const DEFAULT_INPUT = {
 	peel: 'double',
 	kiln: false,
 	gable: 'none', // none | siding | full
-	cornerStyle: 'none', // none | natural | dovetail
+	// Logs: none | natural | dovetail.
+	// Siding: none | vertical-7-8 | vertical-9-10 | ext-dr | ext-natural.
+	cornerStyle: 'none',
 	tape: true,
 	screws: true,
 	screwType: 'standard',
@@ -80,10 +83,15 @@ export function findLog(styleId, sizeId) {
 	return { style, size };
 }
 
+// A size that comes single or double peeled has both prices on it.
+export const hasPeel = (size) => size.single !== undefined;
+
 // Which gable choices a log allows. Half-log siding is not made for square
-// logs or for the 14" double round.
+// logs or for the 14" double round. With log siding on the walls, "full"
+// means the same siding carried up the gable ends.
 export function gableChoices(styleId, sizeId) {
 	const { style, size } = findLog(styleId, sizeId);
+	if (style.siding) return ['none', 'full'];
 	const choices = ['none'];
 	if (style.peels && GABLE_SIDING[size.stack]) choices.push('siding');
 	choices.push('full');
@@ -91,8 +99,15 @@ export function gableChoices(styleId, sizeId) {
 }
 
 // Natural tails are for D-logs and double round logs up to a 12" stack.
+// Log siding gets vertical log corners, or half-log corner extensions on the
+// half-log sidings that have them.
 export function cornerChoices(styleId, sizeId) {
 	const { style, size } = findLog(styleId, sizeId);
+	if (style.siding) {
+		const choices = ['none', 'vertical-7-8', 'vertical-9-10'];
+		if (hasPeel(size) && SIDING_CORNERS.extensions[size.stack]) choices.push('ext-dr', 'ext-natural');
+		return choices;
+	}
 	const choices = ['none'];
 	if (style.peels && CORNER_PRICES.natural[size.stack]) choices.push('natural');
 	if (CORNER_PRICES.dovetail[size.stack]) choices.push('dovetail');
@@ -116,20 +131,26 @@ export function figurePackage(raw = {}) {
 	const crossTies = Math.round(num(input.crossTies, 0, 12, 0));
 
 	const { style, size } = findLog(input.style, input.size);
-	const peel = style.peels ? (input.peel === 'single' ? 'single' : 'double') : null;
+	const isSiding = Boolean(style.siding);
+	const peels = hasPeel(size);
+	const peel = peels ? (input.peel === 'single' ? 'single' : 'double') : null;
 	const kiln = Boolean(input.kiln);
 	const stack = size.stack;
 
-	const basePrice = style.peels ? size[peel] : size.price;
+	const basePrice = peels ? size[peel] : size.price;
 	const logPrice = money(basePrice + (kiln ? size.kiln : 0));
 	const peelWords = peel === 'single' ? 'single peeled' : peel === 'double' ? 'double peeled' : 'rough-sawn';
 	const dryWords = kiln ? 'kiln dried' : 'air dried';
-	const logWords = `${style.name}, ${size.label}, ${peelWords}, ${dryWords}`;
+	// The 2x8 tongue and groove siding is milled, not peeled, and always kiln dried.
+	const logWords = size.kilnDried
+		? `${style.name}, ${size.label}, kiln dried`
+		: `${style.name}, ${size.label}, ${peelWords}, ${dryWords}`;
 
-	// Courses and the wall height they really make.
+	// Courses and the wall height they really make. Siding has to cover the
+	// whole wall, so any part of a course counts as one.
 	let courses = Math.floor((height * 12) / stack);
-	if (height * 12 - courses * stack > 4) courses += 1;
-	const wallInches = courses * stack;
+	if (isSiding ? height * 12 - courses * stack > 0.01 : height * 12 - courses * stack > 4) courses += 1;
+	const wallInches = Math.round(courses * stack);
 	const actualHeight = `${Math.floor(wallInches / 12)}' ${wallInches % 12}"`;
 
 	const perimeter = 2 * width + 2 * length;
@@ -148,7 +169,7 @@ export function figurePackage(raw = {}) {
 	const wallFeet = perimeter * courses;
 	basic.push({
 		key: 'walls',
-		label: 'Outside walls',
+		label: isSiding ? 'Log siding for the walls' : 'Outside walls',
 		detail: logWords,
 		qty: wallFeet,
 		unit: 'ln ft',
@@ -164,13 +185,13 @@ export function figurePackage(raw = {}) {
 		const other = square.sizes.find((sz) => sz.id === input.extraWallLog);
 		const xStack = other ? other.stack : stack;
 		let xCourses = Math.floor((height * 12) / xStack);
-		if (height * 12 - xCourses * xStack > 4) xCourses += 1;
+		if (isSiding && !other ? height * 12 - xCourses * xStack > 0.01 : height * 12 - xCourses * xStack > 4) xCourses += 1;
 		const xPrice = other ? money(other.price + (kiln ? other.kiln : 0)) : logPrice;
 		const xWords = other ? `Square Log, ${other.label}, rough-sawn, ${dryWords}` : logWords;
 		extraFeet = extraWalls * xCourses;
 		basic.push({
 			key: 'extra',
-			label: 'Additional log walls',
+			label: isSiding && !other ? 'Additional walls of log siding' : 'Additional log walls',
 			detail: `${extraWalls} ft of wall, ${xCourses} courses. ${xWords}`,
 			qty: extraFeet,
 			unit: 'ln ft',
@@ -187,7 +208,7 @@ export function figurePackage(raw = {}) {
 		if (gable === 'full') {
 			basic.push({
 				key: 'gable',
-				label: 'Two gable ends, full log',
+				label: isSiding ? 'Two gable ends, log siding' : 'Two gable ends, full log',
 				detail: `${logWords}. Figured for a 12/12 roof.`,
 				qty: gableFeet,
 				unit: 'ln ft',
@@ -237,21 +258,66 @@ export function figurePackage(raw = {}) {
 			price: each,
 			total: money(count * each),
 		});
+	} else if (cornerStyle.startsWith('vertical-')) {
+		// One log standing at each outside corner, as tall as the wall, in an
+		// even length.
+		const corner = SIDING_CORNERS.vertical[cornerStyle.slice(9)];
+		const each = Math.ceil(height / 2) * 2;
+		const feet = corners * each;
+		const price = money(corner.price + (kiln ? corner.kiln : 0));
+		basic.push({
+			key: 'corners',
+			label: 'Vertical log outside corners',
+			detail: `${corner.label} logs${kiln ? ', kiln dried' : ''}, notched to match the siding. ${corners} corners, ${each} ft each.`,
+			qty: feet,
+			unit: 'ln ft',
+			price,
+			total: money(feet * price),
+		});
+	} else if (cornerStyle === 'ext-dr' || cornerStyle === 'ext-natural') {
+		const kind = cornerStyle === 'ext-dr' ? 'dr' : 'natural';
+		const count = courses * corners;
+		const each = SIDING_CORNERS.extensions[stack][kind];
+		basic.push({
+			key: 'corners',
+			label: 'Half-log corner extensions',
+			detail: `${stack}" ${kind === 'dr' ? 'double round, saddle notch ready' : 'natural tail, full round ends'}, with 16" tails outside the wall. One per course at each of ${corners} corners. They come attached to the half-log siding and need scribing and fitting on the job site.`,
+			qty: count,
+			unit: 'extensions',
+			price: each,
+			total: money(count * each),
+		});
 	}
 
 	const allLogFeet = wallFeet + extraFeet + gableFeet;
 
-	// Foam tape: two strips under every full log, one strip under log siding,
-	// and 10% more for the butt joints. Sold by the case, rounded up.
-	if (input.tape) {
-		const sidingFeet = gable === 'siding' ? gableFeet : 0;
-		const fullLogFeet = allLogFeet - sidingFeet;
+	// What is full log and what is half-log siding. The 2x8 tongue and groove
+	// siding is neither: it takes no foam tape and no log screws.
+	const wallKind = !isSiding ? 'full' : peels ? 'half' : 'tg';
+	const extraIsSquare = extraWalls > 0 && LOG_STYLES.find((st) => st.id === 'square').sizes.some((sz) => sz.id === input.extraWallLog);
+	const gableKind = gable === 'siding' ? 'half' : wallKind;
+	const feetOf = (kind) =>
+		(wallKind === kind ? wallFeet : 0) +
+		((extraIsSquare ? 'full' : wallKind) === kind ? extraFeet : 0) +
+		(gableKind === kind ? gableFeet : 0);
+	const fullLogFeet = feetOf('full');
+	const sidingFeet = feetOf('half');
+
+	// Foam tape: two strips under every full log, one strip under half-log
+	// siding, and 10% more for the butt joints. Sold by the case, rounded up.
+	if (input.tape && fullLogFeet + sidingFeet > 0) {
 		const tapeFeet = Math.ceil((fullLogFeet * 2 + sidingFeet) * 1.1);
 		const cases = Math.max(1, Math.ceil(tapeFeet / FOAM_TAPE.caseFeet));
+		const tapeWhere = [
+			fullLogFeet ? 'two strips between every course of logs' : '',
+			sidingFeet ? 'one strip under the half-log siding' : '',
+		]
+			.filter(Boolean)
+			.join(', ');
 		options.push({
 			key: 'tape',
 			label: 'Foam gasket tape',
-			detail: `3/8" x 3/8" PVC foam tape: two strips between every course of logs${sidingFeet ? ', one strip under the log siding,' : ''} and the butt joints (about ${tapeFeet.toLocaleString()} ft). Sold by the ${FOAM_TAPE.caseFeet.toLocaleString()} ft case.`,
+			detail: `3/8" x 3/8" PVC foam tape: ${tapeWhere}, and the butt joints (about ${tapeFeet.toLocaleString()} ft). Sold by the ${FOAM_TAPE.caseFeet.toLocaleString()} ft case.`,
 			qty: cases,
 			unit: cases === 1 ? 'case' : 'cases',
 			price: FOAM_TAPE.casePrice,
@@ -270,11 +336,13 @@ export function figurePackage(raw = {}) {
 		input.loftBeam || joistKind !== 'none' || input.ridge || roofLogs !== 'none' || (crossTies > 0 && tieChoices.length > 0);
 	if (input.screws) {
 		const kind = SCREWS[input.screwType] || SCREWS.standard;
-		const screwLength = Math.min(16, stack + 4);
+		// Log siding on a framed wall takes siding fasteners, not log screws,
+		// so only the box for the big timbers applies there.
+		const screwLength = Math.min(16, Math.ceil(stack / 2) * 2 + 4);
 		const perBox = kind.perBox(screwLength);
 		const needed = Math.ceil(allLogFeet / 2);
 		const boxes = Math.max(1, Math.round(needed / perBox));
-		options.push({
+		if (!isSiding) options.push({
 			key: 'screws-main',
 			label: `${screwLength}" log screws`,
 			detail: `${kind.name}, ${perBox} per box. One for every 2 feet of log (about ${needed.toLocaleString()}).`,
@@ -283,7 +351,7 @@ export function figurePackage(raw = {}) {
 			price: kind.box[screwLength],
 			total: money(boxes * kind.box[screwLength]),
 		});
-		options.push({
+		if (!isSiding) options.push({
 			key: 'screws-8',
 			label: '8" log screws',
 			detail: 'One box, for toe-screwing the log ends.',
@@ -292,7 +360,7 @@ export function figurePackage(raw = {}) {
 			price: kind.box[8],
 			total: kind.box[8],
 		});
-		options.push({
+		if (!isSiding) options.push({
 			key: 'screws-6',
 			label: '6" log screws',
 			detail: 'One box, for the window and door bucks.',
@@ -337,10 +405,11 @@ export function figurePackage(raw = {}) {
 		const round = LOG_STYLES.find((st) => st.id === 'double-round');
 		let joist;
 		if (joistKind === 'dr') {
-			const match = round.sizes.find((sz) => sz.stack === stack) || round.sizes[1];
+			const exact = !isSiding && round.sizes.find((sz) => sz.stack === stack);
+			const match = exact || round.sizes[1];
 			joist = {
 				price: match.double + (kiln ? match.kiln : 0),
-				words: `Double round logs, flat top and bottom, ${match.stack}" stack to match the wall logs, double peeled`,
+				words: `Double round logs, flat top and bottom, ${match.stack}" stack${exact ? ' to match the wall logs' : ''}, double peeled`,
 			};
 		} else if (joistKind === 'sq-8x10') {
 			const sq = square.sizes.find((sz) => sz.id === 'sq-10-8');
@@ -398,15 +467,15 @@ export function figurePackage(raw = {}) {
 	}
 
 	if (input.ridge) {
+		// A 14" top, in two pieces spliced over a post (more pieces on a long
+		// building), which keeps each log 24 ft or under.
 		const feet = length + 8;
-		const pieces = Math.ceil(feet / 32);
-		const pieceFeet = feet / pieces;
-		const base = pieceFeet <= 24 ? ROUND_LOGS[12].price : LONG_LOG_12;
-		const price = money(base + (kiln && pieceFeet <= 24 ? ROUND_LOGS[12].kiln : 0));
+		const pieces = Math.max(2, Math.ceil(feet / 24));
+		const price = money(ROUND_LOGS[14].price + (kiln ? ROUND_LOGS[14].kiln : 0));
 		options.push({
 			key: 'ridge',
 			label: 'Log ridge beam',
-			detail: `12" top, double peeled, with a 4 ft overhang on each end${pieces > 1 ? `, in ${pieces} pieces` : ''}.`,
+			detail: `14" top, double peeled, flat top and bottom, with a 4 ft overhang on each end. In ${pieces} pieces, spliced over a post, with the big ends out at the overhangs.`,
 			qty: feet,
 			unit: 'ln ft',
 			price,
@@ -422,7 +491,7 @@ export function figurePackage(raw = {}) {
 		options.push({
 			key: 'rafters',
 			label: 'Log rafters',
-			detail: `Round logs with one flat side, 12" top. ${count} rafters, ${rafterFeet} ft each, one every 4 feet, with a 4 ft overhang.${rafterFeet > 32 ? ' Over 32 ft long: call to confirm the price.' : ''}`,
+			detail: `Round logs with one flat side, 12" top. ${count} rafters, ${rafterFeet} ft each, one every 4 feet, from the ridge down to the eaves with a 4 ft overhang. Log blocking is scribed in between them on site.${rafterFeet > 32 ? ' Over 32 ft long: call to confirm the price.' : ''}`,
 			qty: feet,
 			unit: 'ln ft',
 			price,
@@ -439,7 +508,7 @@ export function figurePackage(raw = {}) {
 		options.push({
 			key: 'purlins',
 			label: 'Log purlins',
-			detail: `Round logs with one flat side, 12" top. ${count} purlins, ${each} ft each, about one every 8 feet up the roof, with a 4 ft overhang at each end.`,
+			detail: `Round logs with one flat side, 12" top. ${count} purlins, ${each} ft each, about one every 8 feet up the roof, with a 4 ft overhang at each end. They are carried on log trusses or log posts inside, with log blocking scribed in between them at the gable ends.`,
 			qty: feet,
 			unit: 'ln ft',
 			price,
@@ -495,7 +564,7 @@ export function figurePackage(raw = {}) {
 
 	return {
 		input: { ...input, width, length, height, corners, extraWalls, posts, crossTies, roofLogs, gable, cornerStyle, peel, kiln },
-		plan: { courses, actualHeight, perimeter, mainSqFt, loftSqFt, roofSqFt, rafterFeet, wallFeet, logWords },
+		plan: { courses, actualHeight, perimeter, mainSqFt, loftSqFt, roofSqFt, rafterFeet, wallFeet, logWords, isSiding },
 		basic,
 		options,
 		basicTotal,
