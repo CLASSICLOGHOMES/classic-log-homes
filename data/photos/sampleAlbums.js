@@ -199,14 +199,14 @@ export const SAMPLE_ALBUMS = [
 		],
 	},
 	{
-		slug: 'sportsman-log-cabin-upstate-new-york',
-		title: 'The Sportsman: A 24 x 30 Log Cabin in Upstate New York',
-		location: 'Upstate New York',
+		slug: 'sportsman-log-cabin-new-york',
+		title: 'The Sportsman: A 24 x 30 Log Cabin in New York',
+		location: 'New York',
 		product: '8" double round log cabin, The Sportsman plan, 24 x 30',
 		summary:
-			'The first Sportsman cabin: a 24 x 30 log cabin with a loft, a covered porch and a walkout lower level, built in upstate New York with our 8" double round logs. Jeff drew the plan for this owner, and it has become one of our most asked-about plans.',
+			'The first Sportsman cabin: a 24 x 30 log cabin with a loft, a covered porch and a walkout lower level, built in New York with our 8" double round logs. Jeff drew the plan for this owner, and it has become one of our most asked-about plans.',
 		story: [
-			'This is the cabin the Sportsman plan was drawn for. The owner wanted a cabin on his land in upstate New York. In 2016 Jeff Glaza, the owner of Classic Log Homes, drew the plans with him: a 24 x 30 cabin with a loft, over a walkout lower level, with a covered porch along the front. The log package was sold through our eBay listing.',
+			'This is the cabin the Sportsman plan was drawn for. In 2016 Jeff Glaza, the owner of Classic Log Homes, drew the plans with the owner: a 24 x 30 cabin with a loft, over a walkout lower level, with a covered porch along the front. The log package was sold through our eBay listing.',
 			'The walls are our 8" double round logs, round inside and out and double peeled, with natural log tails at the corners. The rest of the package was the timber work that makes the cabin: ridge logs, a log post with a flared bottom to carry the ridge in the loft, 8 x 8 rough-sawn loft joists, 12 x 12 porch beams on round log posts, 4 x 10 rough-sawn porch rafters, matching log siding for the gables, and 3" thick slab stairs.',
 			'The logs left Wisconsin Rapids by truck in the spring of 2017, and the walls were going up by June. By the fall of 2018 the cabin was finished, with the porch looking out over the farm fields.',
 			'A note on the roof. The plans call for wide roof overhangs, and the builder on this job cut them back shorter than drawn. We would build them as drawn: big overhangs keep the rain and sun off the logs, and that means less upkeep.',
