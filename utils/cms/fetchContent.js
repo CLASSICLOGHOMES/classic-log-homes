@@ -7,10 +7,15 @@ import { sanityClient } from './sanityConnection';
 // ─────────────────────────────────────────────────────────────────────────
 const BUILT_HEADING = 'Wisconsin logs. A builder’s help. One direct line.';
 const BUILT_BODY = [
-    'Your logs are milled, peeled, and prepared right here in Wisconsin. With them, you get Jeff Glaza. He’s been building for 44+ years, starting with foundations, then framing, siding, and roofs, and about 30 of those years with logs and timbers.',
-    'He goes over your plan, figures out what you need, and delivers the logs on his own truck, because he wants to meet you and be there when your dream shows up. If you’ve got things ready, he’ll stay and help you get started. After that he’s a text or a call away, and he’ll do his best to see you through.',
-    'He wants your house standing 200 years from now, and he wants you to learn from what he knows while you build it.',
+    'Your logs are milled, peeled, and prepared right here in Wisconsin. I’m Jeff Glaza, and I’ve been building for 44+ years: foundations, framing and siding, then additions and remodeling. In 2004 I started my first hand-scribed log building, with every log cut by hand to fit the one below it. That’s what started this business.',
+    'We’ll go over your plan together and figure out what you need, and I’ll deliver the logs on my own truck. After all that prep work, we finally get to shake hands and get things started. If you’ve got things ready, I’ll stay and show you how it goes together. After that I’m a text or a call away, and when you’re moved in, I’d love to come back and celebrate with you.',
+    'I enjoy teaching what I’ve learned along the way. Our goal is that your home is still standing 200 years from now.',
 ];
+
+// The first hand-scribed building (2004), already in the home page slideshow.
+// The hotspot keeps the log walls in view when the picture is cropped wide.
+const FIRST_BUILD_PHOTO = 'bf424a477cf30e95fddac658602aff0b16eb5d19';
+const FIRST_BUILD_HOTSPOT = { x: 0.5, y: 0.45, width: 1, height: 0.5 };
 
 const TILES = {
     'manufacturing network': { value: 'WI-made', label: 'hand-peeled logs' },
@@ -39,6 +44,9 @@ const mockUp = (data) => {
 
     // Home page
     if (data.process?.builtBody) {
+        const firstBuild = (data.hero?.images || []).find((img) =>
+            img?.asset?.url?.includes(FIRST_BUILD_PHOTO),
+        );
         out = {
             ...data,
             pillars: {
@@ -61,6 +69,9 @@ const mockUp = (data) => {
                           }
                         : step,
                 ),
+                millImage: firstBuild
+                    ? { ...firstBuild, hotspot: FIRST_BUILD_HOTSPOT }
+                    : data.process.millImage,
                 builtHeading: BUILT_HEADING,
                 builtBody: BUILT_BODY,
             },
