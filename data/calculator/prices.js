@@ -86,16 +86,20 @@ export const ROOF_PITCHES = [4, 5, 6, 7, 8, 9, 10, 12];
 export const DEFAULT_PITCH = 12;
 
 // Corners for log siding.
-// Vertical natural log outside corners, notched to match the siding: per
-// lineal foot, by average diameter.
+// Vertical log outside corners, notched to match the siding: per lineal
+// foot. Turned corners are uniform 7" to 8" posts, smooth or hand-hewn;
+// natural log corners vary like the logs, by average diameter. The price
+// guide has one 7" to 8" price, used for all three of that size.
 // Half-log corner extensions: priced each, by stack height. They carry the
 // full-log tail outside the wall and come attached to the half-log siding.
 // Inside corners: 4" x 4" hand-hewn, per lineal foot.
 export const SIDING_CORNERS = {
 	insidePerFoot: 4.94,
 	vertical: {
-		'7-8': { label: '7" to 8"', price: 13.04, kiln: 2.96 },
-		'9-10': { label: '9" to 10"', price: 16.87, kiln: 5.75 },
+		'turned-smooth': { words: 'Turned log posts, uniform, 7" to 8", smooth', price: 13.04, kiln: 2.96 },
+		'turned-hewn': { words: 'Turned log posts, uniform, 7" to 8", hand-hewn', price: 13.04, kiln: 2.96 },
+		'7-8': { words: 'Natural logs, 7" to 8"', price: 13.04, kiln: 2.96 },
+		'9-10': { words: 'Natural logs, 9" to 10"', price: 16.87, kiln: 5.75 },
 	},
 	extensions: {
 		6: { dr: 36.63, natural: 46.81 },
