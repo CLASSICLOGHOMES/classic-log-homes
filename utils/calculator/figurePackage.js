@@ -9,7 +9,9 @@
 //   wall logs      = distance around the building x courses. Windows and
 //                    doors are NOT taken out; that footage is the cushion
 //                    for waste and cut-offs.
-//   gable ends     = figured for the roof pitch picked, both ends, plus 15%
+//   gable ends     = the triangle from the peak down to the wall, at the
+//                    roof pitch picked, for as many gable ends as asked,
+//                    plus 15% for cuts
 //   loft           = two thirds of the main floor
 //   roof           = the pitch picked, with 4 ft overhangs all the way around
 // Screws and foam tape follow Jeff's take-off standards.
@@ -49,9 +51,11 @@ export const DEFAULT_INPUT = {
 	peel: 'double',
 	kiln: false,
 	gable: 'none', // none | siding | full
+	gableCount: 2, // how many gable ends
 	// Logs: none | natural | dovetail.
-	// Siding: none | vertical-7-8 | vertical-9-10 | ext-dr | ext-dr-saddle |
-	// ext-natural | ext-natural-saddle.
+	// Siding: none | vertical-turned-smooth | vertical-turned-hewn |
+	// vertical-7-8 | vertical-9-10 | ext-dr | ext-dr-saddle | ext-natural |
+	// ext-natural-saddle.
 	cornerStyle: 'none',
 	tape: true,
 	screws: true,
@@ -109,7 +113,7 @@ export function gableChoices(styleId, sizeId) {
 export function cornerChoices(styleId, sizeId) {
 	const { style, size } = findLog(styleId, sizeId);
 	if (style.siding) {
-		const choices = ['none', 'vertical-7-8', 'vertical-9-10'];
+		const choices = ['none', 'vertical-turned-smooth', 'vertical-turned-hewn', 'vertical-7-8', 'vertical-9-10'];
 		if (hasPeel(size) && SIDING_CORNERS.extensions[size.stack]) {
 			choices.push('ext-dr', 'ext-dr-saddle', 'ext-natural', 'ext-natural-saddle');
 		}
@@ -134,6 +138,7 @@ export function figurePackage(raw = {}) {
 	const height = num(input.height, 7, 20, DEFAULT_INPUT.height);
 	const corners = Math.round(num(input.corners, 4, 20, 4));
 	const insideCorners = Math.round(num(input.insideCorners, 0, 40, 0));
+	const gableCount = Math.round(num(input.gableCount, 1, 8, 2));
 	const pitch = ROOF_PITCHES.includes(Number(input.pitch)) ? Number(input.pitch) : DEFAULT_PITCH;
 	const extraWalls = num(input.extraWalls, 0, 500, 0);
 	const posts = Math.round(num(input.posts, 0, 40, 0));
@@ -172,6 +177,8 @@ export function figurePackage(raw = {}) {
 	const rise = ((width / 2) * pitch) / 12;
 	const slope = Math.hypot(width / 2, rise);
 	const pitchWords = `${pitch}/12`;
+	const gableWords = `${gableCount} gable ${gableCount === 1 ? 'end' : 'ends'}`;
+	const gableHow = `Figured for a ${pitchWords} roof: the triangle from the peak down to the wall, plus 15% for cuts.`;
 	const rafterFeet = Math.ceil((slope + 4) / 2) * 2;
 	const roofSqFt = (length + 8) * rafterFeet * 2;
 
@@ -217,14 +224,15 @@ export function figurePackage(raw = {}) {
 	const gable = gableChoices(style.id, size.id).includes(input.gable) ? input.gable : 'none';
 	let gableFeet = 0;
 	if (gable !== 'none') {
-		// Both gable ends together are as wide as the building for every course
-		// up to the peak. Plus 15%.
-		gableFeet = Math.ceil(Math.round((rise * 12) / stack) * width * 1.15);
+		// A gable end is the triangle from the peak down to the wall: half the
+		// building's width for every course up to the peak. Times how many
+		// gable ends, plus 15% for cuts, rounded up.
+		gableFeet = Math.ceil(Math.round((rise * 12) / stack) * (width / 2) * gableCount * 1.15);
 		if (gable === 'full') {
 			basic.push({
 				key: 'gable',
-				label: isSiding ? 'Two gable ends, log siding' : 'Two gable ends, full log',
-				detail: `${logWords}. Figured for a ${pitchWords} roof, plus 15%.`,
+				label: isSiding ? `${gableWords}, log siding` : `${gableWords}, full log`,
+				detail: `${logWords}. ${gableHow}`,
 				qty: gableFeet,
 				unit: 'ln ft',
 				price: logPrice,
@@ -235,8 +243,8 @@ export function figurePackage(raw = {}) {
 			const sidingPrice = money(siding[peel] + (kiln ? siding.kiln : 0));
 			basic.push({
 				key: 'gable',
-				label: 'Two gable ends, half-log siding',
-				detail: `Thick natural half-log siding to match the walls, ${stack}" stack, ${siding.thickness} thick, ${peelWords}, ${dryWords}. Figured for a ${pitchWords} roof, plus 15%.`,
+				label: `${gableWords}, half-log siding`,
+				detail: `Thick natural half-log siding to match the walls, ${stack}" stack, ${siding.thickness} thick, ${peelWords}, ${dryWords}. ${gableHow}`,
 				qty: gableFeet,
 				unit: 'ln ft',
 				price: sidingPrice,
@@ -282,8 +290,8 @@ export function figurePackage(raw = {}) {
 		const price = money(corner.price + (kiln ? corner.kiln : 0));
 		basic.push({
 			key: 'corners',
-			label: 'Natural log outside corners',
-			detail: `Natural logs, ${corner.label}${kiln ? ', kiln dried' : ''}, standing at each outside corner and notched to match the siding. ${corners} corners, ${each} ft each.`,
+			label: cornerStyle.startsWith('vertical-turned') ? 'Turned log outside corners' : 'Natural log outside corners',
+			detail: `${corner.words}${kiln ? ', kiln dried' : ''}, standing at each outside corner and notched to match the siding. ${corners} corners, ${each} ft each.`,
 			qty: feet,
 			unit: 'ln ft',
 			price,
@@ -597,7 +605,7 @@ export function figurePackage(raw = {}) {
 	const optionsTotal = money(options.reduce((sum, line) => sum + line.total, 0));
 
 	return {
-		input: { ...input, width, length, height, pitch, corners, insideCorners, extraWalls, posts, crossTies, roofLogs, gable, cornerStyle, peel, kiln },
+		input: { ...input, width, length, height, pitch, corners, insideCorners, gableCount, extraWalls, posts, crossTies, roofLogs, gable, cornerStyle, peel, kiln },
 		plan: { courses, actualHeight, perimeter, mainSqFt, loftSqFt, roofSqFt, rafterFeet, wallFeet, logWords, isSiding, pitch },
 		basic,
 		options,
