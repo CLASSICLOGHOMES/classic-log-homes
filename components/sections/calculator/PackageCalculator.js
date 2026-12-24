@@ -194,7 +194,7 @@ const PackageCalculator = ({ phone = '715-887-2550' }) => {
 			const data = await res.json().catch(() => ({}));
 			if (res.ok && data.success) {
 				note = data.emailed
-					? `Your list is on its way to ${who.email.trim()}. Here it is, too. If you don't see the email, check your junk folder.`
+					? `Sent. Your list is on its way to ${who.email.trim()}, and here it is, too. If you don't see the email in a few minutes, check your junk folder and check that the address is right. If it's wrong, use "Send it again" below.`
 					: 'Jeff has a copy of your list. Here it is.';
 			}
 		} catch (err) {
@@ -673,7 +673,7 @@ const PackageCalculator = ({ phone = '715-887-2550' }) => {
 								Text Jeff about these numbers
 							</a>
 							<button type='button' onClick={() => setUnlocked(false)} className='text-paragraph-sm text-gold underline'>
-								Hide the list
+								Send it again
 							</button>
 						</div>
 					</div>
