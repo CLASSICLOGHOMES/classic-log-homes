@@ -25,16 +25,22 @@ const NavigationContainer = async ({ ownSpace = false }) => {
 			? [...savedLinks, photosLink]
 			: [...savedLinks.slice(0, buttonAt), photosLink, ...savedLinks.slice(buttonAt)];
 
+	// The same for the price calculator: its link is added here, in code,
+	// unless one is already in the menu.
+	const hasCalculator = withPhotos.some((link) => link.url?.startsWith('/log-home-package-calculator'));
+	const calculatorLink = { label: 'Calculator', url: '/log-home-package-calculator', isButton: false };
+	const allLinks = hasCalculator ? withPhotos : [...withPhotos, calculatorLink];
+
 	// The order of the links across the top, Jeff's choice (Dec 2026): what
 	// visitors look for most comes first. A link not named here (About, when
 	// it is added) follows these, and the Contact button is always last.
 	// To change the order, change this list.
-	const LINK_ORDER = ['floor plans', 'photos', 'reviews', 'how it works', 'support'];
+	const LINK_ORDER = ['floor plans', 'photos', 'calculator', 'reviews', 'how it works', 'support'];
 	const place = (link) => {
 		const i = LINK_ORDER.indexOf((link.label || '').trim().toLowerCase());
 		return i === -1 ? LINK_ORDER.length : i;
 	};
-	const navlinks = withPhotos
+	const navlinks = allLinks
 		.map((link, i) => ({ link, i }))
 		.sort(
 			(a, b) =>

@@ -41,6 +41,7 @@ export function buildSitemapEntries({ siteUrl, home, plans, albums }) {
 						})),
 				]
 			: []),
+		{ url: `${base}/log-home-package-calculator`, priority: 0.8 },
 		{ url: `${base}/legal/privacy-policy`, priority: 0.2 },
 		{ url: `${base}/legal/accessibility`, priority: 0.2 },
 	];
