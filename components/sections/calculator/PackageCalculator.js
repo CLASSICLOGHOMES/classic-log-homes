@@ -5,12 +5,15 @@
 // who they are, which is what turns a visitor playing with numbers into
 // someone Jeff can follow up with.
 //
-// MOCK-UP: the "send me the list" form does not send anything yet. It only
-// opens the list on the page.
+// The form sends the list to /api/sendPackageList, which emails it to the
+// visitor and a copy to Jeff. The list opens on the page either way, so a
+// visitor is never left empty-handed if the email does not go through.
 
 import { useMemo, useState } from 'react';
 
-import { CEILING_BOARDS, LOG_STYLES, PRICES_AS_OF, SCREWS } from '@/data/calculator/prices';
+import { track } from '@vercel/analytics';
+
+import { CEILING_BOARDS, LOG_STYLES, PRICES_AS_OF, ROOF_PITCHES, SCREWS } from '@/data/calculator/prices';
 import {
 	DEFAULT_INPUT,
 	cornerChoices,
@@ -51,10 +54,12 @@ const SIDING_GABLE_WORDS = {
 };
 const SIDING_CORNER_WORDS = {
 	none: 'None (trim boards, or figure them later)',
-	'vertical-7-8': 'Vertical log corners, 7" to 8"',
-	'vertical-9-10': 'Vertical log corners, 9" to 10"',
-	'ext-dr': 'Half-log corner extensions, double round',
-	'ext-natural': 'Half-log corner extensions, natural tail',
+	'vertical-7-8': 'Natural log corners, 7" to 8"',
+	'vertical-9-10': 'Natural log corners, 9" to 10"',
+	'ext-dr': 'Corner extensions, double round, butt and pass',
+	'ext-dr-saddle': 'Corner extensions, double round, saddle notch',
+	'ext-natural': 'Corner extensions, natural tail, butt and pass',
+	'ext-natural-saddle': 'Corner extensions, natural tail, saddle notch',
 };
 
 const NumberBox = ({ id, label, unit, value, onChange, min, max, step = 1, note }) => (
@@ -126,9 +131,11 @@ const Lines = ({ title, lines, total }) => (
 
 const PackageCalculator = ({ phone = '715-887-2550' }) => {
 	const [input, setInput] = useState(DEFAULT_INPUT);
-	const [who, setWho] = useState({ name: '', email: '', phone: '', where: '' });
+	const [who, setWho] = useState({ name: '', email: '', phone: '', where: '', website: '' });
 	const [unlocked, setUnlocked] = useState(false);
 	const [formNote, setFormNote] = useState('');
+	const [sending, setSending] = useState(false);
+	const [sentNote, setSentNote] = useState('');
 
 	const set = (key) => (value) => setInput((old) => ({ ...old, [key]: value }));
 
@@ -164,13 +171,36 @@ const PackageCalculator = ({ phone = '715-887-2550' }) => {
 	const cornerWords = isSiding ? SIDING_CORNER_WORDS : CORNER_WORDS;
 	const digits = phone.replace(/\D/g, '');
 
-	const askForList = (e) => {
+	// Sends the list. Whatever the email service says, the list opens on the
+	// page, with a line telling the visitor what happened.
+	const askForList = async (e) => {
 		e.preventDefault();
+		if (sending) return;
 		if (!who.name.trim() || (!who.email.trim() && !who.phone.trim())) {
 			setFormNote('Please give your name and an email or a phone number.');
 			return;
 		}
 		setFormNote('');
+		setSending(true);
+		let note = `We could not send the email just now, so here is your list. To talk it over, text Jeff at ${phone}.`;
+		try {
+			const res = await fetch('/api/sendPackageList', {
+				method: 'POST',
+				headers: { 'Content-Type': 'application/json' },
+				body: JSON.stringify({ ...who, input }),
+			});
+			const data = await res.json().catch(() => ({}));
+			if (res.ok && data.success) {
+				note = data.emailed
+					? `Your list is on its way to ${who.email.trim()}. Here it is, too. If you don't see the email, check your junk folder.`
+					: 'Jeff has a copy of your list. Here it is.';
+			}
+		} catch (err) {
+			// Keep the "could not send" note.
+		}
+		track('Calculator - List Requested', { ballpark: result.grandTotal });
+		setSentNote(note);
+		setSending(false);
 		setUnlocked(true);
 	};
 
@@ -184,6 +214,24 @@ const PackageCalculator = ({ phone = '715-887-2550' }) => {
 						<NumberBox id='width' label='Width' unit='ft' min={8} max={80} value={input.width} onChange={set('width')} />
 						<NumberBox id='length' label='Length' unit='ft' min={8} max={200} value={input.length} onChange={set('length')} />
 						<NumberBox id='height' label='Wall height' unit='ft' min={7} max={20} value={input.height} onChange={set('height')} />
+					</div>
+					<div className='mt-0.75 grid grid-cols-3 items-end gap-0.75'>
+						<div>
+							<label htmlFor='pitch' className={labelText}>
+								Roof pitch
+							</label>
+							<select id='pitch' value={result.input.pitch} onChange={(e) => set('pitch')(Number(e.target.value))} className={field}>
+								{ROOF_PITCHES.map((p) => (
+									<option key={p} value={p}>
+										{p}/12
+									</option>
+								))}
+							</select>
+						</div>
+						<p className={`${help} col-span-2 pb-0.25`}>
+							Used for the gable ends, the log rafters and the roof square footage. Gable ends are figured for
+							both ends, plus 15%.
+						</p>
 					</div>
 					<div className='mt-0.75 grid grid-cols-2 gap-0.75'>
 						<NumberBox
@@ -321,6 +369,26 @@ const PackageCalculator = ({ phone = '715-887-2550' }) => {
 						</div>
 					</div>
 
+					{isSiding && (
+						<div className='mt-0.75 grid gap-0.75 sm:grid-cols-2'>
+							<p className={help}>
+								Natural log corners stand at each outside corner, notched to match the siding. Usually 7&quot; to
+								8&quot; for siding under a 10&quot; stack, and 9&quot; to 10&quot; for 10&quot; and up.
+								{String(result.input.cornerStyle).startsWith('ext-') &&
+									' Corner extensions: butt and pass takes one per course at each corner. Saddle notch takes two, and the first piece of siding on one wall is ripped in half so the courses stagger. Expect some cutting and scribing to match the siding to them.'}
+							</p>
+							<NumberBox
+								id='insideCorners'
+								label='Inside corners'
+								min={0}
+								max={40}
+								value={input.insideCorners}
+								onChange={set('insideCorners')}
+								note='How many. A 4" x 4" hand-hewn piece stands in each one.'
+							/>
+						</div>
+					)}
+
 					<div className='mt-0.75'>
 						<Check
 							id='kiln'
@@ -395,7 +463,7 @@ const PackageCalculator = ({ phone = '715-887-2550' }) => {
 						<Check id='loftFloor' checked={input.loftFloor} onChange={set('loftFloor')} note='The loft floor is also the ceiling below.'>
 							Loft floor, 2&quot; x 8&quot; tongue and groove
 						</Check>
-						<Check id='stairs' checked={input.stairs} onChange={set('stairs')} note='An allowance. Every set is custom, priced once the plan is set.'>
+						<Check id='stairs' checked={input.stairs} onChange={set('stairs')} note='An estimated cost to use as an allowance. Every set is custom, priced once the plan is set.'>
 							Slab stairs to the loft
 						</Check>
 
@@ -413,7 +481,7 @@ const PackageCalculator = ({ phone = '715-887-2550' }) => {
 							checked={input.roofLogs === 'rafters'}
 							disabled={input.roofLogs === 'purlins'}
 							onChange={(on) => set('roofLogs')(on ? 'rafters' : 'none')}
-							note='Run from the ridge down to the eaves, giving the 4 ft overhang. One every 4 feet, with log blocking scribed in between each one.'
+							note='Run from the ridge down to the eaves, giving the 4 ft overhang. One every 4 feet, with log blocking scribed in between each one on site by the builder.*'
 						>
 							Log rafters
 						</Check>
@@ -422,12 +490,12 @@ const PackageCalculator = ({ phone = '715-887-2550' }) => {
 							checked={input.roofLogs === 'purlins'}
 							disabled={input.roofLogs === 'rafters'}
 							onChange={(on) => set('roofLogs')(on ? 'purlins' : 'none')}
-							note='Run the length of the building, carried on log trusses or log posts inside, with log blocking scribed in between them at the gable ends. It is rafters or purlins, one or the other.'
+							note='Run the length of the building, carried on log trusses or log posts inside, with log blocking scribed in between them at the gable ends on site by the builder.* It is rafters or purlins, one or the other.'
 						>
 							Log purlins
 						</Check>
 						<p className={help}>
-							Log rafters and purlins take a lot of scribing and fitting, so they call for someone who knows log
+							* Log rafters and purlins take a lot of scribing and fitting, so they call for someone who knows log
 							work. Parallel chord trusses with decorative logs are a more do-it-yourself friendly way to get the
 							look. Ask Jeff.
 						</p>
@@ -508,7 +576,7 @@ const PackageCalculator = ({ phone = '715-887-2550' }) => {
 						<dd className='text-right'>{result.plan.mainSqFt.toLocaleString()} sq ft</dd>
 						<dt className='opacity-75'>Loft (two thirds of main)</dt>
 						<dd className='text-right'>{result.plan.loftSqFt.toLocaleString()} sq ft</dd>
-						<dt className='opacity-75'>Roof, with 4 ft overhangs</dt>
+						<dt className='opacity-75'>Roof, {result.plan.pitch}/12, with 4 ft overhangs</dt>
 						<dd className='text-right'>{result.plan.roofSqFt.toLocaleString()} sq ft</dd>
 					</dl>
 
@@ -532,25 +600,43 @@ const PackageCalculator = ({ phone = '715-887-2550' }) => {
 							<input aria-label='Email' type='email' placeholder='Email' value={who.email} onChange={(e) => setWho({ ...who, email: e.target.value })} className={field} />
 							<input aria-label='Phone' type='tel' placeholder='Phone (text is fine)' value={who.phone} onChange={(e) => setWho({ ...who, phone: e.target.value })} className={field} />
 						</div>
+						{/* Honeypot: real visitors never see or fill this box. */}
+						<div
+							aria-hidden='true'
+							style={{ position: 'absolute', left: '-9999px', top: '-9999px', height: 0, width: 0, overflow: 'hidden' }}
+						>
+							<label htmlFor='calc-website'>Leave this field blank</label>
+							<input
+								type='text'
+								id='calc-website'
+								name='website'
+								value={who.website}
+								onChange={(e) => setWho({ ...who, website: e.target.value })}
+								tabIndex={-1}
+								autoComplete='off'
+							/>
+						</div>
 						{formNote && <p className='mt-0.5 text-paragraph-sm font-[600] text-[#9B1C1C]'>{formNote}</p>}
 						<div className='mt-0.75 flex flex-wrap items-center gap-1'>
-							<button type='submit' className='rounded bg-darkGold px-1.25 py-0.75 text-button text-white transition-opacity hover:opacity-90'>
-								Show me the list
+							<button
+								type='submit'
+								disabled={sending}
+								className='rounded bg-darkGold px-1.25 py-0.75 text-button text-white transition-opacity hover:opacity-90 disabled:opacity-60'
+							>
+								{sending ? 'Sending...' : 'Send me the list'}
 							</button>
 							<a href={`sms:+1${digits}`} className='text-paragraph-sm font-[700] text-darkGold underline'>
 								or text Jeff at {phone}
 							</a>
 						</div>
-						<p className='mt-0.75 rounded border border-dashed border-black/40 p-0.5 text-[0.8rem] leading-snug text-black/70'>
-							Mock-up note for Jeff: nothing is sent yet. In the finished one, pressing the button emails this list to
-							the visitor and a copy to you.{' '}
-							<button type='button' onClick={() => setUnlocked(true)} className='font-[700] text-darkGold underline'>
-								Skip the form and show the list
-							</button>
+						<p className='mt-0.75 text-[0.8rem] leading-snug text-black/65'>
+							Give your name and an email or a phone number. With a phone number only, the list opens here and
+							Jeff gets the copy.
 						</p>
 					</form>
 				) : (
 					<div className='space-y-1.5 rounded-lg border border-white/20 bg-white/5 p-1.25 lg:p-2'>
+						{sentNote && <p className='rounded border border-gold/60 p-0.75 text-paragraph-sm text-white'>{sentNote}</p>}
 						<Lines title='Log package' lines={result.basic} total={result.basicTotal} />
 						{result.options.length > 0 && (
 							<Lines title='What goes with it' lines={result.options} total={result.optionsTotal} />
