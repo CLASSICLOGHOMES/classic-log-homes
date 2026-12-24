@@ -54,6 +54,8 @@ const SIDING_GABLE_WORDS = {
 };
 const SIDING_CORNER_WORDS = {
 	none: 'None (trim boards, or figure them later)',
+	'vertical-turned-smooth': 'Turned log corners, 7" to 8", smooth',
+	'vertical-turned-hewn': 'Turned log corners, 7" to 8", hand-hewn',
 	'vertical-7-8': 'Natural log corners, 7" to 8"',
 	'vertical-9-10': 'Natural log corners, 9" to 10"',
 	'ext-dr': 'Corner extensions, double round, butt and pass',
@@ -229,8 +231,8 @@ const PackageCalculator = ({ phone = '715-887-2550' }) => {
 							</select>
 						</div>
 						<p className={`${help} col-span-2 pb-0.25`}>
-							Used for the gable ends, the log rafters and the roof square footage. Gable ends are figured for
-							both ends, plus 15%.
+							Sets how tall the gable ends are. It also sets the length of log rafters and the roof area for
+							ceiling boards.
 						</p>
 					</div>
 					<div className='mt-0.75 grid grid-cols-2 gap-0.75'>
@@ -369,10 +371,28 @@ const PackageCalculator = ({ phone = '715-887-2550' }) => {
 						</div>
 					</div>
 
+					{result.input.gable !== 'none' && (
+						<div className='mt-0.75 grid gap-0.75 sm:grid-cols-2'>
+							<NumberBox
+								id='gableCount'
+								label='How many gable ends'
+								min={1}
+								max={8}
+								value={input.gableCount}
+								onChange={set('gableCount')}
+							/>
+							<p className={`${help} sm:pt-1.5`}>
+								Each one is the triangle from the peak down to the wall, at the {result.plan.pitch}/12 roof pitch
+								picked above, plus 15% for cuts.
+							</p>
+						</div>
+					)}
+
 					{isSiding && (
 						<div className='mt-0.75 grid gap-0.75 sm:grid-cols-2'>
 							<p className={help}>
-								Natural log corners stand at each outside corner, notched to match the siding. Usually 7&quot; to
+								Log corners stand at each outside corner, notched to match the siding. Turned corners are
+								uniform posts, smooth or hand-hewn. Natural log corners vary like the logs. Usually 7&quot; to
 								8&quot; for siding under a 10&quot; stack, and 9&quot; to 10&quot; for 10&quot; and up.
 								{String(result.input.cornerStyle).startsWith('ext-') &&
 									' Corner extensions: butt and pass takes one per course at each corner. Saddle notch takes two, and the first piece of siding on one wall is ripped in half so the courses stagger. Expect some cutting and scribing to match the siding to them.'}
@@ -476,6 +496,9 @@ const PackageCalculator = ({ phone = '715-887-2550' }) => {
 						>
 							Log ridge beam
 						</Check>
+						<p className='pt-0.5 text-paragraph-sm font-[700] text-black'>
+							Pick one or the other: log rafters or log purlins.
+						</p>
 						<Check
 							id='rafters'
 							checked={input.roofLogs === 'rafters'}
@@ -490,7 +513,7 @@ const PackageCalculator = ({ phone = '715-887-2550' }) => {
 							checked={input.roofLogs === 'purlins'}
 							disabled={input.roofLogs === 'rafters'}
 							onChange={(on) => set('roofLogs')(on ? 'purlins' : 'none')}
-							note='Run the length of the building, carried on log trusses or log posts inside, with log blocking scribed in between them at the gable ends on site by the builder.* It is rafters or purlins, one or the other.'
+							note='Run the length of the building, carried on log trusses or log posts inside, with log blocking scribed in between them at the gable ends on site by the builder.*'
 						>
 							Log purlins
 						</Check>
