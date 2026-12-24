@@ -24,7 +24,9 @@ export const metadata = {
 	title: TITLE,
 	description: DESCRIPTION,
 	alternates: { canonical: '/floor-plans' },
-	openGraph: { title: TITLE, description: DESCRIPTION },
+	// The share picture is named here because setting openGraph on a page
+	// drops the site-wide one.
+	openGraph: { title: TITLE, description: DESCRIPTION, images: [{ url: '/opengraph-image.jpg', width: 1200, height: 630 }] },
 };
 
 const FloorPlansPage = async () => {
