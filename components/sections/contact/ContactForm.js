@@ -166,7 +166,7 @@ const ContactForm = ({
 				</p>
 			)}
 			{success && (
-				<p className='mt-1 p-1   text-caption '>
+				<p className='mt-1 p-1 rounded border border-darkGold text-caption font-[600] text-black bg-white'>
 					{success}
 				</p>
 			)}

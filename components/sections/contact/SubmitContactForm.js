@@ -55,6 +55,9 @@ const SubmitContactForm = ({
 					});
 				}
 
+				// Show the address they typed, so a typo is caught while they
+				// are still on the page.
+				const sentTo = formData.email.trim();
 				setFormData({
 					name: '',
 					phoneNumber: '',
@@ -64,7 +67,9 @@ const SubmitContactForm = ({
 					projectType: '',
 					website: '', // honeypot
 				});
-				setSuccess('Message sent successfully!');
+				setSuccess(
+					`Message sent. A thank-you email is on its way to ${sentTo}. If you don't see it in a few minutes, check your junk folder and check that the address is right. If it's wrong, send your message again or text Jeff at (715) 887-2550.`,
+				);
 			} else {
 				setError(result.message || 'Something went wrong. Try again.');
 			}
