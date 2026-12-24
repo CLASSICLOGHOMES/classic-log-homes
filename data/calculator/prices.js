@@ -81,12 +81,18 @@ export const LOG_STYLES = [
 	},
 ];
 
+// Roof pitches the calculator offers, as rise in inches per 12" of run.
+export const ROOF_PITCHES = [4, 5, 6, 7, 8, 9, 10, 12];
+export const DEFAULT_PITCH = 12;
+
 // Corners for log siding.
-// Vertical log outside corners, notched to match the siding: per lineal foot,
-// by average diameter.
+// Vertical natural log outside corners, notched to match the siding: per
+// lineal foot, by average diameter.
 // Half-log corner extensions: priced each, by stack height. They carry the
 // full-log tail outside the wall and come attached to the half-log siding.
+// Inside corners: 4" x 4" hand-hewn, per lineal foot.
 export const SIDING_CORNERS = {
+	insidePerFoot: 4.94,
 	vertical: {
 		'7-8': { label: '7" to 8"', price: 13.04, kiln: 2.96 },
 		'9-10': { label: '9" to 10"', price: 16.87, kiln: 5.75 },
