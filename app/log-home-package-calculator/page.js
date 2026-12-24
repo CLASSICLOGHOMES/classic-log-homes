@@ -6,9 +6,6 @@ import NavigationContainer from '@/components/layout/navigation/NavigationContai
 import PackageCalculator from '@/components/sections/calculator/PackageCalculator';
 
 // The log package calculator, at the same address the old site used.
-//
-// MOCK-UP (Dec 2026): on a test copy only. Nothing on the site links here,
-// and search engines are told to leave it alone until Jeff decides.
 
 const TITLE = 'Log Home Package Calculator';
 const DESCRIPTION =
@@ -17,7 +14,7 @@ const DESCRIPTION =
 export const metadata = {
 	title: TITLE,
 	description: DESCRIPTION,
-	robots: { index: false, follow: false },
+	alternates: { canonical: '/log-home-package-calculator' },
 };
 
 const CalculatorPage = async () => {
@@ -29,10 +26,6 @@ const CalculatorPage = async () => {
 			<NavigationContainer />
 			<PageContainer>
 				<div className='max-container space-y-2 pt-6 lg:space-y-3 lg:pt-10 3xl:pt-12'>
-					<p className='rounded border border-dashed border-gold/70 px-1 py-0.5 text-paragraph-sm text-gold'>
-						Mock-up for Jeff to try. This page is on a test copy only and nothing on the live site links to it.
-					</p>
-
 					<div className='space-y-0.75 lg:space-y-1'>
 						<p className='text-overline text-gold'>Price Calculator</p>
 						<h1>Log Home Package Calculator</h1>
