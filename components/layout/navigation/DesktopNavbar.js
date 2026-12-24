@@ -14,14 +14,13 @@ const DesktopNavbar = ({ navLinks, logoUrl, phone }) => {
 	const phoneDigits = phone ? phone.replace(/\D/g, '') : '';
 
 	return (
-		<div className='hidden lg:flex items-center w-full gap-1.5 xl:gap-[7rem]'>
+		<div className='hidden lg:flex items-center w-full gap-1.5'>
 			{/* The logo takes all the room the links leave, so it is as large as
 			    the band allows on every screen, up to a limit on very wide ones.
 			    The phone line sits right under the name so the eye finds it there.
-			    On wide screens the band's side margins are tighter than the page's
-			    and the freed room is left open between the logo and the links, as
-			    a place for more links (About and so on). When a link is added,
-			    take its width off the xl gap above. */}
+			    On wide screens the band's side margins are tighter than the page's.
+			    The room that freed up was held open for more links, and the
+			    Calculator link (Dec 2026) took it. */}
 			<div className='flex min-w-0 flex-1 flex-col max-w-[60rem]'>
 				<Logo className='w-full h-auto' url={logoUrl} />
 				{phone && (
