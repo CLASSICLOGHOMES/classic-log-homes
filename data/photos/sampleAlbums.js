@@ -361,16 +361,17 @@ export const SAMPLE_ALBUMS = [
 		],
 	},
 	{
-		slug: 'hand-hewn-log-siding-new-home-devils-lake-north-dakota',
-		title: 'Hand-Hewn Log Siding on a New Home',
+		slug: 'hand-hewn-log-siding-addition-devils-lake-north-dakota',
+		title: 'Hand-Hewn Log Siding to Match an Existing Home',
 		location: 'Devils Lake, North Dakota',
 		product: '2" x 8" hand-hewn tongue and groove log siding, kiln dried white pine',
 		summary:
-			'A new home at Devils Lake, North Dakota, sided by a design-build contractor with our 2" x 8" hand-hewn tongue and groove log siding.',
+			'An addition at Devils Lake, North Dakota needed log siding to match the hand-hewn siding already on the home, and the mill that made the original had gone out of business. Our 2" x 8" hand-hewn tongue and groove log siding was the match.',
 		story: [
-			'A design-build contractor from Fargo sided this new home at Devils Lake, North Dakota with our 2" x 8" hand-hewn tongue and groove log siding: kiln dried white pine, in 12 and 16 foot lengths.',
-			'It took two orders in 2023, about 8,500 lineal feet in all, to cover the house and the attached garage.',
-			'The siding measures 1 1/2" x 6 3/4". The hand-hewn face gives it the look of a hewn log wall, and it goes up like any tongue and groove siding.',
+			'This home at Devils Lake, North Dakota already had hand-hewn log siding, and it was getting an addition. The design-build contractor on the job, from Fargo, tracked down the mill the old siding came from and found it had gone out of business. Milled siding would not do. It had to be hand-hewn.',
+			'He found Classic Log Homes online and texted Jeff a photo of the wall. Our 2" x 8" hand-hewn tongue and groove log siding has the same 6 3/4" coverage as the siding on the house, and he said our hewn face was the closest he had found. Jeff sent a sample so the owners could see it before they ordered.',
+			'It took two orders in 2023, about 8,500 lineal feet in all, in kiln dried white pine in 12 and 16 foot lengths.',
+			'The siding measures 1 1/2" x 6 3/4". The hand-hewn face gives it the look of a hewn log wall, and it goes up like any tongue and groove siding. If you have hewn siding to match, send us a photo.',
 		],
 		review: {
 			quote: 'The siding was milled well, was uniform, and installed well.',
