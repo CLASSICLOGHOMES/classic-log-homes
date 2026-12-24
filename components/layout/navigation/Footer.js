@@ -46,9 +46,14 @@ const Footer = async () => {
 						)}
 					</div>
 					<div className='flex flex-col justify-between items-center lg:items-start text-center lg:text-left'>
-						<div className='flex gap-2 lg:gap-4 text-paragraph-lg font-[600] text-gold py-2 lg:py-0'>
-							<Link href='/#how-it-works'>About</Link>
+						{/* The same links as the top of the page, in the same order. */}
+						<div className='flex flex-wrap justify-center lg:justify-start gap-x-2 gap-y-0.75 lg:max-w-[34rem] text-paragraph-lg font-[600] text-gold py-2 lg:py-0'>
 							<Link href='/floor-plans'>Floor Plans</Link>
+							<Link href='/photos'>Photos</Link>
+							<Link href='/log-home-package-calculator'>Calculator</Link>
+							<Link href='/#reviews'>Reviews</Link>
+							<Link href='/#how-it-works'>How It Works</Link>
+							<Link href='/#support'>Support</Link>
 							<Link href='/#contact'>Contact</Link>
 						</div>
 
