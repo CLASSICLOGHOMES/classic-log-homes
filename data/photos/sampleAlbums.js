@@ -227,6 +227,33 @@ export const SAMPLE_ALBUMS = [
 		],
 	},
 	{
+		slug: 'iron-river-diy-log-cabin-wisconsin',
+		title: 'The Iron River cabin',
+		location: 'Iron River, Wisconsin',
+		product: 'DIY log cabin, 8" D-logs',
+		summary:
+			'A small do-it-yourself (DIY) log cabin in the woods near Iron River, Wisconsin, built in 2013 from our 8" D-log package.',
+		story: [
+			'The owner built this small cabin near Iron River, Wisconsin himself in 2013. We supplied the package: 8" stack by 7 1/2" natural hand-peeled, double-peeled D-logs, a 12" ridge log, 1x8 tongue and groove for the ceiling and soffits, and 1x10 shiplap for the floors.',
+			'It has a bedroom, bath and kitchen on the main floor and a sleeping loft up the stairs. The family used it as their getaway and rented it out to guests between visits, and it has since been sold to new owners.',
+			'The photos start with the finished cabin, then go back through the build.',
+		],
+		photos: [
+			photo('ironriver', 1, 1800, 1290, "The finished cabin", "Small D-log cabin with a front deck and flower beds in the woods near Iron River, Wisconsin"),
+			photo('ironriver', 2, 1800, 1350, "Log corner and front deck", "Corner of a D-log cabin showing the log tails, with a small front deck"),
+			photo('ironriver', 3, 1800, 1350, "Side wall", "Stained D-log side wall of a small cabin with two windows"),
+			photo('ironriver', 4, 1800, 1350, "Living room", "Living room of a small log cabin with log walls and a front door"),
+			photo('ironriver', 5, 1800, 1350, "Stairs to the loft", "Stairs to the loft in a small log cabin living room"),
+			photo('ironriver', 6, 1800, 1350, "Kitchen", "Small kitchen with pine cabinets in a log cabin"),
+			photo('ironriver', 7, 1350, 1800, "Bedroom", "Bedroom with log walls in a small cabin"),
+			photo('ironriver', 8, 1800, 1350, "Sleeping loft", "Sleeping loft under the roof of a small log cabin"),
+			photo('ironriver', 9, 1024, 768, "The build: first courses of D-logs", "First courses of D-logs going up on a small cabin in the woods"),
+			photo('ironriver', 10, 1024, 768, "The build: walls going up", "D-log walls about half way up on a small cabin"),
+			photo('ironriver', 11, 1024, 768, "The build: ridge log and rafters", "Ridge log and first rafters set on a small D-log cabin"),
+			photo('ironriver', 12, 1024, 768, "The build: roof on", "Small D-log cabin with the roof sheathed, in the woods"),
+		],
+	},
+	{
 		slug: 'log-home-rhinelander-tomahawk-wisconsin',
 		title: 'Log Home on a Wooded Hillside',
 		location: 'Rhinelander and Tomahawk area, Wisconsin',
