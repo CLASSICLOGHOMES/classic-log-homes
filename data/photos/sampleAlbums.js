@@ -72,7 +72,7 @@ export const SAMPLE_ALBUMS = [
 		story: [
 			'The owners came to our showroom, saw the hand-scribed log work, and asked Jeff Glaza, the owner of Classic Log Homes, to build their home. Jeff had already decided to stop building and put his time into design and helping others build their own, but they talked him into one more. It is the last home he built for a customer.',
 			'Jeff and his crew set up camp at the site, two and a half hours north, in the fall of 2013 and put up the shell: all the log work, the log trusses, the stairs and the roof, everything structural. By March 2014 it was up, roofed and insulated. The owners handled the permits and Jeff organized the trades.',
-			'Bryan Hoffman, a roofer at the time who wanted to build his own log home, worked on all the log work and learned log building on this job. He went on to become one of our best builders. Jeff\'s friend Todd, who learned to hand scribe logs alongside Jeff, helped with the trusses and the log work into early fall. Jeff\'s brother, who owns Weather Control Heating & Cooling of Merrill, Wisconsin, did the heating and cooling, and Robin Myre Electrical Contracting of Tomahawk had the wires pulled and ready as the holes were drilled.',
+			'Bryan Hoffman, owner of Hoffman Construction and Electric, was a roofer at the time and wanted to build his own log home. He worked on all the log work and learned log building on this job. Since then he has built his own log home, plus several high-end log homes from our packages in northern Wisconsin, all on popular lakes, and his work is immaculate. One of them is on Airbnb, so you can stay in it and see for yourself. Jeff\'s friend Todd, who learned to hand scribe logs alongside Jeff, helped with the trusses and the log work into early fall. Jeff\'s brother, who owns Weather Control Heating & Cooling of Merrill, Wisconsin, did the heating and cooling, and Robin Myre Electrical Contracting of Tomahawk had the wires pulled and ready as the holes were drilled.',
 			'The roof is built up over the log purlins: 2x8 tongue and groove for the ceiling, a synthetic roofing layer over that for water protection, horizontal 2x4s every 2 feet fastened to the purlins with timber screws, then 2x8 rafters on top filled with spray foam, with an air space under the roof sheathing.',
 			'The owners took it from there and did the finish work themselves: the staining and caulking, the interior walls and doors, the kitchen cabinets, the railings, the wavy edge pine trim, and the 1x8 tongue and groove inside.',
 			'The walls are 10" D-logs, with log trusses and purlins holding up the tall ceilings and covered decks wrapped in log work. Inside there are 3" thick slab stairs up to the loft, exposed log floor joists, and 2x8 tongue and groove for the loft floor.',
@@ -130,7 +130,7 @@ export const SAMPLE_ALBUMS = [
 			'A do-it-yourself (DIY) log home near Danbury, Wisconsin, built by the owners from our 10" D-log package.',
 		story: [
 			'This is a do-it-yourself build: the owners built this home themselves. We drew the plans and supplied the log package: 10" double-peeled D-logs for the outside walls, log truss and post logs, and cedar character posts for the back porch.',
-			'The slab went in during the summer of 2013, the logs were delivered that October, and the roof was on the next spring. The photos start with the finished home, then go back through the build. The plan is our Webb Lake.',
+			'The foundation went in during the summer of 2013, the logs were delivered that October, and the roof was on the next spring. The photos start with the finished home, then go back through the build. The plan is our Webb Lake.',
 		],
 		review: {
 			quote: 'The D-logs were easy to work with and stacked nicely.',
@@ -170,7 +170,7 @@ export const SAMPLE_ALBUMS = [
 		story: [
 			'The owners were not carpenters, and they built this 30 x 40 cabin themselves, on weekends, over about a year. We went out, worked with them to get the first logs up, and they took it from there.',
 			'The logs are our 10" double round log package, round inside and out. The photos start with the finished cabin, then go back through the build.',
-			'The roof is engineered 10/12 scissors trusses, which are very do-it-yourself friendly on a log cabin. With a crane they go up quick, so you can get the cabin shelled in and dried in fast. They give the cabin its steep-pitch look and extra height, with room for the loft upstairs, a big overhang outside and good insulation. The ceiling inside runs at the same pitch as the roof, so the angled windows in the great room match it.',
+			'The roof is engineered 10/12 parallel chord trusses, which are very do-it-yourself friendly on a log cabin. With a crane they go up quick, so you can get the cabin shelled in and dried in fast. The ceiling runs at the same pitch as the roof, so the tops of the big great room windows follow the roof line. You can see it in the lake-side photo. There\'s room for a loft upstairs, big overhangs outside, and plenty of insulation. Jeff likes to use them in his plans.',
 		],
 		review: {
 			quote: 'We love our log cabin!',
@@ -206,7 +206,7 @@ export const SAMPLE_ALBUMS = [
 		summary:
 			'The first Sportsman cabin: a 24 x 30 log cabin with a loft, a covered porch and a walkout lower level, built in New York with our 8" double round logs. Jeff drew the plan for this owner, and it has become one of our most asked-about plans.',
 		story: [
-			'This is the cabin the Sportsman plan was drawn for. In 2016 Jeff Glaza, the owner of Classic Log Homes, drew the plans with the owner: a 24 x 30 cabin with a loft, over a walkout lower level, with a covered porch along the front. The log package was sold through our eBay listing.',
+			'This is the cabin that got the name The Sportsman. In 2016 Jeff Glaza, the owner of Classic Log Homes, drew the plans with the owner: a 24 x 30 cabin with a loft, over a walkout lower level, with a covered porch along the front. The log package was sold through our eBay listing.',
 			'The walls are our 8" double round logs, round inside and out and double peeled, with natural log tails at the corners. The rest of the package was the timber work that makes the cabin: ridge logs, a log post with a flared bottom to carry the ridge in the loft, 8 x 8 rough-sawn loft joists, 12 x 12 porch beams on round log posts, 4 x 10 rough-sawn porch rafters, matching log siding for the gables, and 3" thick slab stairs.',
 			'The logs left Wisconsin Rapids by truck in the spring of 2017, and the walls were going up by June. By the fall of 2018 the cabin was finished, with the porch looking out over the farm fields.',
 			'A note on the roof. The plans call for wide roof overhangs, and the builder on this job cut them back shorter than drawn. We would build them as drawn: big overhangs keep the rain and sun off the logs, and that means less upkeep.',
@@ -227,28 +227,31 @@ export const SAMPLE_ALBUMS = [
 		],
 	},
 	{
-		slug: 'on-site-help-diy-log-home-birnamwood-wisconsin',
-		title: 'On-Site Help to Start a DIY Log Home',
-		location: 'Birnamwood, Wisconsin',
-		product: 'On-site log building help and equipment',
+		slug: 'log-home-rhinelander-tomahawk-wisconsin',
+		title: 'Log Home on a Wooded Hillside',
+		location: 'Rhinelander and Tomahawk area, Wisconsin',
+		product: 'Complete log package',
 		summary:
-			'A do-it-yourself (DIY) log home near Birnamwood, Wisconsin. The owner bought his logs elsewhere and did not know how to get started, so Jeff came out with his equipment and worked alongside him until he could take over.',
+			'A log home with a walkout lower level, built by Bryan Hoffman of Hoffman Construction and Electric from one of our complete log packages: structural logs, half-log siding and full log tails.',
 		story: [
-			'This owner was building his own log home and did not know how to get started. He had bought his log package from another company. He called Jeff Glaza, the owner of Classic Log Homes, for help.',
-			'Jeff set his own work aside, loaded up his equipment and went. He came a few days a week for a few weeks in the fall of 2025, staying over in his truck some nights, and worked alongside the owner: setting the first logs, cutting and fitting, and showing him how each step goes. When the owner was ready to take over, Jeff left the forklift with him on rent so he could finish.',
-			'We sell logs, but this job was only our time and our know-how. Helping people build their own log home is what Jeff likes best. If you are building your own and want help getting it off the ground, with our logs or someone else\'s, ask.',
-			'One thing Jeff took home from this job: the Log Boss screws that came with this package pulled the logs down even better than he expected. They are the heavy-duty log screws we recommend.',
+			'This home was built by Bryan Hoffman of Hoffman Construction and Electric from one of our complete log packages. The package had all the logs for the house: the structural logs, half-log siding for the walls, and full log tails at the corners.',
+			'Bryan is a log home builder and an electrician, and he\'s the general contractor for the whole house. It helps to have both skills in one person, especially with full logs, where the wiring has to be worked out as the walls go up. He takes pride in the log work and the electrical work both. His brother does the landscaping, big rocks and all.',
+			'He has built homes like this one around Rhinelander and Tomahawk, Wisconsin, and some log garages too. One of his homes is on Airbnb, so you can stay in it and see his work for yourself.',
+			'We highly recommend Bryan, and he may travel. He\'s always looking for a good lake lot, too. Text or call us and we\'ll put you in touch.',
 		],
-		review: {
-			quote: 'Jeff was helpful in getting me started on my DIY log home. He came a few days a week for a few weeks until I could take over.',
-			name: 'Wellhoefer',
-			url: GOOGLE_REVIEW('Ci9DQUlRQUNvZENodHljRjlvT21wRVNXZ3RRakZaTVdwQlVETXhkazlLVUZoaVZtYxAB'),
-		},
 		photos: [
-			sanityPhoto('57afdf5b74d548e37ee51a1ae7761ceb854f1265-2048x1153', "Log walls up and the roof framed", "Log home under construction with the log walls up, the roof framed and a framed garage beside it"),
-			sanityPhoto('dc3da61f93a23d7f028e4619e1de9218ff328802-2048x1153', "Setting a log with the telehandler", "Telehandler holding a log on straps while it is fitted at the corner of a log wall"),
-			sanityPhoto('15d845f73d37c9e42b91e03d8297243ecca8cad9-1153x2048', "Fitting a log at the top of the wall", "Man working on top of a log wall with a ladder against it, under a blue sky"),
-			sanityPhoto('6e0be7e56eb2788e161d12ee1f270ebe4cf3d313-1153x2048', "Roof trusses going up", "Roof trusses going up on a log home, seen from the yard"),
+			photo('loghome', 1, 800, 533, 'Front of the home', 'Front of a log home with log posts, a covered porch and a stone walkout lower level'),
+			photo('loghome', 2, 800, 599, 'At dusk', 'Log home lit up at dusk, seen from the yard below'),
+			photo('loghome', 3, 800, 533, 'Gable end with log posts', 'Gable end of a log home with log posts holding the porch roof'),
+			photo('loghome', 4, 800, 533, 'Garage side', 'Garage side of a log home with two garage doors and log walls'),
+			photo('loghome', 5, 800, 533, 'Covered porch and log corners', 'Covered porch of a log home with stacked log corners and a log post'),
+			photo('loghome', 6, 800, 533, 'Log corners at the side entry', 'Close view of stacked log corners beside the side entry of a log home'),
+			photo('loghome', 7, 800, 533, 'The porch', 'Porch of a log home with chairs along the log wall'),
+			photo('loghome', 8, 800, 533, 'Lower patio', 'Lower patio under the porch with log posts on stone bases'),
+			photo('loghome', 9, 800, 533, 'Great room and loft', 'Great room of a log home with a log beam, loft railing and log walls'),
+			photo('loghome', 10, 800, 533, 'Living room', 'Living room of a log home with a wood stove and tall log walls'),
+			photo('loghome', 11, 800, 533, 'Dining area', 'Dining area of a log home with log walls and a log beam overhead'),
+			photo('loghome', 12, 800, 533, 'Kitchen', 'Kitchen of a log home with wood cabinets and a log beam overhead'),
 		],
 	},
 	{
@@ -282,29 +285,28 @@ export const SAMPLE_ALBUMS = [
 		],
 	},
 	{
-		slug: 'log-home-rhinelander-tomahawk-wisconsin',
-		title: 'Log Home on a Wooded Hillside',
-		location: 'Rhinelander and Tomahawk area, Wisconsin',
-		product: 'Complete log package',
+		slug: 'on-site-help-diy-log-home-birnamwood-wisconsin',
+		title: 'On-Site Help to Start a DIY Log Home',
+		location: 'Birnamwood, Wisconsin',
+		product: 'On-site log building help and equipment',
 		summary:
-			'A log home with a walkout lower level, built by a repeat customer from one of our complete log packages: structural logs, half-log siding and full log tails.',
+			'A do-it-yourself (DIY) log home near Birnamwood, Wisconsin. The owner bought his logs elsewhere, had never built a log home before, and wanted to start it right, so Jeff came out with his equipment and worked alongside him until he could take over.',
 		story: [
-			'This home was built by a repeat customer from one of our complete log packages. The package had all the logs for the house: the structural logs, half-log siding for the walls, and full log tails at the corners.',
-			'He has built homes like it around Rhinelander and Tomahawk, Wisconsin.',
+			'This owner was building his own log home. He had never built one before, and he wanted to make sure he started it right. He had bought his log package from another company, so he called Jeff Glaza, the owner of Classic Log Homes, for some guidance.',
+			'Jeff set his own work aside, loaded up his equipment and went. He came a few days a week for a few weeks in the fall of 2025, staying over in his truck some nights, and worked alongside the owner: setting the first logs, cutting and fitting, and showing him how each step goes. When the owner was ready to take over, Jeff left the forklift with him on rent so he could finish.',
+			'We sell logs, but this job was only our time and our know-how. Helping people build their own log home is what Jeff likes best. If you are building your own and want help getting it off the ground, with our logs or someone else\'s, ask.',
+			'One thing Jeff took home from this job: the Log Boss screws that came with this package pulled the logs down even better than he expected. They are the heavy-duty log screws we recommend.',
 		],
+		review: {
+			quote: 'Jeff was helpful in getting me started on my DIY log home. He came a few days a week for a few weeks until I could take over.',
+			name: 'Wellhoefer',
+			url: GOOGLE_REVIEW('Ci9DQUlRQUNvZENodHljRjlvT21wRVNXZ3RRakZaTVdwQlVETXhkazlLVUZoaVZtYxAB'),
+		},
 		photos: [
-			photo('loghome', 1, 800, 533, 'Front of the home', 'Front of a log home with log posts, a covered porch and a stone walkout lower level'),
-			photo('loghome', 2, 800, 599, 'At dusk', 'Log home lit up at dusk, seen from the yard below'),
-			photo('loghome', 3, 800, 533, 'Gable end with log posts', 'Gable end of a log home with log posts holding the porch roof'),
-			photo('loghome', 4, 800, 533, 'Garage side', 'Garage side of a log home with two garage doors and log walls'),
-			photo('loghome', 5, 800, 533, 'Covered porch and log corners', 'Covered porch of a log home with stacked log corners and a log post'),
-			photo('loghome', 6, 800, 533, 'Log corners at the side entry', 'Close view of stacked log corners beside the side entry of a log home'),
-			photo('loghome', 7, 800, 533, 'The porch', 'Porch of a log home with chairs along the log wall'),
-			photo('loghome', 8, 800, 533, 'Lower patio', 'Lower patio under the porch with log posts on stone bases'),
-			photo('loghome', 9, 800, 533, 'Great room and loft', 'Great room of a log home with a log beam, loft railing and log walls'),
-			photo('loghome', 10, 800, 533, 'Living room', 'Living room of a log home with a wood stove and tall log walls'),
-			photo('loghome', 11, 800, 533, 'Dining area', 'Dining area of a log home with log walls and a log beam overhead'),
-			photo('loghome', 12, 800, 533, 'Kitchen', 'Kitchen of a log home with wood cabinets and a log beam overhead'),
+			sanityPhoto('57afdf5b74d548e37ee51a1ae7761ceb854f1265-2048x1153', "Log walls up and the roof framed", "Log home under construction with the log walls up, the roof framed and a framed garage beside it"),
+			sanityPhoto('dc3da61f93a23d7f028e4619e1de9218ff328802-2048x1153', "Setting a log with the telehandler", "Telehandler holding a log on straps while it is fitted at the corner of a log wall"),
+			sanityPhoto('15d845f73d37c9e42b91e03d8297243ecca8cad9-1153x2048', "Fitting a log at the top of the wall", "Man working on top of a log wall with a ladder against it, under a blue sky"),
+			sanityPhoto('6e0be7e56eb2788e161d12ee1f270ebe4cf3d313-1153x2048', "Roof trusses going up", "Roof trusses going up on a log home, seen from the yard"),
 		],
 	},
 	{
@@ -421,9 +423,16 @@ export const SAMPLE_ALBUMS = [
 		summary:
 			'Lake Tower Lodge on Lake Arrowhead: log siding on the wings, wavy edge siding on the tower, and board and batten below.',
 		story: [
-			'Lake Tower Lodge is a vacation rental and corporate retreat on Lake Arrowhead in Rome, Wisconsin. The outside uses log siding on the wings and wavy edge siding on the tower.',
-			'The owner made the board and batten at the foundation from the same wavy edge siding.',
+			'Lake Tower Lodge is a vacation rental and corporate retreat on Lake Arrowhead in the town of Rome, Wisconsin, about 20 minutes south of our shop. It\'s over 4,000 square feet and a 5-star Guest Favorite on Airbnb. The owners, a husband and wife who work in design and construction, designed it and built it themselves. They ordered their siding and timbers from us in June 2020, and the lodge opened in 2024.',
+			'It was one order, all kiln dried: 3,250 feet of 2x8 tongue and groove hand-hewn log siding for the outside walls and the log walls inside, 2,550 feet of 1x12 wavy edge siding for the tower, the accent walls, and the board and batten, rough-sawn 2x8 and 2x4 for the corners, bands, trim, and fascia, and 4x8 timbers for the rafter tails.',
+			'The board and batten is the wavy edge siding too. The owner cut the live edge off each board and stood that strip on edge as the batten. It shows what you can do when you mix products instead of picking only one.',
 		],
+		// A link to the job's photo sheet (PDF).
+		sheet: {
+			text: 'More photos and details:',
+			label: 'the Lake Tower Lodge sheet (PDF)',
+			url: '/lake-tower-lodge-story.pdf',
+		},
 		credit: {
 			text: 'Stay at the lodge. Book direct at',
 			label: 'laketowerlodge.com',
@@ -467,15 +476,21 @@ export const SAMPLE_ALBUMS = [
 		location: 'Montello, Wisconsin',
 		product: 'Hand-hewn 2x8 shiplap log siding and trim',
 		summary:
-			'A lake cottage that went from plain lap siding to our hand-hewn 2x8 shiplap log siding and trim.',
+			'A lake cottage that went from plain lap siding to our hand-hewn 2x8 shiplap log siding and trim, with a covered porch on peeled log posts.',
 		story: [
-			'This lake cottage had plain lap siding. The owner covered it with our hand-hewn 2x8 shiplap log siding and trim. It is an older job, and it shows what log siding can do for a cottage or cabin you already have.',
+			'This lake cottage had plain lap siding. In the summer of 2008 the owner ordered about 1,825 feet of our hand-hewn 2x8 shiplap log siding, enough for just over 1,000 square feet of wall. The order also had hand-peeled corner logs, notched to fit the siding, and hand-peeled 2x4 trim for the windows and doors.',
+			'The covered porch is ours too: a double round log beam on peeled log posts.',
+			'It\'s an older job, and it shows what log siding can do for a cottage or cabin you already have.',
 		],
 		photos: [
-			photo('montello', 1, 512, 384, 'After: the lake side', 'Lake cottage window wall covered in log siding'),
+			photo('montello', 5, 1600, 1120, 'The covered porch, on peeled log posts', 'Lake cottage with hand-hewn log siding and a covered porch on peeled log posts'),
 			photo('montello', 2, 512, 384, 'Before: the lake side', 'The same lake cottage in plain lap siding before the log siding'),
-			photo('montello', 3, 512, 384, 'After: the door corner', 'Corner of a lake cottage with log siding and a trimmed door'),
+			photo('montello', 1, 512, 384, 'After: the lake side', 'Lake cottage window wall covered in log siding'),
 			photo('montello', 4, 512, 384, 'Before: the cottage in lap siding', 'Lake cottage in plain lap siding before the log siding went on'),
+			photo('montello', 3, 512, 384, 'After: the door corner', 'Corner of a lake cottage with log siding and a trimmed door'),
+			photo('montello', 6, 1600, 1120, 'The whole cottage', 'Lake cottage with hand-hewn log siding on all sides, seen across the lawn'),
+			photo('montello', 7, 1600, 1120, 'A peeled corner log, notched to fit the siding', 'Hand-peeled corner log where two walls of hand-hewn log siding meet'),
+			photo('montello', 8, 1600, 1120, 'The log beam over the porch', 'Double round log beam on peeled log posts under a tongue and groove porch ceiling'),
 		],
 	},
 	{
@@ -485,18 +500,23 @@ export const SAMPLE_ALBUMS = [
 		product: 'Smooth 2x8 shiplap log siding',
 		summary:
 			'A two-story home on a hill, sided with our smooth 2x8 shiplap log siding over house wrap.',
+		// The line Google shows under the page title.
+		seo: {
+			description:
+				'Smooth 2x8 log siding on a two-story home in Union City, Pennsylvania, from the siding going on to the first snow. Classic Log Homes ships nationwide.',
+		},
 		story: [
 			'This home in Union City, Pennsylvania was sided with our smooth 2x8 shiplap log siding. The owners sent these photos, from the siding going on through the first winter.',
 		],
 		photos: [
-			photo('pa', 1, 640, 480, 'In the fall, from the front', 'Two-story home with log siding and a wraparound deck in the fall'),
-			photo('pa', 2, 640, 480, 'Deck side', 'Deck side of a home with log siding'),
 			photo('pa', 3, 640, 480, 'Riders in the snow', 'Two riders on horses in the snow in front of a log sided home'),
-			photo('pa', 4, 640, 480, 'In the winter', 'Log sided home with a covered entry in the snow'),
-			photo('pa', 5, 640, 480, 'Front entry', 'Front entry and stairs of a log sided home'),
-			photo('pa', 6, 640, 480, 'Siding going on over house wrap', 'Crew putting log siding on a home over house wrap'),
-			photo('pa', 7, 640, 480, 'Gable end', 'Gable end of a home covered in log siding'),
 			photo('pa', 8, 640, 480, 'Side and deck', 'Side of a log sided home with the deck'),
+			photo('pa', 1, 640, 480, 'In the fall, from the front', 'Two-story home with log siding and a wraparound deck in the fall'),
+			photo('pa', 4, 640, 480, 'In the winter', 'Log sided home with a covered entry in the snow'),
+			photo('pa', 2, 640, 480, 'Deck side', 'Deck side of a home with log siding'),
+			photo('pa', 5, 640, 480, 'Front entry', 'Front entry and stairs of a log sided home'),
+			photo('pa', 7, 640, 480, 'Gable end', 'Gable end of a home covered in log siding'),
+			photo('pa', 6, 640, 480, 'Siding going on over house wrap', 'Crew putting log siding on a home over house wrap'),
 		],
 	},
 	{

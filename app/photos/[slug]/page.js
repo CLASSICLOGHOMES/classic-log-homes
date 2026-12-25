@@ -111,6 +111,20 @@ const AlbumPage = async ({ params }) => {
 								</p>
 							)}
 
+							{album.sheet?.url && (
+								<p className='text-paragraph'>
+									{album.sheet.text}{' '}
+									<a
+										href={album.sheet.url}
+										target='_blank'
+										rel='noopener noreferrer'
+										className='font-[600] text-gold underline'
+									>
+										{album.sheet.label}
+									</a>
+								</p>
+							)}
+
 							{album.review?.quote && (
 								<figure className='border-l-4 border-gold pl-1 lg:pl-1.25'>
 									<blockquote className='text-paragraph-lg italic'>

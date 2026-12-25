@@ -35,7 +35,6 @@ export const LOG_STYLES = [
 			{ id: 'dr-8-11', label: '8" stack, 11" average diameter', stack: 8, single: 10.34, double: 12.06, kiln: 3.7 },
 			{ id: 'dr-10-13', label: '10" stack, 13" average diameter', stack: 10, single: 15.17, double: 17.37, kiln: 5.55 },
 			{ id: 'dr-12-15', label: '12" stack, 15" average diameter', stack: 12, single: 20.57, double: 22.64, kiln: 7.77 },
-			{ id: 'dr-14-18', label: '14" stack, 18" average diameter', stack: 14, single: 28.21, double: 30.53, kiln: 9.84 },
 		],
 		defaultSize: 'dr-8-11',
 	},
