@@ -74,7 +74,7 @@ const Footer = async () => {
 							</div>
 						)}
 
-						<p>{footer?.tagline}</p>
+						<p className='lg:pt-1'>{footer?.tagline}</p>
 					</div>
 
 					{/* <p>{footer?.copyright}</p> */}
