@@ -62,7 +62,10 @@ const mockUp = (data) => {
                     ...(TILES[tile.label?.trim()] || {}),
                 })),
             },
-            whatYoureBuying: swapLines(data.whatYoureBuying),
+            whatYoureBuying: {
+                ...swapLines(data.whatYoureBuying),
+                body: 'We deliver the log package right to your build site and help you get started. From there, you or your contractor take over, and we’re a text or a call away.',
+            },
             process: {
                 ...data.process,
                 steps: (data.process.steps || []).map((step) =>
