@@ -1,4 +1,5 @@
 import ButtonLink from './ButtonLink'; // adjust path to wherever ButtonLink lives
+import PlaceLink from './PlaceLink';
 
 /*
  * HeadingWithOverline
@@ -18,6 +19,8 @@ import ButtonLink from './ButtonLink'; // adjust path to wherever ButtonLink liv
  *                Renders a <ButtonLink> under the body (flexed only).
  *                variant defaults based on `secondary` if omitted.
  *   centered   - true = center-aligned overline + heading (+body), centered block
+ *   bodyLink   - object: { phrase, href, event? }
+ *                Makes those words in the body a link, wherever they show up.
  *
  * USAGE:
  *
@@ -74,6 +77,22 @@ import ButtonLink from './ButtonLink'; // adjust path to wherever ButtonLink liv
  * />
  */
 
+// Turns the bodyLink words into a link. No match = plain text.
+const withLink = (para, link, className) => {
+	const at = link?.phrase ? para.indexOf(link.phrase) : -1;
+	if (at === -1) return para;
+
+	return (
+		<>
+			{para.slice(0, at)}
+			<PlaceLink href={link.href} event={link.event} className={className}>
+				{link.phrase}
+			</PlaceLink>
+			{para.slice(at + link.phrase.length)}
+		</>
+	);
+};
+
 const HeadingWithOverline = ({
 	heading,
 	overline,
@@ -85,6 +104,7 @@ const HeadingWithOverline = ({
 	cta,
 	centered = false,
 	tightGap = false,
+	bodyLink,
 }) => {
 	const valid = ['h1', 'h2', 'h3', 'h4', 'h5'];
 	const Heading = valid.includes(as) ? as : 'h2';
@@ -115,7 +135,11 @@ const HeadingWithOverline = ({
 					key={i}
 					className={`text-paragraph-lg ${!secondary ? 'text-white' : 'text-black'}`}
 				>
-					{para}
+					{withLink(
+						para,
+						bodyLink,
+						`${!secondary ? 'text-gold' : 'text-darkGold'} font-[600] hover:underline`,
+					)}
 				</p>
 			))}
 		</div>
