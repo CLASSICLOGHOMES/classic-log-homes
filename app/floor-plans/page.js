@@ -57,6 +57,8 @@ const FloorPlansPage = async () => {
 						<div className='flex items-center justify-between gap-1'>
 							<p className='text-overline text-gold'>Floor Plans</p>
 							<ShareButton
+								round
+								label='Share our floor plans'
 								path='/floor-plans'
 								title='Log Home Floor Plans | Classic Log Homes'
 								event='All Plans'
