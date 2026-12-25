@@ -138,7 +138,8 @@ const mockUp = (data) => {
             support: {
                 ...data.support,
                 overline: 'Support',
-                heading: 'Support from the first sketch to move-in day and beyond',
+                // \u2060 keeps "move-in" together when the heading wraps.
+                heading: 'Support from the first sketch to move-\u2060in day and beyond',
                 items: SUPPORT_ITEMS,
                 intro: 'When you run into a question, text or call me, and I’ll help you think it through.',
                 footnote:
