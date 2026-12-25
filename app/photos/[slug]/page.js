@@ -7,6 +7,7 @@ import { getAlbum, getAlbums } from '@/utils/photos/getAlbums';
 import PageContainer from '@/components/animations/PageContainer';
 import NavigationContainer from '@/components/layout/navigation/NavigationContainer';
 import AlbumGallery from '@/components/sections/photos/AlbumGallery';
+import LikeButton from '@/components/sections/photos/LikeButton';
 import ShareButton from '@/components/sections/photos/ShareButton';
 import ButtonLink from '@/components/ui/ButtonLink';
 
@@ -61,14 +62,16 @@ const AlbumPage = async ({ params }) => {
 						>
 							&larr; All job photos
 						</Link>
-						{/* Phones: the button beside the story is a long way down, so
-						    there is one up here too. Computers already show that one. */}
-						<ShareButton
-							path={albumPath}
-							title={album.title}
-							event={`Album Top - ${album.title}`}
-							className='lg:hidden'
-						/>
+						<div className='flex gap-0.75'>
+							<ShareButton
+								round
+								path={albumPath}
+								title={album.title}
+								label='Share this job'
+								event={`Album Top - ${album.title}`}
+							/>
+							<LikeButton path={albumPath} thing='this job' />
+						</div>
 					</div>
 
 					<div className='grid gap-1.5 lg:grid-cols-2 lg:gap-6 xl:gap-8'>
