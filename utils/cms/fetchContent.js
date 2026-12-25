@@ -9,8 +9,8 @@ const BUILT_HEADING = 'Wisconsin logs. A builder’s help. One direct line.';
 const BUILT_BODY = [
     'Your logs are milled, peeled, and prepared right here in Wisconsin. I’m Jeff Glaza, and I’ve been building for 44+ years: foundations, framing and siding, then additions and remodeling.',
     'In 2004 I started my first hand-scribed log building, and that’s what started this business. People loved the look, but all that hand work and heavy equipment put it out of reach for a lot of them. So I developed log profiles that keep the knots and character that make a log home beautiful. No two logs look the same, and they come in a package you can put together yourself. If you’re interested in hand-scribed, we can do that too.',
-    'We’ll go over your plan together and figure out what you need, and I’ll deliver the logs on my own truck. After all that prep work, we finally get to shake hands and get things started. If you’ve got things ready, I’ll stay and show you how it goes together. After that I’m a text or a call away, and when you’re moved in, I’d love to come back and celebrate with you.',
-    'I enjoy teaching what I’ve learned along the way. Our goal is that your home is still standing 200 years from now.',
+    'We’ll go over your plan together and figure out what you need, and I’ll deliver the logs on my own truck. After all that prep work, we finally get to shake hands and get things started. If you’ve got things ready, I’ll stay a while and show you how it goes together. After that I’m a text or a call away, and when you’re moved in, I’d love to come back and celebrate with you.',
+    'People tell me they love log homes, but they’ve heard about the maintenance. Most of that comes from water getting on the logs, so I recommend overhangs of at least 4 feet, porches, and rain gutters to keep them dry. I enjoy teaching what I’ve learned along the way, and our goal is that your home is still standing 200 years from now.',
 ];
 
 // The first hand-scribed building (2004), already in the home page slideshow.
@@ -26,7 +26,7 @@ const PILLARS = [
 ];
 
 const PROVIDE_ITEMS = [
-    'Full log walls or log siding, in several styles and sizes',
+    'Full log walls, half-log siding, or 2x8 tongue and groove log siding (quarter log)',
     'Full log gables with detailed instructions, or log siding options',
     'Roof logs and timbers: ridge beams, purlins, and rafters',
     'Heavy log or timber beams and floor joists',
@@ -35,6 +35,32 @@ const PROVIDE_ITEMS = [
     'Custom plans and changes, with a 3D model, quoted separately',
     'Cut list and detailed notes when you place your order',
     'On-site help getting started, then phone and text support through your build and beyond',
+];
+
+const SUPPORT_ITEMS = [
+    {
+        title: 'Less maintenance by design',
+        description:
+            'Covered porches and large overhangs, sized to the height of the wall, protect your logs and log tails.',
+    },
+    {
+        title: 'Log installation and notching',
+        description: 'Get the first course right, and the rest goes up easier.',
+    },
+    {
+        title: 'Structural guidance: foundation to roofline',
+        description:
+            'Big overhangs need the right support, and I’ll show you how it’s built.',
+    },
+    {
+        title: 'Trade coordination',
+        description: 'Electrical, heating, plumbing without conflicts.',
+    },
+    {
+        title: 'Tips that keep the water out',
+        description:
+            'Proper flashing on dormers, gutters on the eaves, and stone down low where the rain splashes.',
+    },
 ];
 
 // Keyed by the step title in Studio today.
@@ -86,6 +112,10 @@ const mockUp = (data) => {
                 ...data.process,
                 steps: (data.process.steps || []).map((step) => ({
                     ...step,
+                    description: step.description?.replace(
+                        'full logs or half logs',
+                        'full logs or half-log siding',
+                    ),
                     ...(STEPS[step.title?.trim()] || {}),
                 })),
                 millImage: firstBuild
@@ -97,6 +127,7 @@ const mockUp = (data) => {
             support: {
                 ...data.support,
                 overline: 'Support',
+                items: SUPPORT_ITEMS,
                 intro: 'When you run into a question, text or call me. I’ll help you think it through, from the first drawing to the day you move in.',
                 footnote:
                     'From foundations to roofs and everything in between, I’ve learned from the best, from the worst, and from my own trial and error. I’m a fussy carpenter, and I like things done right.',
