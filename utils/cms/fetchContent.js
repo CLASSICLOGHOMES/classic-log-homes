@@ -7,7 +7,8 @@ import { sanityClient } from './sanityConnection';
 // ─────────────────────────────────────────────────────────────────────────
 const BUILT_HEADING = 'Wisconsin logs. A builder’s help. One direct line.';
 const BUILT_BODY = [
-    'Your logs are milled, peeled, and prepared right here in Wisconsin. I’m Jeff Glaza, and I’ve been building for 44+ years: foundations, framing and siding, then additions and remodeling. In 2004 I started my first hand-scribed log building, with every log cut by hand to fit the one below it. That’s what started this business.',
+    'Your logs are milled, peeled, and prepared right here in Wisconsin. I’m Jeff Glaza, and I’ve been building for 44+ years: foundations, framing and siding, then additions and remodeling.',
+    'In 2004 I started my first hand-scribed log building, and that’s what started this business. People loved the look, but all that hand work and heavy equipment put it out of reach for a lot of them. So I developed log profiles that keep the knots and character that make a log home beautiful. No two logs look the same, and they come in a package you can put together yourself. If you’re interested in hand-scribed, we can do that too.',
     'We’ll go over your plan together and figure out what you need, and I’ll deliver the logs on my own truck. After all that prep work, we finally get to shake hands and get things started. If you’ve got things ready, I’ll stay and show you how it goes together. After that I’m a text or a call away, and when you’re moved in, I’d love to come back and celebrate with you.',
     'I enjoy teaching what I’ve learned along the way. Our goal is that your home is still standing 200 years from now.',
 ];
@@ -77,8 +78,9 @@ const mockUp = (data) => {
             },
             support: {
                 ...data.support,
+                intro: 'When you run into a question, text or call me. I’ll help you think it through, from the first drawing to the day you move in.',
                 footnote:
-                    '44+ years across every phase of construction. Jeff knows what fails, what lasts, and how to tell the difference.',
+                    'From foundations to roofs and everything in between, I’ve learned from the best, from the worst, and from my own trial and error. I’m a fussy carpenter, and I like things done right.',
             },
         };
     }
