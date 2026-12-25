@@ -109,10 +109,13 @@ const HeadingWithOverline = ({
 	const valid = ['h1', 'h2', 'h3', 'h4', 'h5'];
 	const Heading = valid.includes(as) ? as : 'h2';
 
-	// Normalize body (string | string[] | null) into a clean array of paragraphs
-	const paragraphs = (Array.isArray(body) ? body : [body]).filter(
-		(p) => typeof p === 'string' && p.trim() !== '',
-	);
+	// Normalize body (string | string[] | null) into a clean array of paragraphs.
+	// A blank line inside one Studio box starts a new paragraph too (the Studio
+	// allows only 3 boxes for How We're Built).
+	const paragraphs = (Array.isArray(body) ? body : [body])
+		.filter((p) => typeof p === 'string')
+		.flatMap((p) => p.split(/\n\s*\n/))
+		.filter((p) => p.trim() !== '');
 
 	const overlineEl = overline && (
 		<p
