@@ -131,6 +131,9 @@ export default async function PrivacyPolicy() {
 						functionality, and analytics cookies, which help us measure traffic
 						and page performance in aggregate.
 					</p>
+					<p className='text-paragraph mb-[1rem]'>
+						{`If you tap the heart on a page, your browser remembers that you liked it. We keep a count of likes and shares for each page, not who tapped them.`}
+					</p>
 					<p className='text-paragraph-sm mb-[2rem]'>
 						You can control or delete cookies through your browser settings.
 						Blocking cookies may affect how parts of the site behave.
