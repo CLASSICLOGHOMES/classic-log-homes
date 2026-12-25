@@ -1,6 +1,6 @@
-import Link from 'next/link';
 import Stagger, { StaggerItem } from '@/components/animations/Stagger';
 import HeadingWithOverline from '@/components/ui/HeadingWithOverline';
+import PlaceLink from '@/components/ui/PlaceLink';
 
 // "our calculator" in a step's wording links to the calculator page.
 const CALCULATOR_PHRASE = 'our calculator';
@@ -15,13 +15,12 @@ const StepDescription = ({ text = '' }) => {
 	return (
 		<>
 			{text.slice(0, wordStart)}
-			<Link
+			<PlaceLink
 				href='/log-home-package-calculator'
-				className='text-gold hover:underline'
-				data-event='How It Works - Calculator Link'
+				event='How It Works - Calculator Link'
 			>
 				{text.slice(wordStart, wordEnd)}
-			</Link>
+			</PlaceLink>
 			{text.slice(wordEnd)}
 		</>
 	);
