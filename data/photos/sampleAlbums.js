@@ -230,16 +230,17 @@ export const SAMPLE_ALBUMS = [
 		slug: 'iron-river-diy-log-cabin-wisconsin',
 		title: 'The Iron River cabin',
 		location: 'Iron River, Wisconsin',
-		product: 'DIY log cabin, 8" D-logs',
+		product: 'DIY log cabin, 8" D-logs, Airbnb rental cabin',
 		summary:
-			'A small do-it-yourself (DIY) log cabin in the woods near Iron River, Wisconsin, built in 2013 from our 8" D-log package.',
+			'A small do-it-yourself (DIY) log cabin in the woods near Iron River, Wisconsin, built by the owner in 2013 from our 8" D-log package and rented out as an Airbnb cabin.',
 		story: [
-			'The owner built this small cabin near Iron River, Wisconsin himself in 2013. We supplied the package: 8" stack by 7 1/2" natural hand-peeled, double-peeled D-logs, a 12" ridge log, 1x8 tongue and groove for the ceiling and soffits, and 1x10 shiplap for the floors.',
-			'It has a bedroom, bath and kitchen on the main floor and a sleeping loft up the stairs. The family used it as their getaway and rented it out to guests between visits, and it has since been sold to new owners.',
-			'The photos start with the finished cabin, then go back through the build.',
+			'The owner came to our showroom while he was planning his cabin. He liked the logs, and he liked having someone to answer his questions. He built this small cabin near Iron River, Wisconsin himself in 2013.',
+			'We supplied the package: 8" stack by 7 1/2" natural hand-peeled, double-peeled D-logs, a 12" ridge log, 1x8 tongue and groove for the ceiling and soffits, and 1x10 shiplap for the floors. While he was building, he and Jeff kept in touch by phone and sent pictures back and forth, so every question got an answer and the job kept moving until it was done. That is how we work with every do-it-yourself builder.',
+			'It has a bedroom, bath and kitchen on the main floor and a sleeping loft up the stairs. The family used it as their own getaway and rented it out on Airbnb between visits, and they did an amazing job on it. It has since been sold to new owners.',
+			'If you are thinking about building a small log cabin of your own to rent out on Airbnb, this one is a good place to get ideas. The photos start with the finished cabin, then go back through the build.',
 		],
 		photos: [
-			photo('ironriver', 1, 1800, 1290, "The finished cabin", "Small D-log cabin with a front deck and flower beds in the woods near Iron River, Wisconsin"),
+			photo('ironriver', 1, 1800, 1290, "The finished cabin", "Small DIY D-log cabin with a front deck and flower beds in the woods near Iron River, Wisconsin, rented out as an Airbnb cabin"),
 			photo('ironriver', 2, 1800, 1350, "Log corner and front deck", "Corner of a D-log cabin showing the log tails, with a small front deck"),
 			photo('ironriver', 3, 1800, 1350, "Side wall", "Stained D-log side wall of a small cabin with two windows"),
 			photo('ironriver', 4, 1800, 1350, "Living room", "Living room of a small log cabin with log walls and a front door"),
