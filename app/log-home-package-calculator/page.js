@@ -31,6 +31,8 @@ const CalculatorPage = async () => {
 						<div className='flex items-center justify-between gap-1'>
 							<p className='text-overline text-gold'>Price Calculator</p>
 							<ShareButton
+								round
+								label='Share the calculator'
 								path='/log-home-package-calculator'
 								title={`${TITLE} | Classic Log Homes`}
 								event='Calculator'
