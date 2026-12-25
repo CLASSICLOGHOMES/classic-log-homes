@@ -1,5 +1,6 @@
 import ButtonLink from '@/components/ui/ButtonLink';
 import HeroCarousel from '@/components/ui/HeroCarousel';
+import HeroButtons from './HeroButtons';
 
 const LandingHeroMobile = ({ data, children }) => {
 	const { headline, subheadline, images, ctaPrimary, ctaSecondary } = data;
@@ -18,6 +19,10 @@ const LandingHeroMobile = ({ data, children }) => {
 			{/* Pictures first, right under the header band */}
 			<div className='relative z-0 h-[46vh] min-h-[15rem] w-full'>
 				<HeroCarousel images={images} alt={headline} />
+
+				<div className='absolute right-1 top-1 z-20'>
+					<HeroButtons />
+				</div>
 
 				{/* Soft seam so the image melts into the black content (optional) */}
 				<div

@@ -1,5 +1,6 @@
 import ButtonLink from '@/components/ui/ButtonLink';
 import HeroCarousel from '@/components/ui/HeroCarousel';
+import HeroButtons from './HeroButtons';
 
 // Home page, computer screens. The header band has its own space above, so
 // the pictures start right under it and fill the rest of the first screen.
@@ -18,6 +19,14 @@ const LandingHero = ({ data }) => {
 		<section className='relative w-full'>
 			<div className='relative h-[calc(100vh-var(--header-h,7rem))] min-h-[26rem] w-full overflow-hidden'>
 				<HeroCarousel images={images} alt={headline} className='z-0' />
+
+				<div className='pointer-events-none absolute inset-x-0 top-1.5 z-20'>
+					<div className='max-container flex justify-end'>
+						<div className='pointer-events-auto'>
+							<HeroButtons />
+						</div>
+					</div>
+				</div>
 
 				{/* A light fade at the bottom so the headline can be read. */}
 				<div
