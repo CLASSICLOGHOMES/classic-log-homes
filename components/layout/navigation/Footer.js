@@ -4,6 +4,7 @@ import { fetchContent as fc } from '@/utils/cms/fetchContent';
 import { FETCH_SITE_SETTINGS_QUERY as Q } from '@/data/queries/settings/FETCH_SITE_SETTINGS_QUERY';
 import LogGraphic from '@/components/ui/graphics/LogGraphic';
 import ButtonLink from '@/components/ui/ButtonLink';
+import ShareButton from '@/components/sections/photos/ShareButton';
 
 const currentYear = new Date().getFullYear();
 
@@ -75,6 +76,15 @@ const Footer = async () => {
 						)}
 
 						<p className='lg:pt-1'>{footer?.tagline}</p>
+
+						<div className='pt-1'>
+							<ShareButton
+								path='/'
+								title='Classic Log Homes, Inc.'
+								label='Share our website'
+								event='Footer'
+							/>
+						</div>
 					</div>
 
 					{/* <p>{footer?.copyright}</p> */}
