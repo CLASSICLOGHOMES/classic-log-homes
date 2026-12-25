@@ -9,7 +9,7 @@ const BUILT_HEADING = 'Wisconsin logs. A builder’s help. One direct line.';
 const BUILT_BODY = [
     'Your logs are milled, peeled, and prepared right here in Wisconsin. I’m Jeff Glaza, and I’ve been building for 44+ years: foundations, framing and siding, then additions and remodeling.',
     'In 2004 I started my first hand-scribed log building, and that’s what started this business. People loved the look, but all that hand work and heavy equipment put it out of reach for a lot of them. So I developed log profiles that keep the knots and character that make a log home beautiful. No two logs look the same, and they come in a package you can put together yourself. If you’re interested in hand-scribed, we can do that too.',
-    'We’ll go over your plan together and figure out what you need, and I’ll deliver the logs on my own truck. After all that prep work, we finally get to shake hands and get things started. If you’ve got things ready, I’ll stay a while and show you how it goes together. After that I’m a text or a call away, and when you’re moved in, I’d love to come back and celebrate with you.',
+    'We’ll go over your plan together and figure out what you need, and I’ll deliver the logs on my own truck. After all that prep work, we finally get to shake hands. If you’ve got things ready, I’ll stay a while and show you how to do your notching and how it all goes together. Maybe we can even build a corner together to get you started. After that I’m a text or a call away, and when you’re moved in, I’d love to come back and celebrate with you.',
     'People tell me they love log homes, but they’ve heard about the maintenance. Most of that comes from water getting on the logs, so I recommend overhangs of at least 4 feet, porches, and rain gutters to keep them dry. I enjoy teaching what I’ve learned along the way, and our goal is that your home is still standing 200 years from now.',
 ];
 
@@ -37,6 +37,14 @@ const PROVIDE_ITEMS = [
     'On-site help getting started, then phone and text support through your build and beyond',
 ];
 
+const SOURCE_ITEMS = [
+    'Foundation, windows, doors, and roofing',
+    'Plumbing, electrical, and HVAC',
+    'Permits, septic, and well',
+    'Interior finishing and cabinets',
+    'Landscaping, lakes, forests, and wildlife',
+];
+
 const SUPPORT_ITEMS = [
     {
         title: 'Less maintenance by design',
@@ -45,7 +53,8 @@ const SUPPORT_ITEMS = [
     },
     {
         title: 'Log installation and notching',
-        description: 'Get the first course right, and the rest goes up easier.',
+        description:
+            'Get the first couple of courses and your notches right, and you’re off and running.',
     },
     {
         title: 'Structural guidance: foundation to roofline',
@@ -54,7 +63,8 @@ const SUPPORT_ITEMS = [
     },
     {
         title: 'Trade coordination',
-        description: 'Electrical, heating, plumbing without conflicts.',
+        description:
+            'Foundation, well, septic, electrical, heating, and plumbing without conflicts.',
     },
     {
         title: 'Tips that keep the water out',
@@ -102,6 +112,7 @@ const mockUp = (data) => {
                 ...data.whatYoureBuying,
                 body: 'We deliver the log package right to your build site and help you get started. From there, you or your contractor take over, and we’re a text or a call away.',
                 provideItems: PROVIDE_ITEMS,
+                sourceItems: SOURCE_ITEMS,
             },
             featuredPlans: {
                 ...data.featuredPlans,
@@ -127,10 +138,11 @@ const mockUp = (data) => {
             support: {
                 ...data.support,
                 overline: 'Support',
+                heading: 'Support from the first sketch to move-in day and beyond',
                 items: SUPPORT_ITEMS,
-                intro: 'When you run into a question, text or call me. I’ll help you think it through, from the first drawing to the day you move in.',
+                intro: 'When you run into a question, text or call me, and I’ll help you think it through.',
                 footnote:
-                    'From foundations to roofs and everything in between, I’ve learned from the best, from the worst, and from my own trial and error. I’m a fussy carpenter, and I like things done right.',
+                    'From foundations to roofs and everything in between, I’ve learned from the best, the worst, and my own trial and error. I’m a fussy carpenter, and I like things done right.',
             },
         };
     }
@@ -153,7 +165,7 @@ const mockUp = (data) => {
             footer: {
                 ...data.footer,
                 tagline:
-                    'Wisconsin-made log home packages for do-it-yourselfers and builders. Got a sketch on a napkin? Text it over, and we’ll go from there. Delivering hand-peeled logs nationwide since 2004.',
+                    'Wisconsin-made log home packages for do-it-yourselfers and builders. Got a sketch on a napkin, or a photo? Text it over, and we’ll go from there. Delivering hand-peeled logs nationwide since 2004.',
             },
         };
     }
