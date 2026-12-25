@@ -6,6 +6,7 @@ import { FETCH_ALL_FLOOR_PLANS_QUERY as Q } from '@/data/queries/floor-plans/FET
 import PageContainer from '@/components/animations/PageContainer';
 import NavigationContainer from '@/components/layout/navigation/NavigationContainer';
 import FloorPlanCard from '@/components/sections/shared/FloorPlanCard';
+import ShareButton from '@/components/sections/photos/ShareButton';
 import ButtonLink from '@/components/ui/ButtonLink';
 
 // The all-plans page. It lists every floor plan that is published in the
@@ -53,7 +54,14 @@ const FloorPlansPage = async () => {
 			<PageContainer>
 				<div className='max-container space-y-2.5 pt-6 lg:space-y-5 lg:pt-10 3xl:pt-12'>
 					<div className='space-y-0.75 lg:space-y-1'>
-						<p className='text-overline text-gold'>Floor Plans</p>
+						<div className='flex items-center justify-between gap-1'>
+							<p className='text-overline text-gold'>Floor Plans</p>
+							<ShareButton
+								path='/floor-plans'
+								title='Log Home Floor Plans | Classic Log Homes'
+								event='All Plans'
+							/>
+						</div>
 						<h1>All floor plans</h1>
 						<p className='max-w-[46rem] text-paragraph-lg'>
 							Start with one of our plans, then talk through the changes you
