@@ -50,6 +50,11 @@ const mockUp = (data) => {
         );
         out = {
             ...data,
+            hero: {
+                ...data.hero,
+                subheadline:
+                    'True hand-peeled log packages for builders and DIYers. Quality materials, fair pricing, and direct support anytime you need it, from the first napkin sketch to long after you move in.',
+            },
             pillars: {
                 ...data.pillars,
                 items: (data.pillars?.items || []).map((tile) => ({
@@ -61,7 +66,15 @@ const mockUp = (data) => {
             process: {
                 ...data.process,
                 steps: (data.process.steps || []).map((step) =>
-                    step.title?.trim() === 'Source & Deliver'
+                    step.title?.trim() === 'Design & Quote'
+                        ? {
+                              ...step,
+                              description: step.description?.replace(
+                                  'Talk with Jeff to get a ballpark quote based on your plan.',
+                                  'We’ll work up a ballpark quote from your plan, or you can figure your own with our calculator.',
+                              ),
+                          }
+                        : step.title?.trim() === 'Source & Deliver'
                         ? {
                               ...step,
                               title: 'Prepare & Deliver',
@@ -78,6 +91,7 @@ const mockUp = (data) => {
             },
             support: {
                 ...data.support,
+                overline: 'Support',
                 intro: 'When you run into a question, text or call me. I’ll help you think it through, from the first drawing to the day you move in.',
                 footnote:
                     'From foundations to roofs and everything in between, I’ve learned from the best, from the worst, and from my own trial and error. I’m a fussy carpenter, and I like things done right.',
