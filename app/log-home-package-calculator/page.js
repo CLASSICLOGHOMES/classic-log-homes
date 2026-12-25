@@ -4,6 +4,7 @@ import { FETCH_SITE_SETTINGS_QUERY as SETTINGS_Q } from '@/data/queries/settings
 import PageContainer from '@/components/animations/PageContainer';
 import NavigationContainer from '@/components/layout/navigation/NavigationContainer';
 import PackageCalculator from '@/components/sections/calculator/PackageCalculator';
+import ShareButton from '@/components/sections/photos/ShareButton';
 
 // The log package calculator, at the same address the old site used.
 
@@ -27,7 +28,14 @@ const CalculatorPage = async () => {
 			<PageContainer>
 				<div className='max-container space-y-2 pt-6 lg:space-y-3 lg:pt-10 3xl:pt-12'>
 					<div className='space-y-0.75 lg:space-y-1'>
-						<p className='text-overline text-gold'>Price Calculator</p>
+						<div className='flex items-center justify-between gap-1'>
+							<p className='text-overline text-gold'>Price Calculator</p>
+							<ShareButton
+								path='/log-home-package-calculator'
+								title={`${TITLE} | Classic Log Homes`}
+								event='Calculator'
+							/>
+						</div>
 						<h1>Log Home Package Calculator</h1>
 						<p className='max-w-[48rem] text-paragraph-lg'>
 							Type in the size of your building, pick a log, and see a ballpark for the log package. Change anything
