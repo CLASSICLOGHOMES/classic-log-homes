@@ -18,30 +18,40 @@ const BUILT_BODY = [
 const FIRST_BUILD_PHOTO = 'bf424a477cf30e95fddac658602aff0b16eb5d19';
 const FIRST_BUILD_HOTSPOT = { x: 0.5, y: 0.45, width: 1, height: 0.5 };
 
-const TILES = {
-    'manufacturing network': { value: 'WI-made', label: 'hand-peeled logs' },
-    'Direct Package Support': { value: 'Hands-on', label: 'help getting started' },
-};
+const PILLARS = [
+    { value: '23+', label: 'Years in Business' },
+    { value: 'WI-Made', label: 'Hand-Peeled Logs' },
+    { value: 'USA', label: 'Nationwide Delivery' },
+    { value: 'Hands-On', label: 'Help Getting Started' },
+];
 
-const LINES = {
-    'Phone + on-site support through your build':
-        'On-site help getting started, then phone support through your build',
-    'Detailed blueprints and assembly guide': [
-        'Stock plan blueprints included with your log package',
-        'Custom plans and changes quoted separately',
-        'Cut list, detailed notes, and a 3D model when you place your order',
-    ],
-};
+const PROVIDE_ITEMS = [
+    'Full log walls or log siding, in several styles and sizes',
+    'Full log gables with detailed instructions, or log siding options',
+    'Roof logs and timbers: ridge beams, purlins, and rafters',
+    'Heavy log or timber beams and floor joists',
+    'Log screws, PVC tape, and screw jacks',
+    'Stock plans, as drawn, included with your log package',
+    'Custom plans and changes, with a 3D model, quoted separately',
+    'Cut list and detailed notes when you place your order',
+    'On-site help getting started, then phone and text support through your build and beyond',
+];
 
-const swapLines = (value) => {
-    if (typeof value === 'string') return LINES[value.trim()] || value;
-    if (Array.isArray(value)) return value.flatMap(swapLines);
-    if (value && typeof value === 'object') {
-        return Object.fromEntries(
-            Object.entries(value).map(([k, v]) => [k, swapLines(v)]),
-        );
-    }
-    return value;
+// Keyed by the step title in Studio today.
+const STEPS = {
+    'Design & Quote': {
+        description:
+            'We’ll work up a ballpark quote from your plan or your napkin sketch, or you can figure your own with our calculator. When you’re ready, we’ll finish up the plan and give you a firm price on the log package. What you see is what ships.',
+    },
+    'Source & Deliver': {
+        title: 'Prepare & Deliver',
+        description:
+            'Once your plan is final and your order is in, your logs are sawed, peeled, dried, and delivered on our own truck.',
+    },
+    'Build Locally': {
+        description:
+            'You, your crew, or your builder put it together from the plans, cut list, and detailed notes. We’ll help you get started, and you can text or call with questions all the way through.',
+    },
 };
 
 const mockUp = (data) => {
@@ -57,40 +67,27 @@ const mockUp = (data) => {
             ...data,
             hero: {
                 ...data.hero,
+                headline: 'Wisconsin-Made Log Home Packages. Made the Classic Way.',
                 subheadline:
                     'True hand-peeled log packages for builders and DIYers. Quality materials, fair pricing, and direct support anytime you need it, from the first napkin sketch to long after you move in.',
             },
-            pillars: {
-                ...data.pillars,
-                items: (data.pillars?.items || []).map((tile) => ({
-                    ...tile,
-                    ...(TILES[tile.label?.trim()] || {}),
-                })),
-            },
+            pillars: { ...data.pillars, items: PILLARS },
             whatYoureBuying: {
-                ...swapLines(data.whatYoureBuying),
+                ...data.whatYoureBuying,
                 body: 'We deliver the log package right to your build site and help you get started. From there, you or your contractor take over, and we’re a text or a call away.',
+                provideItems: PROVIDE_ITEMS,
+            },
+            featuredPlans: {
+                ...data.featuredPlans,
+                subheadline:
+                    'Pick a plan you like and build it just the way it’s drawn, or we’ll go over changes to fit your land, your budget, and the way you want to build.',
             },
             process: {
                 ...data.process,
-                steps: (data.process.steps || []).map((step) =>
-                    step.title?.trim() === 'Design & Quote'
-                        ? {
-                              ...step,
-                              description: step.description?.replace(
-                                  'Talk with Jeff to get a ballpark quote based on your plan.',
-                                  'We’ll work up a ballpark quote from your plan, or you can figure your own with our calculator.',
-                              ),
-                          }
-                        : step.title?.trim() === 'Source & Deliver'
-                        ? {
-                              ...step,
-                              title: 'Prepare & Deliver',
-                              description:
-                                  'Once your plan is final and your order is in, your logs are peeled, prepared, and delivered right to your build site on our own truck.',
-                          }
-                        : step,
-                ),
+                steps: (data.process.steps || []).map((step) => ({
+                    ...step,
+                    ...(STEPS[step.title?.trim()] || {}),
+                })),
                 millImage: firstBuild
                     ? { ...firstBuild, hotspot: FIRST_BUILD_HOTSPOT }
                     : data.process.millImage,
@@ -107,6 +104,17 @@ const mockUp = (data) => {
         };
     }
 
+    // Contact box (the floor plan pages show the same one)
+    if (data.contact?.body) {
+        out = {
+            ...out,
+            contact: {
+                ...data.contact,
+                body: 'Text me your name and a little about what you’d like to build, and I’ll set up a time to talk. Texting is the fastest way to reach me, but you can call too. Either way, you’re talking straight to me.',
+            },
+        };
+    }
+
     // Footer line
     if (data.footer?.tagline) {
         out = {
@@ -114,7 +122,7 @@ const mockUp = (data) => {
             footer: {
                 ...data.footer,
                 tagline:
-                    'Wisconsin-made log home packages with a builder’s help from start to finish. Delivering hand-peeled logs nationwide since 2004.',
+                    'Wisconsin-made log home packages for do-it-yourselfers and builders. Got a sketch on a napkin? Text it over, and we’ll go from there. Delivering hand-peeled logs nationwide since 2004.',
             },
         };
     }
