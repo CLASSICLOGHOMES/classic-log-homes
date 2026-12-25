@@ -26,11 +26,16 @@ const TILES = {
 const LINES = {
     'Phone + on-site support through your build':
         'On-site help getting started, then phone support through your build',
+    'Detailed blueprints and assembly guide': [
+        'Stock plan blueprints included with your log package',
+        'Custom plans and changes quoted separately',
+        'Cut list, detailed notes, and a 3D model when you place your order',
+    ],
 };
 
 const swapLines = (value) => {
     if (typeof value === 'string') return LINES[value.trim()] || value;
-    if (Array.isArray(value)) return value.map(swapLines);
+    if (Array.isArray(value)) return value.flatMap(swapLines);
     if (value && typeof value === 'object') {
         return Object.fromEntries(
             Object.entries(value).map(([k, v]) => [k, swapLines(v)]),
