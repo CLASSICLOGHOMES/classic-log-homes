@@ -1,5 +1,31 @@
+import Link from 'next/link';
 import Stagger, { StaggerItem } from '@/components/animations/Stagger';
 import HeadingWithOverline from '@/components/ui/HeadingWithOverline';
+
+// "our calculator" in a step's wording links to the calculator page.
+const CALCULATOR_PHRASE = 'our calculator';
+
+const StepDescription = ({ text = '' }) => {
+	const at = text?.indexOf(CALCULATOR_PHRASE) ?? -1;
+	if (at === -1) return text;
+
+	const wordStart = at + 'our '.length;
+	const wordEnd = at + CALCULATOR_PHRASE.length;
+
+	return (
+		<>
+			{text.slice(0, wordStart)}
+			<Link
+				href='/log-home-package-calculator'
+				className='text-gold hover:underline'
+				data-event='How It Works - Calculator Link'
+			>
+				{text.slice(wordStart, wordEnd)}
+			</Link>
+			{text.slice(wordEnd)}
+		</>
+	);
+};
 
 const Process = ({ overline, heading, steps }) => {
 	return (
@@ -19,7 +45,9 @@ const Process = ({ overline, heading, steps }) => {
 							{`Step 0${index + 1}`}
 						</p>
 						<h4 className='mt-0.75 lg:mt-1 mb-0.75 lg:mb-1.25'>{step.title}</h4>
-						<p className='text-paragraph'>{step.description}</p>
+						<p className='text-paragraph'>
+							<StepDescription text={step.description} />
+						</p>
 					</StaggerItem>
 				))}
 			</Stagger>
