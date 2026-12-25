@@ -69,7 +69,16 @@ const MESSAGES = {
 	failed: "Couldn't copy the link",
 };
 
-const ShareButton = ({ path, title, label = 'Share', event }) => {
+// `iconOnly` is the bare square with the arrow, for the phone menu bar. The
+// words are still there for screen readers, and "Link copied" pops up under it.
+const ShareButton = ({
+	path,
+	title,
+	label = 'Share',
+	event,
+	iconOnly = false,
+	className = '',
+}) => {
 	const [message, setMessage] = useState('');
 	const timer = useRef(null);
 
@@ -85,11 +94,34 @@ const ShareButton = ({ path, title, label = 'Share', event }) => {
 		timer.current = setTimeout(() => setMessage(''), 2500);
 	};
 
+	if (iconOnly) {
+		return (
+			<button
+				type='button'
+				onClick={handleClick}
+				className={`relative -my-0.5 p-0.25 text-darkGold ${className}`}
+			>
+				<ShareIcon className='size-[1.6rem]' />
+				<span className='sr-only'>{label}</span>
+				<span
+					aria-live='polite'
+					className={
+						message
+							? 'absolute right-0 top-full z-10 mt-0.25 whitespace-nowrap rounded-sm bg-black px-0.75 py-0.25 text-paragraph-sm text-white'
+							: 'sr-only'
+					}
+				>
+					{message}
+				</span>
+			</button>
+		);
+	}
+
 	return (
 		<button
 			type='button'
 			onClick={handleClick}
-			className='inline-flex items-center gap-0.5 rounded-sm border border-white/40 px-1 py-0.5 text-button text-white transition-colors hover:border-gold hover:bg-gold hover:text-black'
+			className={`inline-flex shrink-0 items-center gap-0.5 whitespace-nowrap rounded-sm border border-white/40 px-1 py-0.5 text-button text-white transition-colors hover:border-gold hover:bg-gold hover:text-black ${className}`}
 		>
 			<ShareIcon />
 			<span aria-live='polite'>{message || label}</span>
