@@ -18,6 +18,7 @@ import AboutThePlan from '@/components/sections/cabin-plans/AboutThePlan';
 import FeaturesAndPrintsContainer from '@/components/sections/cabin-plans/FeaturesAndPrintsContainer';
 import Details from '@/components/sections/cabin-plans/Details';
 import ContactSection from '@/components/sections/shared/ContactSection';
+import ShareButton from '@/components/sections/photos/ShareButton';
 import Reveal from '@/components/animations/Reveal';
 
 export async function generateStaticParams() {
@@ -58,6 +59,15 @@ const FloorPlan = async ({ params }) => {
 				{/* Above the fold — PageContainer's fade already covers this block.
 	    MainGallery holds the LCP image; don't put a reveal on it. */}
 				<div className='max-container pt-6 lg:pt-10 3xl:pt-12'>
+					<div className='mb-0.75 flex items-center justify-between gap-1 lg:mb-1'>
+						<p className='text-overline text-gold'>Floor Plan</p>
+						<ShareButton
+							path={`/floor-plans/${slug}`}
+							title={`${data.name} | Classic Log Homes`}
+							label='Share this plan'
+							event={`Floor Plan - ${data.name}`}
+						/>
+					</div>
 					<TopHeading
 						name={data.name}
 						startingPrice={data.startingPrice}

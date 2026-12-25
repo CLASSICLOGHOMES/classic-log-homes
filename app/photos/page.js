@@ -5,6 +5,7 @@ import { getAlbums, getPhotosPage } from '@/utils/photos/getAlbums';
 import PageContainer from '@/components/animations/PageContainer';
 import NavigationContainer from '@/components/layout/navigation/NavigationContainer';
 import AlbumCard from '@/components/sections/photos/AlbumCard';
+import ShareButton from '@/components/sections/photos/ShareButton';
 import ButtonLink from '@/components/ui/ButtonLink';
 
 export async function generateMetadata() {
@@ -51,6 +52,14 @@ const PhotosPage = async () => {
 							className='object-cover object-center'
 						/>
 						<div className='absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent' />
+						<div className='absolute right-0.75 top-0.75 lg:right-1.5 lg:top-1.5'>
+							<ShareButton
+								path='/photos'
+								title={`${page.heading} | Classic Log Homes`}
+								event='Photos Page'
+								className='bg-black/60'
+							/>
+						</div>
 						<div className='absolute inset-x-0 bottom-0 space-y-0.5 p-1.25 lg:space-y-1 lg:p-3'>
 							<p className='text-overline text-gold'>Photos</p>
 							<h1>{page.heading}</h1>

@@ -54,12 +54,22 @@ const AlbumPage = async ({ params }) => {
 			<NavigationContainer />
 			<PageContainer>
 				<div className='max-container space-y-2 pt-6 lg:space-y-4 lg:pt-10 3xl:pt-12'>
-					<Link
-						href='/photos'
-						className='inline-block text-paragraph font-[600] text-gold hover:underline'
-					>
-						&larr; All job photos
-					</Link>
+					<div className='flex items-center justify-between gap-1'>
+						<Link
+							href='/photos'
+							className='inline-block text-paragraph font-[600] text-gold hover:underline'
+						>
+							&larr; All job photos
+						</Link>
+						{/* Phones: the button beside the story is a long way down, so
+						    there is one up here too. Computers already show that one. */}
+						<ShareButton
+							path={albumPath}
+							title={album.title}
+							event={`Album Top - ${album.title}`}
+							className='lg:hidden'
+						/>
+					</div>
 
 					<div className='grid gap-1.5 lg:grid-cols-2 lg:gap-6 xl:gap-8'>
 						<div className='space-y-0.75 lg:sticky lg:top-[6rem] lg:space-y-1 lg:self-start'>

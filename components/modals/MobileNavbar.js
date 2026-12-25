@@ -7,8 +7,9 @@ import { motion, AnimatePresence } from 'framer-motion';
 import Link from 'next/link';
 import MenuIcon from '../layout/navigation/MenuIcon';
 import Logo from '../lib/Logo';
+import ShareButton from '../sections/photos/ShareButton';
 
-const MobileNavbar = ({ navLinks = [], variant, logoUrl, phone }) => {
+const MobileNavbar = ({ navLinks = [], variant, logoUrl, phone, showShare = false }) => {
 	const [isNavOpen, setIsNavOpen] = useState(false);
 	const [mounted, setMounted] = useState(false);
 	const isNavigatingRef = useRef(false);
@@ -110,11 +111,22 @@ const MobileNavbar = ({ navLinks = [], variant, logoUrl, phone }) => {
 					) : (
 						<span />
 					)}
-					<MenuIcon
-						isNavOpen={isNavOpen}
-						toggleNav={toggleNav}
-						variant={isNavOpen ? 'light' : variant}
-					/>
+					<div className='flex shrink-0 items-center gap-0.5'>
+						{showShare && (
+							<ShareButton
+								iconOnly
+								path='/'
+								title='Classic Log Homes, Inc.'
+								label='Share this website'
+								event='Home - Menu Bar'
+							/>
+						)}
+						<MenuIcon
+							isNavOpen={isNavOpen}
+							toggleNav={toggleNav}
+							variant={isNavOpen ? 'light' : variant}
+						/>
+					</div>
 				</div>
 			</header>
 
