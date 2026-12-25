@@ -58,13 +58,7 @@ const NavigationContainer = async ({ ownSpace = false }) => {
 		<StickyNavWrapper ownSpace={ownSpace}>
 			<div className='bg-white border-b border-darkGold/30 shadow-[0_2px_14px_rgba(0,0,0,0.35)]'>
 				<nav className='max-container xl:!px-2.5 py-0.5 lg:py-0.75'>
-					{/* The other pages have their share button at the top of the page. */}
-					<MobileNavbar
-						navLinks={navlinks}
-						logoUrl={logoUrl}
-						phone={phone}
-						showShare={ownSpace}
-					/>
+					<MobileNavbar navLinks={navlinks} logoUrl={logoUrl} phone={phone} />
 					<DesktopNavbar navLinks={navlinks} logoUrl={logoUrl} phone={phone} />
 				</nav>
 			</div>

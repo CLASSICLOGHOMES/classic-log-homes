@@ -13,7 +13,6 @@ import { sendAttaboy } from './LikeButton';
 // How it looks:
 //   (nothing)   a gold box with words
 //   round       a gold circle with the square and arrow, like the heart
-//   iconOnly    the bare square and arrow, for the phone menu bar
 
 const copyText = async (text) => {
 	try {
@@ -104,7 +103,6 @@ export function useShare({ path, title, heading, event }) {
 const LOOKS = {
 	box: 'inline-flex shrink-0 items-center gap-0.5 whitespace-nowrap rounded-sm border border-gold px-1 py-0.5 text-button text-gold transition-colors hover:bg-gold hover:text-black',
 	round: 'inline-flex size-[2.75rem] shrink-0 items-center justify-center rounded-full bg-gold text-black shadow-card transition-colors [@media(hover:hover)]:hover:bg-white',
-	bare: '-my-0.5 p-0.25 text-darkGold',
 };
 
 const ShareButton = ({
@@ -113,11 +111,10 @@ const ShareButton = ({
 	label = 'Share',
 	event,
 	round = false,
-	iconOnly = false,
 	className = '',
 }) => {
 	const { share, menu } = useShare({ path, title, heading: label, event });
-	const look = round ? 'round' : iconOnly ? 'bare' : 'box';
+	const look = round ? 'round' : 'box';
 
 	return (
 		<>
@@ -127,7 +124,7 @@ const ShareButton = ({
 				title={look === 'box' ? undefined : label}
 				className={`${LOOKS[look]} ${className}`}
 			>
-				<ShareIcon className={{ box: 'size-1.25', round: 'size-1.5', bare: 'size-[1.6rem]' }[look]} />
+				<ShareIcon className={round ? 'size-1.5' : 'size-1.25'} />
 				<span className={look === 'box' ? '' : 'sr-only'}>{label}</span>
 			</button>
 			{menu}
