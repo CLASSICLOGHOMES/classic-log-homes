@@ -90,6 +90,11 @@ const ShareMenu = ({ anchor, url, title, heading = 'Share', copy, onPick, onClos
 	useEffect(() => {
 		const place = () => {
 			const button = anchor.getBoundingClientRect();
+			// The button slid away with the header band, or scrolled off the top.
+			if (button.bottom <= 0 || getComputedStyle(anchor).visibility === 'hidden') {
+				onClose();
+				return;
+			}
 			const height = box.current?.offsetHeight || 0;
 			const width = document.documentElement.clientWidth;
 			const roomBelow = window.innerHeight - button.bottom - GAP;

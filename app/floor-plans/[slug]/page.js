@@ -18,8 +18,7 @@ import AboutThePlan from '@/components/sections/cabin-plans/AboutThePlan';
 import FeaturesAndPrintsContainer from '@/components/sections/cabin-plans/FeaturesAndPrintsContainer';
 import Details from '@/components/sections/cabin-plans/Details';
 import ContactSection from '@/components/sections/shared/ContactSection';
-import LikeButton from '@/components/sections/photos/LikeButton';
-import ShareButton from '@/components/sections/photos/ShareButton';
+import PageButtons from '@/components/sections/photos/PageButtons';
 import Reveal from '@/components/animations/Reveal';
 
 export async function generateStaticParams() {
@@ -62,16 +61,13 @@ const FloorPlan = async ({ params }) => {
 				<div className='max-container pt-6 lg:pt-10 3xl:pt-12'>
 					<div className='mb-0.75 flex items-center justify-between gap-1 lg:mb-1'>
 						<p className='text-overline text-gold'>Floor Plan</p>
-						<div className='flex gap-0.75'>
-							<ShareButton
-								round
-								path={`/floor-plans/${slug}`}
-								title={`${data.name} | Classic Log Homes`}
-								label='Share this plan'
-								event={`Floor Plan - ${data.name}`}
-							/>
-							<LikeButton path={`/floor-plans/${slug}`} thing='this plan' />
-						</div>
+						<PageButtons
+							path={`/floor-plans/${slug}`}
+							title={`${data.name} | Classic Log Homes`}
+							label='Share this plan'
+							event={`Floor Plan - ${data.name}`}
+							thing='this plan'
+						/>
 					</div>
 					<TopHeading
 						name={data.name}

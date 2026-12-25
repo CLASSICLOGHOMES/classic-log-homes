@@ -1,18 +1,14 @@
-import LikeButton from '@/components/sections/photos/LikeButton';
-import ShareButton from '@/components/sections/photos/ShareButton';
+import PageButtons from '@/components/sections/photos/PageButtons';
 
 // The share and heart symbols on the home page pictures, top right.
 const HeroButtons = () => (
-	<div className='flex gap-0.75'>
-		<ShareButton
-			round
-			path='/'
-			title='Classic Log Homes, Inc.'
-			label='Share our website'
-			event='Home - Hero'
-		/>
-		<LikeButton path='/' thing='our website' />
-	</div>
+	<PageButtons
+		path='/'
+		title='Classic Log Homes, Inc.'
+		label='Share our website'
+		event='Home - Hero'
+		thing='our website'
+	/>
 );
 
 export default HeroButtons;

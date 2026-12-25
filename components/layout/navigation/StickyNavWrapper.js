@@ -13,6 +13,9 @@ import clsx from 'clsx';
  * spacer is the full height of the band, so the pictures begin right under
  * it. The other pages already leave room at the top, so they only get a
  * small spacer on phones, where the band is taller than that room.
+ *
+ * `#under-bar` hangs just under the band and comes and goes with it. The
+ * share and heart symbols float there (PageButtons.js).
  */
 export default function StickyNavWrapper({ children, ownSpace = false }) {
 	const [visible, setVisible] = useState(true);
@@ -69,6 +72,13 @@ export default function StickyNavWrapper({ children, ownSpace = false }) {
 				)}
 			>
 				{children}
+				<div
+					id='under-bar'
+					className={clsx(
+						'pointer-events-none absolute inset-x-0 top-full transition-[opacity,visibility] duration-300',
+						visible ? 'opacity-100' : 'invisible opacity-0',
+					)}
+				/>
 			</div>
 
 			{ownSpace ? (

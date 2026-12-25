@@ -10,6 +10,10 @@ import { useEffect, useRef, useState } from 'react';
 
 const STORE = 'clh-likes';
 
+// A page can show the same heart twice (in the page and under the header
+// band). When one changes it tells the others.
+const CHANGED = 'clh-like-changed';
+
 const readLikes = () => {
 	try {
 		return JSON.parse(window.localStorage.getItem(STORE)) || {};
@@ -47,7 +51,14 @@ const LikeButton = ({ path, thing = 'this', className = '' }) => {
 	const [liked, setLiked] = useState(false);
 	const busy = useRef(false);
 
-	useEffect(() => setLiked(Boolean(readLikes()[path])), [path]);
+	useEffect(() => {
+		setLiked(Boolean(readLikes()[path]));
+		const follow = (e) => {
+			if (e.detail.path === path) setLiked(e.detail.liked);
+		};
+		window.addEventListener(CHANGED, follow);
+		return () => window.removeEventListener(CHANGED, follow);
+	}, [path]);
 
 	const handleClick = async () => {
 		if (busy.current) return;
@@ -55,8 +66,10 @@ const LikeButton = ({ path, thing = 'this', className = '' }) => {
 
 		const next = !liked;
 		const show = (value) => {
-			setLiked(value);
 			rememberLike(path, value);
+			window.dispatchEvent(
+				new CustomEvent(CHANGED, { detail: { path, liked: value } }),
+			);
 		};
 		show(next);
 		// If it didn't get counted, don't say it did.
