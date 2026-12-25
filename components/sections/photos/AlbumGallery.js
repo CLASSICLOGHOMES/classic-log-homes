@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import Image from 'next/image';
 import Lightbox from 'yet-another-react-lightbox';
 import 'yet-another-react-lightbox/styles.css';
@@ -11,7 +11,7 @@ import 'yet-another-react-lightbox/plugins/captions.css';
 import Counter from 'yet-another-react-lightbox/plugins/counter';
 import 'yet-another-react-lightbox/plugins/counter.css';
 
-import { shareLink, ShareIcon } from './ShareButton';
+import { ShareIcon, useShare } from './ShareButton';
 
 // The photo grid on an album page. Small pictures are all cropped to one
 // shape so the grid is tidy; clicking one opens the whole, uncropped photo
@@ -28,14 +28,11 @@ const photoNumberFromAddress = (count) => {
 
 const AlbumGallery = ({ photos = [], albumTitle, albumPath }) => {
 	const [index, setIndex] = useState(-1); // -1 = closed
-	const [shareNote, setShareNote] = useState('');
-	const noteTimer = useRef(null);
 
 	// Open straight to a photo when the visitor arrived by a photo link.
 	useEffect(() => {
 		const fromAddress = photoNumberFromAddress(photos.length);
 		if (fromAddress >= 0) setIndex(fromAddress);
-		return () => clearTimeout(noteTimer.current);
 	}, [photos.length]);
 
 	const slides = photos.map((photo) => ({
@@ -46,17 +43,12 @@ const AlbumGallery = ({ photos = [], albumTitle, albumPath }) => {
 		description: photo.caption,
 	}));
 
-	const sharePhoto = async () => {
-		const result = await shareLink({
-			path: `${albumPath}?photo=${index + 1}`,
-			title: albumTitle,
-		});
-		const note = { copied: 'Link copied', failed: "Couldn't copy the link" }[result];
-		if (!note) return;
-		setShareNote(note);
-		clearTimeout(noteTimer.current);
-		noteTimer.current = setTimeout(() => setShareNote(''), 2500);
-	};
+	const { share: sharePhoto, menu: shareMenu } = useShare({
+		path: `${albumPath}?photo=${index + 1}`,
+		title: albumTitle,
+		heading: 'Share this photo',
+		event: `Photo - ${albumTitle}`,
+	});
 
 	return (
 		<>
@@ -111,14 +103,8 @@ const AlbumGallery = ({ photos = [], albumTitle, albumPath }) => {
 							onClick={sharePhoto}
 							aria-label='Share this photo'
 							title='Share this photo'
-							style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}
 						>
 							<ShareIcon className='size-1.5' />
-							{shareNote && (
-								<span style={{ fontSize: '14px', fontWeight: 600 }} aria-live='polite'>
-									{shareNote}
-								</span>
-							)}
 						</button>,
 						'zoom',
 						'fullscreen',
@@ -135,6 +121,7 @@ const AlbumGallery = ({ photos = [], albumTitle, albumPath }) => {
 					},
 				}}
 			/>
+			{shareMenu}
 		</>
 	);
 };
