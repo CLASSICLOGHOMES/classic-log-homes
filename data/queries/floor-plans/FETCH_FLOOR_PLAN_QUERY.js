@@ -1,8 +1,11 @@
+import { HAS_LOFT_FIELD } from '@/utils/plans/planKind';
+
 export const FETCH_FLOOR_PLAN_QUERY = `*[_type == "floorPlan" && slug.current == $slug][0]{
   _id,
   name,
   "slug": slug.current,
   category,
+  ${HAS_LOFT_FIELD},
   "startingPrice": select(
     startingPrice match "*[0-9a-zA-Z]*" => startingPrice,
     null
