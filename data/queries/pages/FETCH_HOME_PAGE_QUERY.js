@@ -1,3 +1,5 @@
+import { HAS_LOFT_FIELD } from '@/utils/plans/planKind';
+
 export const FETCH_HOME_PAGE_QUERY = `*[_type == "homePage" && _id == "homePage"][0]{
   title,
   hero{
@@ -42,6 +44,7 @@ export const FETCH_HOME_PAGE_QUERY = `*[_type == "homePage" && _id == "homePage"
       name,
       "slug": slug.current,
       category,
+      ${HAS_LOFT_FIELD},
       "startingPrice": select(
     startingPrice match "*[0-9a-zA-Z]*" => startingPrice,
     null
