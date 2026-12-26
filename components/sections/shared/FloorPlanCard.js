@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { SqFtIcon, BedIcon, BathIcon } from '@/components/ui/PlanSpecIcons';
 import SanityImage from '@/components/ui/SanityImage';
 import ButtonLink from '@/components/ui/ButtonLink';
+import { planKind } from '@/utils/plans/planKind';
 
 // Card image size/shape — tweak here
 // Card image — fetch size; crops to fill the box (default behavior)
@@ -19,7 +20,6 @@ const FloorPlanCard = ({ data }) => {
 		name,
 		slug,
 		cardImage,
-		category,
 		startingPrice,
 		shortDescription,
 		specs,
@@ -46,7 +46,7 @@ const FloorPlanCard = ({ data }) => {
 			)}
 
 			<div className='space-y-0.5 lg:space-y-1 mr-1'>
-				<p className='text-overline text-gold'>{category}</p>
+				<p className='text-overline text-gold'>{planKind(data)}</p>
 				<h4>{name}</h4>
 				{startingPrice && (
 					<p className='text-paragraph-lg '>Starting at {startingPrice}</p>

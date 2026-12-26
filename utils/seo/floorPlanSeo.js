@@ -5,6 +5,8 @@
 // Only used when the SEO boxes for that plan are left blank in Sanity —
 // anything typed there wins.
 
+import { planKind } from '@/utils/plans/planKind';
+
 const MAX_DESCRIPTION = 160;
 
 function plural(count, word) {
@@ -24,15 +26,14 @@ export function floorPlanSeo(plan) {
 
 	const isCabin = /cabin/i.test(`${plan.category || ''} ${name}`);
 	const kind = isCabin ? 'Log Cabin' : 'Log Home';
-	// "Sportsman Log Cabin" already says what it is; "North Carolina" does not.
-	const label = /\blog\b/i.test(name) ? name : `${name} ${kind}`;
+	// "Sportsman Log Cabin" becomes "Sportsman", since the rest of the title says it.
+	const shortName = name.replace(/\s+log (cabin|home)$/i, '');
 
 	const specs = plan.specs || {};
 	const dimensions = (specs.dimensions || '').trim();
 
-	const title = dimensions
-		? `${label} Floor Plan, ${dimensions}`
-		: `${label} Floor Plan`;
+	// "The Hixton, 28x38 Log Home Floor Plan with Loft", same as the gold line.
+	const title = `${shortName}, ${planKind(plan, { floorPlan: true })}`;
 
 	const facts = [];
 	if (specs.squareFeet > 0) {

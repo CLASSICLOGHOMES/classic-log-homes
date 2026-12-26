@@ -8,6 +8,7 @@ import { floorPlanSeo } from '@/utils/seo/floorPlanSeo';
 import { FETCH_FLOOR_PLAN_QUERY as Q } from '@/data/queries/floor-plans/FETCH_FLOOR_PLAN_QUERY';
 import { FETCH_FLOOR_PLAN_SLUGS_QUERY as SLUGS_Q } from '@/data/queries/floor-plans/FETCH_FLOOR_PLANS_SLUGS_QUERY';
 import { getAlbums } from '@/utils/photos/getAlbums';
+import { planKind } from '@/utils/plans/planKind';
 
 import PageContainer from '@/components/animations/PageContainer';
 import TopHeading from '@/components/sections/cabin-plans/TopHeading';
@@ -60,7 +61,9 @@ const FloorPlan = async ({ params }) => {
 	    MainGallery holds the LCP image; don't put a reveal on it. */}
 				<div className='max-container pt-6 lg:pt-10 3xl:pt-12'>
 					<div className='mb-0.75 flex items-center justify-between gap-1 lg:mb-1'>
-						<p className='text-overline text-gold'>Floor Plan</p>
+						<p className='text-overline text-gold'>
+							{planKind(data, { floorPlan: true })}
+						</p>
 						<PageButtons
 							path={`/floor-plans/${slug}`}
 							title={`${data.name} | Classic Log Homes`}
