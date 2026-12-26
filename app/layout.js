@@ -33,8 +33,13 @@ export async function generateMetadata() {
 		description: seo.defaultDescription,
 		keywords: seo.keywords,
 		icons: { icon: '/favicon.ico' },
-			verification: {
-			google: 'Pes0p9sfUoCLPYoCYtpvIDgZdQo4RR65sdsbHR5HDVc',
+		// Google Search Console proof of ownership. Taking a code out locks that
+		// Google account out of the site's search reports.
+		verification: {
+			google: [
+				'Pes0p9sfUoCLPYoCYtpvIDgZdQo4RR65sdsbHR5HDVc', // from when the site was built
+				'E16rzdDKv81IT_hu1LrU7tq0WhE-xj4rIVXdkeGQat4', // the owner's account, Dec 2026
+			],
 		},
 		openGraph: {
 			title: seo.defaultTitle,
